@@ -8,7 +8,7 @@ import { MapThumb } from "./map/MapThumb";
 import { CostReceipt } from "./CostReceipt";
 import { CompareToggle, SaveButton } from "./shortlist/ShortlistButtons";
 import { RevealItem } from "./motion/Reveal";
-import { Badge } from "./ui/Badge";
+import { Badge, SampleBadge } from "./ui/Badge";
 import { BusIcon, CheckIcon, MapPinIcon, TagIcon } from "./ui/icons";
 import { VerifiedNote } from "./VerifiedNote";
 
@@ -191,6 +191,7 @@ export function ResultCard({
               >
                 {building.name}
               </Link>
+              {building.sample && <SampleBadge className="ml-2 align-middle" />}
             </h3>
             <p className="mt-0.5 line-clamp-2 text-sm text-text-muted">
               {building.address}

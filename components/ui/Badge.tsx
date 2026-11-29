@@ -38,3 +38,13 @@ export function Badge({ tone = "neutral", icon, children, className }: BadgeProp
     </span>
   );
 }
+
+/** Marks a made-up test building, so no one takes its prices as real. */
+export function SampleBadge({ className }: { className?: string }) {
+  return (
+    <Badge className={className}>
+      <span aria-hidden="true">Sample</span>
+      <span className="sr-only">Sample building, made up for testing</span>
+    </Badge>
+  );
+}

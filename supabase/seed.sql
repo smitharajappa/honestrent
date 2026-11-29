@@ -66,3 +66,8 @@ from b join (values
   ('Willow Park Place',   '1 month free (as 4 weeks)',        'free_weeks', 4,   null)
 ) as d(building, description, kind, amount, valid_until)
   on d.building = b.name;
+
+-- Label every building above as "Sample" on the site (column added on 28 Nov 2026).
+update public.buildings set sample = true
+where name in ('Maple Creek Flats', 'Cottonwood Commons', 'Bluebonnet Lofts',
+               'Legacy Row Residences', 'Prairie Oak Apartments', 'Willow Park Place');

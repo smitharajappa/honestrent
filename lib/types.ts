@@ -74,6 +74,8 @@ export type Building = ApprovalCriteria & {
   approval_known: boolean;
   /** Plain-words caveat about where the data came from. */
   notes: string | null;
+  /** True for made-up test buildings. The site labels them "Sample". */
+  sample?: boolean;
   floor_plans: FloorPlan[];
   building_fees: Fee[];
   building_deals: Deal[];

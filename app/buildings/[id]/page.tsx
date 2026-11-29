@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { AnswersNote, FitBadge } from "@/components/approval/FitBadge";
 import { Tip } from "@/components/ui/Tip";
 import { InterestForm } from "@/components/InterestForm";
-import { Badge } from "@/components/ui/Badge";
+import { Badge, SampleBadge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { InfoNote } from "@/components/ui/InfoNote";
@@ -197,13 +197,21 @@ export default async function BuildingPage({
         aria-labelledby="building-name"
         className="relative -mt-12 rounded-md border border-border bg-surface p-5 shadow-raised sm:mx-6 sm:p-6"
       >
-        <Badge>{building.city}</Badge>
+        <div className="flex flex-wrap gap-2">
+          <Badge>{building.city}</Badge>
+          {building.sample && <SampleBadge />}
+        </div>
         <h1
           id="building-name"
           className="mt-2 text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl"
         >
           {building.name}
         </h1>
+        {building.sample && (
+          <p className="mt-1 text-sm font-medium text-text-muted">
+            Made up for testing. This building does not exist.
+          </p>
+        )}
         <p className="mt-2 flex items-start gap-1.5 text-text-muted">
           <MapPinIcon className="mt-1 size-4 shrink-0" />
           <span>
