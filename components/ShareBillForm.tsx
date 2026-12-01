@@ -2,7 +2,9 @@
 
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { submitBill, type BillState } from "@/app/actions/bill";
-import { readChecks, type BillRead } from "@/lib/billRead";
+import { useRouter } from "next/navigation";
+import { DRAFT_KEY, packDraft, unpackDraft } from "@/lib/billDraft";
+import { pickBuilding, readBill, readChecks, type BillRead } from "@/lib/billRead";
 import { BILL_ITEMS, parseAmount, type BillItemKey } from "@/lib/billReport";
 import { formatUsd } from "@/lib/format";
 import { useAuth } from "./auth/AuthContext";
@@ -42,11 +44,45 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
   const [amounts, setAmounts] = useState<Partial<Record<BillItemKey, string>>>({});
   const [lease, setLease] = useState<Record<string, string>>({});
   const [consent, setConsent] = useState(false);
-  const [read, setRead] = useState<BillRead | null>(null);
+  // The words on the photo, in memory only. Checks are worked out again for whichever building
+  // is chosen, so a photo of one building can't be passed off as another's.
+  const [words, setWords] = useState<string | null>(null);
+  // After coming back from sign-in there are no words, only what they showed for one building.
+  const [kept, setKept] = useState<{ read: BillRead; buildingId: string } | null>(null);
+  const [picked, setPicked] = useState<string | null>(null);
+  const router = useRouter();
   const buildingName = buildings.find((b) => b.id === buildingId)?.name ?? "";
+  const read: BillRead | null =
+    words !== null
+      ? readBill(words, buildingName)
+      : kept && kept.buildingId === buildingId
+        ? kept.read
+        : null;
+
+  // Bring back what was filled in before signing in.
+  useEffect(() => {
+    try {
+      const draft = unpackDraft(localStorage.getItem(DRAFT_KEY));
+      if (!draft) return localStorage.removeItem(DRAFT_KEY);
+      setBuildingId(draft.buildingId);
+      setMonth(draft.month);
+      setBedrooms(draft.bedrooms);
+      setAmounts(draft.amounts);
+      setLease(draft.lease);
+      if (draft.read) setKept({ read: draft.read, buildingId: draft.buildingId });
+    } catch {
+      /* storage blocked: start empty */
+    }
+  }, []);
 
   useEffect(() => {
-    if (state.status === "done") doneRef.current?.focus();
+    if (state.status !== "done") return;
+    doneRef.current?.focus();
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+    } catch {
+      /* nothing to clear */
+    }
   }, [state.status]);
 
   // A changed amount is no longer "read from a photo", so it is labelled typed in.
@@ -56,8 +92,10 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
       (i) => parseAmount(amounts[i.key] ?? "") === (read.amounts[i.key] ?? 0),
     );
 
-  function fillFrom(found: BillRead) {
-    setRead(found);
+  function fillFrom(text: string) {
+    const found = readBill(text, buildingName);
+    setWords(text);
+    setKept(null);
     setAmounts(
       Object.fromEntries(
         BILL_ITEMS.flatMap((i) => {
@@ -66,35 +104,24 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
         }),
       ),
     );
-    // Pick the month for them when the bill clearly names one we take.
+    // Choose the building and month for them when the bill clearly names one.
+    const building = buildingId ? null : pickBuilding(text, buildings);
+    if (building) setBuildingId(building.id);
+    setPicked(building?.name ?? null);
     const named = found.months.find((m) => months.some((x) => x.value === m));
     if (!month && named) setMonth(named);
   }
 
-  if (!ready) return <p className="text-text-muted">One moment…</p>;
-  if (!accessToken) {
-    return (
-      <div>
-        <h2 className="text-lg font-bold">Sign in to share a bill</h2>
-        <p className="mt-1 max-w-xl text-text-muted">
-          We take one bill per person, building and month, so nobody can make up a range
-          alone. Your name and email are never shown with it, and who shared is kept apart
-          from the amounts.
-        </p>
-        {available && (
-          <ButtonLink
-            href={`/sign-in?next=${encodeURIComponent(
-              defaultBuildingId
-                ? `/share-bill?building=${defaultBuildingId}`
-                : "/share-bill",
-            )}`}
-            className="mt-4"
-          >
-            Sign in
-          </ButtonLink>
-        )}
-      </div>
-    );
+  function signInFirst() {
+    try {
+      localStorage.setItem(
+        DRAFT_KEY,
+        packDraft({ buildingId, month, bedrooms, amounts, lease, read }),
+      );
+    } catch {
+      /* storage blocked: they would type it again */
+    }
+    router.push("/sign-in?next=/share-bill");
   }
 
   if (state.status === "done") {
@@ -125,6 +152,7 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
       // what was chosen.
       onSubmit={(e) => {
         e.preventDefault();
+        if (!accessToken) return signInFirst();
         const data = new FormData(e.currentTarget);
         startTransition(() => action(data));
       }}
@@ -137,6 +165,13 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
         <input id="hr_trap" name="hr_trap" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
+      <BillPhoto
+        read={read}
+        month={month}
+        hasBuilding={buildingId !== ""}
+        onWords={fillFrom}
+      />
+
       <div className="grid gap-5 sm:grid-cols-3">
         <div>
           <Select
@@ -148,13 +183,14 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
             value={buildingId}
             onChange={(e) => {
               setBuildingId(e.target.value);
-              // A bill read for one building says nothing about another.
-              if (e.target.value !== buildingId && read) {
-                setRead(null);
-                setAmounts({});
-              }
+              setPicked(null);
             }}
           />
+          {picked && (
+            <p className="mt-1.5 text-sm text-text-muted">
+              Found on your bill. Change it if it&apos;s wrong.
+            </p>
+          )}
           {errors.building && <ErrorText>{errors.building}</ErrorText>}
         </div>
         <div>
@@ -183,13 +219,7 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
         </div>
       </div>
 
-      <BillPhoto
-        key={buildingId}
-        buildingName={buildingName}
-        month={month}
-        onRead={fillFrom}
-      />
-      <input type="hidden" name="token" value={accessToken} />
+      <input type="hidden" name="token" value={accessToken ?? ""} />
       {read && asRead && (
         <>
           <input type="hidden" name="source" value="photo" />
@@ -287,6 +317,13 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
         {errors.consent && <ErrorText>{errors.consent}</ErrorText>}
       </div>
 
+      {ready && !accessToken && (
+        <p className="text-sm text-text-muted">
+          {available
+            ? "Sharing needs a free account: one bill per person, building and month, so nobody can make up a range alone. Your numbers wait here on this device for a day while you sign in."
+            : "Sharing isn't available on this copy of the site."}
+        </p>
+      )}
       {errors.form && <ErrorText>{errors.form}</ErrorText>}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="flex items-start gap-2 text-sm text-text-muted">
@@ -298,11 +335,11 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
         <Button
           type="submit"
           size="lg"
-          disabled={pending}
+          disabled={pending || !ready || (!accessToken && !available)}
           aria-busy={pending}
           className="sm:w-56"
         >
-          {pending ? "Sending…" : "Share the amounts"}
+          {pending ? "Sending…" : accessToken ? "Share the amounts" : "Sign in to share"}
         </Button>
       </div>
     </form>

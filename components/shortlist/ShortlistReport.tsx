@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { isCompleteProfile } from "@/lib/approval";
 import { bedroomLabel, formatDate, formatUsd } from "@/lib/format";
 import { moveInCash } from "@/lib/moveIn";
-import { MAX_REPORT, questionsFor, reportIds } from "@/lib/report";
+import { questionsFor, reportIds } from "@/lib/report";
 import { itemsFor, type ShortlistItem } from "@/lib/shortlist";
 import type { Building } from "@/lib/types";
 import { useApproval } from "../approval/ApprovalContext";
@@ -40,9 +41,11 @@ export function ShortlistReport({
   const moveIn = nextMonthFirst(today);
   // Plans ready by the move-in date come first; a plan that isn't ready says so.
   const ids = reportIds(compare, saved);
-  const items = itemsFor(ids, buildings, today, profile, moveIn).slice(0, MAX_REPORT);
   const signedIn = status?.signedIn === true;
-  const allowed = signedIn && status.hasPlus;
+  const limit = status?.signedIn ? status.rights.report : 0;
+  const allowed = limit > 0;
+  const found = itemsFor(ids, buildings, today, profile, moveIn);
+  const items = allowed ? found.slice(0, limit) : found;
 
   if (items.length === 0 || !allowed) {
     return (
@@ -79,8 +82,8 @@ export function ShortlistReport({
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Shortlist report</h1>
           <p className="mt-1 text-text-muted">
-            {ids.length > MAX_REPORT
-              ? `The first ${items.length} of ${ids.length} apartments`
+            {found.length > items.length
+              ? `The first ${items.length} of ${found.length} apartments`
               : `${items.length} ${items.length === 1 ? "apartment" : "apartments"}`}{" "}
             · prepared {formatDate(today)}
           </p>
@@ -89,6 +92,21 @@ export function ShortlistReport({
           Print or save as PDF
         </Button>
       </div>
+      {found.length > items.length && (
+        <p className="mt-2 text-sm print:hidden">
+          Your pass covers {limit}.{" "}
+          {limit < 6 ? (
+            <Link
+              href="/plus"
+              className="font-semibold text-brand-text underline underline-offset-2"
+            >
+              Month and Season cover 6
+            </Link>
+          ) : (
+            "Remove some from Saved or Compare to choose which are printed."
+          )}
+        </p>
+      )}
       <p className="mt-3 text-sm text-text-muted">
         Each shows its cheapest floor plan for one adult, moving in {formatDate(moveIn)}.
         Prices can change: confirm before you apply.

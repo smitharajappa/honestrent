@@ -2,20 +2,21 @@
 // with Supabase and read only that person's own passes (row-level security).
 
 import { createClient } from "@supabase/supabase-js";
-import { activeUntil, currentPass, type CurrentPass } from "./plus";
-import { IS_DEMO } from "./site";
+import {
+  currentPass,
+  rightsOf,
+  type CurrentPass,
+  type PassRow,
+  type Rights,
+} from "./plus";
 
 export type Viewer = {
   id: string;
   email: string | null;
-  /** When the running pass ends, or null. */
-  plusUntil: string | null;
-  /** True while the site is in demo mode: Plus features are open to signed-in renters. */
-  demoOpen: boolean;
-  /** Can use Plus features right now. */
-  hasPlus: boolean;
-  /** Can see roommate matches and ask for introductions (part of every pass). */
-  hasRoommates: boolean;
+  /** What their passes allow right now. The demo doesn't open anything: the demo checkout does. */
+  rights: Rights;
+  /** All their passes, to work out when the next one would start. */
+  passes: PassRow[];
   /** The pass running now, for showing in the profile. */
   pass: CurrentPass | null;
 };
@@ -45,15 +46,12 @@ export async function viewerFromToken(token: unknown): Promise<Viewer | null> {
   if (error || !auth.user) return null;
 
   const { data } = await supabase.from("plus_passes").select("pass, starts_at, ends_at");
-  const passes = (data ?? []) as { pass: string; starts_at: string; ends_at: string }[];
-  const until = activeUntil(passes);
+  const passes = (data ?? []) as PassRow[];
   return {
     id: auth.user.id,
     email: auth.user.email ?? null,
-    plusUntil: until ? until.toISOString() : null,
-    demoOpen: IS_DEMO,
-    hasPlus: IS_DEMO || until !== null,
-    hasRoommates: IS_DEMO || until !== null,
+    rights: rightsOf(passes),
+    passes,
     pass: currentPass(passes),
   };
 }

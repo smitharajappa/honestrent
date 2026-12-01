@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { IS_DEMO } from "@/lib/site";
 import { displayName, type ProfileSource } from "@/lib/profile";
 import { Avatar } from "../ui/Avatar";
 import { cn } from "../ui/cn";
@@ -57,7 +56,7 @@ export function ProfileMenuPanel({
         <span>
           {hasPass ? "My pass" : "Honest Rent Plus"}
           <span className="block text-xs font-normal opacity-90">
-            {planLabel ?? (IS_DEMO ? "Free during the demo" : "See passes")}
+            {planLabel ?? "See passes"}
           </span>
         </span>
       </Link>
@@ -88,9 +87,7 @@ export function ProfileMenu() {
       ? undefined
       : pass
         ? `${pass.name} pass · ${pass.daysLeft} ${pass.daysLeft === 1 ? "day" : "days"} left`
-        : status.signedIn && status.demoOpen
-          ? "Free during the demo"
-          : "No pass · see passes";
+        : "No pass · see passes";
   const router = useRouter();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);

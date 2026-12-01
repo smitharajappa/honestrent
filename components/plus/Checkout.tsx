@@ -4,7 +4,14 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { buyDemoPass, previewPass, type DemoPurchase } from "@/app/actions/plus";
 import { formatDate } from "@/lib/format";
-import { dollars, FEATURES, passById, PASSES, type PassId } from "@/lib/plus";
+import {
+  dollars,
+  passById,
+  passIncludes,
+  PASSES,
+  rightsOfPass,
+  type PassId,
+} from "@/lib/plus";
 import { useAuth } from "../auth/AuthContext";
 import { PASS_CHANGED } from "../auth/usePlusStatus";
 import { Badge } from "../ui/Badge";
@@ -50,8 +57,8 @@ function Stepper({ step }: { step: Step }) {
   );
 }
 
-const INCLUDED = [
-  ...FEATURES.filter((f) => !f.free).map((f) => f.label),
+const included = (id: PassId) => [
+  ...passIncludes(id),
   "Everything free stays free after the pass ends",
 ];
 
@@ -142,7 +149,11 @@ export function Checkout({ initialPass }: { initialPass: PassId }) {
             Demo purchase: {dollars(p.cents)} was not charged.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-2">
-            <ButtonLink href="/roommates">Find a roommate</ButtonLink>
+            {rightsOfPass(pass).roommates ? (
+              <ButtonLink href="/roommates">Find a roommate</ButtonLink>
+            ) : (
+              <ButtonLink href="/report">See my shortlist report</ButtonLink>
+            )}
             <ButtonLink href="/account#pass" variant="secondary">
               See my pass
             </ButtonLink>
@@ -205,7 +216,7 @@ export function Checkout({ initialPass }: { initialPass: PassId }) {
                 ))}
               </fieldset>
               <ul className="mt-4 space-y-1.5 text-sm">
-                {INCLUDED.map((t) => (
+                {included(pass).map((t) => (
                   <li key={t} className="flex gap-2">
                     <CheckIcon className="mt-0.5 size-4 shrink-0 text-success-text" />
                     {t}
@@ -272,8 +283,8 @@ export function Checkout({ initialPass }: { initialPass: PassId }) {
               </div>
             </dl>
             <p className="mt-2 text-xs text-text-muted">
-              One payment. No auto-renew. Buying while a pass is running adds the days
-              after it.
+              One payment. No auto-renew. A new pass starts when the last one ends. Moving
+              up from Week starts now and keeps the days you had left.
             </p>
             {problem && (
               <p role="alert" className="mt-3 text-sm text-danger-text">

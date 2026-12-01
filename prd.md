@@ -155,8 +155,9 @@ FEATURES
 
   Round 3 (then; needs accounts, payments and email services):
   R3.1 "Honest Rent Plus" waitlist test before building payments. BUILT (Nov 2026, repriced
-       12/1/2026): three passes with the same features (Week, 7 days, $6.99; Month, 30 days,
-       $14.99; Season, 90 days, $24.99; one-time, no auto-renew) shown at /plus with a join button, plus anonymous
+       12/1/2026): three passes (Week, 7 days, $6.99: 2 places, report for 3 homes; Month, 30 days,
+       $14.99, and Season, 90 days, $24.99: 5 places, 6 homes, roommates; one-time, no
+       auto-renew; really locked since 12/1/2026, also in the demo) shown at /plus with a join button, plus anonymous
        daily view and join counts. Optional sign-in (Google or email link) exists. Passes
        unlock only extras (drive times to places you add, roommate matches and introductions, a
        printable shortlist report); search, real cost and approval fit
@@ -168,7 +169,7 @@ FEATURES
   R3.5 Saved places and buildings synced across devices (accounts).
 
   Round 4 (later):
-  R4.1 Roommate matching (any pass; a profile, answering and chat stay free). FIRST VERSION BUILT
+  R4.1 Roommate matching (Month or Season pass; a profile, answering and chat stay free). FIRST VERSION BUILT
        (Nov 2026): signed-in renters make a
        profile (nickname, city, budget, move-in date, languages, interests, sleep, cleaning,
        guests, smoking, pets, study habits, room type, up to 3 apartment communities, optional

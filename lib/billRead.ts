@@ -87,6 +87,15 @@ export function seesBuilding(text: string, name: string): boolean {
   return needed.length > 0 && needed.every((w) => words.has(w));
 }
 
+/** The one building named on the bill, or null when none or several are. */
+export function pickBuilding<T extends { name: string }>(
+  text: string,
+  buildings: T[],
+): T | null {
+  const named = buildings.filter((b) => seesBuilding(text, b.name));
+  return named.length === 1 ? named[0] : null;
+}
+
 export function readBill(text: string, buildingName: string): BillRead {
   const amounts: Partial<Record<BillItemKey, number>> = {};
   let sum = 0;
@@ -123,9 +132,13 @@ export function readBill(text: string, buildingName: string): BillRead {
 export function readChecks(
   read: BillRead,
   month: string,
+  hasBuilding = true,
 ): { label: string; ok: boolean | null }[] {
   return [
-    { label: "The building's name is on the bill", ok: read.buildingSeen },
+    {
+      label: "The building's name is on the bill",
+      ok: hasBuilding ? read.buildingSeen : null,
+    },
     {
       label: "The month you chose is on the bill",
       ok: month ? read.months.includes(month) : null,

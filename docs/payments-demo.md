@@ -8,8 +8,21 @@
 | Month  | 30   | $14.99 | $0.50   | $14.25        | $14.03             |
 | Season | 90   | $24.99 | $0.28   | $23.96        | $23.59             |
 
-- **Same features in every pass.** The renter only chooses how long. The old passes differed in
-  small ways that were hard to explain.
+- **Each pass has its own features (changed 12/1/2026).** They were the same in every pass, so nothing
+  but days set them apart.
+
+  |                             | Week | Month | Season |
+  | --------------------------- | ---- | ----- | ------ |
+  | Places with drive times     | 2    | 5     | 5      |
+  | Homes in the report         | 3    | 6     | 6      |
+  | Roommate matches and intros | no   | yes   | yes    |
+
+- **The extras are locked in the demo too.** The demo checkout gives a pass free, so the locked, buy,
+  unlocked flow can be shown. `NEXT_PUBLIC_DEMO_MODE` no longer opens Plus.
+- **Where each lock is:** drive times on our server; roommates on our server and in the database
+  (`has_roommate_pass()`); the report on the page only, because every fact in it is free on the building
+  pages. The number of places is counted on the device, where places are kept.
+- **Moving up from Week** starts now and adds the Week days that were left. Other passes queue.
 - **Why 90 days:** Ana (DESIGN.md) starts six weeks before she arrives. The old longest pass, 28
   days, ended before she landed.
 - **Why these prices:** SpareRoom lists about $14 to $15 for a week and $28 to $30 for four weeks
@@ -20,7 +33,7 @@
 - **Kept** is after Stripe's 2.9% + 30 cents, plus 1.5% for a foreign card
   ([pricing](https://stripe.com/pricing)), before tax, refunds and currency conversion. Check
   again before payments start.
-- **What people pay for:** time with four extras. Drive times to 5 places of their own, seeing roommate
+- **What people pay for:** up to four extras. Drive times to 5 places of their own, seeing roommate
   matches, asking for introductions, and a printable shortlist report. The report and drive times are
   worth something to a renter who wants no roommate.
 - **No roommate sale without roommates:** the page shows how many real people are looking, by city (3 or
@@ -33,13 +46,13 @@
   from the day this goes live. PRD kill rule: if under 5% of renters who see the offer join the
   waitlist, drop the passes.
 
-|                                                      | Free              | With any pass |
-| ---------------------------------------------------- | ----------------- | ------------- |
-| Make a roommate profile                              | yes               | yes           |
-| See how many people are in your city                 | yes               | yes           |
-| See matches and percentages, ask for an introduction |                   | yes           |
-| Answer an introduction someone sent you              | yes               | yes           |
-| Chat after you both accept                           | yes (both people) | yes           |
+|                                                      | Free              | With Month or Season |
+| ---------------------------------------------------- | ----------------- | -------------------- |
+| Make a roommate profile                              | yes               | yes                  |
+| See how many people are in your city                 | yes               | yes                  |
+| See matches and percentages, ask for an introduction |                   | yes                  |
+| Answer an introduction someone sent you              | yes               | yes                  |
+| Chat after you both accept                           | yes (both people) | yes                  |
 
 Free profiles keep supply growing. Free answering and chatting means a paying person never hits a
 wall on the other side.
@@ -53,13 +66,12 @@ in the database function `buy_demo_pass()`. Change both together.
 `/plus/checkout?pass=month` shows Review, Pay and Done. It shows a made-up test card
 (4242 4242 4242 4242) that can't be edited, and never reads real card details. "Pay" calls the
 database function `buy_demo_pass()`, which adds a pass to the signed-in account with source
-`demo`. Passes stack: a new one starts when the running one ends. Limits: 5 demo purchases a
+`demo`. Passes stack: a new one starts when the last one ends, except moving up from Week. Limits: 5 demo purchases a
 day per person.
 
 Where the pass shows: the profile menu ("My pass", days left), the Account page, the Plus page.
 
-While `NEXT_PUBLIC_DEMO_MODE` is on (the default), every signed-in renter gets Plus features
-free anyway. To see the passes control access, run with `NEXT_PUBLIC_DEMO_MODE=off`.
+The extras are locked without a pass, in the demo as well. Buy one in the demo checkout to unlock them.
 
 ## Switching to real payments later (Stripe)
 

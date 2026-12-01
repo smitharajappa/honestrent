@@ -186,7 +186,7 @@ function MatchCard({
           </Button>
         ) : (
           <ButtonLink href="/plus" variant="secondary">
-            Introductions come with a pass
+            Introductions come with a Month or Season pass
           </ButtonLink>
         )}
         {message && (
@@ -345,9 +345,9 @@ export function RoommatesPanel() {
                 {cityCount} {cityCount === 1 ? "person" : "people"} in {profile.city}
               </h2>
               <p className="mt-1 text-text-muted">
-                Your profile is free. A pass shows who fits your habits, room type and
-                community, and lets you ask for an introduction. Answering an introduction
-                someone sent you, and chatting, are always free.
+                Your profile is free. A Month or Season pass shows who fits your habits,
+                room type and community, and lets you ask for an introduction. Answering
+                an introduction someone sent you, and chatting, are always free.
               </p>
               <ButtonLink href="/plus" className="mt-4">
                 See passes
@@ -390,7 +390,7 @@ export function RoommatesPanel() {
             </summary>
             <p className="mb-3 mt-1 text-sm text-text-muted">
               Made-up people scored against a made-up renter with the same rules we use
-              for real matches. A {scores[0]}% match shares habits and a community,{" "}
+              for real matches. The {scores[0]}% match shares habits and a community,{" "}
               {scores[1]}% fits some things, 0% shares almost nothing.
             </p>
             <ul className="grid gap-4 md:grid-cols-3">

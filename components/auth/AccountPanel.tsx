@@ -205,7 +205,7 @@ export function AccountPanel() {
           {!status || !status.signedIn ? (
             <p className="text-sm text-text-muted">Checking…</p>
           ) : (
-            <PassStatus pass={status.pass} demoOpen={status.demoOpen} hideLink />
+            <PassStatus pass={status.pass} hideLink />
           )}
           <ButtonLink
             href="/plus"
