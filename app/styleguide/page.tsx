@@ -14,6 +14,9 @@ import { TrustNotes } from "@/components/TrustNotes";
 import { ProfileMenuPanel } from "@/components/auth/ProfileMenu";
 import { CostReveal } from "@/components/home/CostReveal";
 import { EveryCharge } from "@/components/building/EveryCharge";
+import { PriceHistory } from "@/components/building/PriceHistory";
+import { ReportedNote } from "@/components/building/ReportedNote";
+import { YourRights } from "@/components/building/YourRights";
 import type { Building } from "@/lib/types";
 import { PassStatus } from "@/components/plus/PassStatus";
 import { Avatar } from "@/components/ui/Avatar";
@@ -325,6 +328,39 @@ export default function StyleguidePage() {
             asOf: null,
             reportCount: null,
           }}
+        />
+      </Section>
+
+      <Section title="Your rights, price history and reported note (made-up)">
+        <YourRights
+          rules={[
+            {
+              id: "r1",
+              state: "TX",
+              city: null,
+              title: "Example rule",
+              body: "One plain sentence about the rule.",
+              effective_date: null,
+              source_name: "Example source",
+              source_url: "https://example.com",
+              last_checked: "2026-12-01",
+              sort: 1,
+            },
+          ]}
+        />
+        <div className="mt-6">
+          <PriceHistory
+            rows={[
+              { plan_name: "1 bed", rent_usd: 1149, recorded_on: "2026-11-01" },
+              { plan_name: "1 bed", rent_usd: 1269, recorded_on: "2026-12-01" },
+            ]}
+          />
+        </div>
+        <ReportedNote
+          building={{ id: "x", self_reported_on: "2026-12-01" } as unknown as Building}
+        />
+        <ReportedNote
+          building={{ id: "x", self_reported_on: null } as unknown as Building}
         />
       </Section>
 

@@ -103,5 +103,7 @@ export type Building = ApprovalCriteria & {
   building_utility_items?: UtilityItem[];
   /** Usage-based, one-time and optional charges (added 1 Dec 2026). */
   charges?: Charge[];
+  /** The day the building reported its own figures, set by the team after checking. */
+  self_reported_on?: string | null;
   renter_bills?: RenterBillSummary[];
 };

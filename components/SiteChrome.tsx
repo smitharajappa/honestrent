@@ -58,6 +58,18 @@ export function SiteFooter() {
             Share a bill
           </Link>{" "}
           <Link
+            href="/for-buildings"
+            className="font-semibold text-brand-text underline underline-offset-2"
+          >
+            For buildings
+          </Link>{" "}
+          <Link
+            href="/how-we-make-money"
+            className="font-semibold text-brand-text underline underline-offset-2"
+          >
+            How we make money
+          </Link>{" "}
+          <Link
             href="/privacy"
             className="font-semibold text-brand-text underline underline-offset-2"
           >

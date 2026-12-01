@@ -22,6 +22,7 @@ const ROUND_2_COLUMNS = `${BASE_COLUMNS},
 // that hasn't had the update yet (for example a preview before it is merged).
 const SAMPLE_COLUMNS = `${ROUND_2_COLUMNS}, sample`;
 const CHARGE_COLUMNS = `${SAMPLE_COLUMNS}, charges`; // Added 1 Dec 2026.
+const REPORTED_COLUMNS = `${CHARGE_COLUMNS}, self_reported_on`;
 
 type Failure = { ok: false; reason: "not_configured" | "query_failed" };
 export type BuildingsResult = { ok: true; buildings: Building[] } | Failure;
@@ -95,6 +96,8 @@ async function selectBuildings(
     const q = supabase.from("buildings").select(columns);
     return id ? q.eq("id", id) : q;
   };
+  const withReported = await run(REPORTED_COLUMNS);
+  if (!withReported.error) return withReported;
   const withCharges = await run(CHARGE_COLUMNS);
   if (!withCharges.error) return withCharges;
   const withSample = await run(SAMPLE_COLUMNS);

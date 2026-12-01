@@ -39,6 +39,11 @@ import { BillSplit } from "@/components/BillSplit";
 import { MoveInCashCard } from "@/components/building/MoveInCashCard";
 import { SectionNav, type NavItem } from "@/components/building/SectionNav";
 import { UtilitiesSection } from "@/components/building/UtilitiesSection";
+import { PriceHistory } from "@/components/building/PriceHistory";
+import { ReportedNote } from "@/components/building/ReportedNote";
+import { YourRights } from "@/components/building/YourRights";
+import { fetchPriceRows } from "@/lib/priceHistory";
+import { fetchRules } from "@/lib/rights";
 import { EveryCharge } from "@/components/building/EveryCharge";
 import { UtilitiesLine } from "@/components/ResultCard";
 import {
@@ -145,7 +150,11 @@ export default async function BuildingPage({
         CAMPUS,
       )
     : null;
-  const safety = hasPin ? await fetchSafety(building.id) : null;
+  const [safety, rules, priceRows] = await Promise.all([
+    hasPin ? fetchSafety(building.id) : null,
+    fetchRules(building.city),
+    fetchPriceRows(building.id),
+  ]);
   const navItems: NavItem[] = [
     !mapOnly && { id: "fees", label: "Every charge" },
     !mapOnly && { id: "utilities", label: "Utilities" },
@@ -157,6 +166,7 @@ export default async function BuildingPage({
     !mapOnly && cheapest && { id: "move-in", label: "Move-in cash" },
     !mapOnly && { id: "documents", label: "Documents" },
     !mapOnly && { id: "approval", label: "Approval" },
+    !mapOnly && rules.length > 0 && { id: "rights", label: "Your rights" },
     !mapOnly && { id: "interest", label: "Apply" },
   ].filter((i): i is NavItem => Boolean(i));
   const crimeMap = OFFICIAL_CRIME_MAPS[building.city];
@@ -236,7 +246,10 @@ export default async function BuildingPage({
           {mapOnly ? (
             <Badge tone="warning">Prices not verified yet</Badge>
           ) : (
-            <VerifiedNote lastVerified={building.last_verified} today={today} />
+            <>
+              <VerifiedNote lastVerified={building.last_verified} today={today} />
+              <ReportedNote building={building} />
+            </>
           )}
         </div>
       </section>
@@ -535,6 +548,12 @@ export default async function BuildingPage({
                 </Section>
               )}
 
+              {priceRows.length > 0 && (
+                <Section id="price-history" title="Price history">
+                  <PriceHistory rows={priceRows} />
+                </Section>
+              )}
+
               <Section id="deals" title="Move-in deals">
                 {deals.length === 0 ? (
                   <p className="text-sm text-text-muted">No current deals.</p>
@@ -656,6 +675,12 @@ export default async function BuildingPage({
                   </p>
                 </Tip>
               </Section>
+
+              {rules.length > 0 && (
+                <Section id="rights" title="Your rights here">
+                  <YourRights rules={rules} />
+                </Section>
+              )}
 
               {roommateInterest > 0 && (
                 <InfoNote className="mt-6">
