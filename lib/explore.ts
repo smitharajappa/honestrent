@@ -1,4 +1,4 @@
-// Filtering, sorting, roommate split and insight numbers for the results page.
+// Filtering, sorting and insight numbers for the results page.
 // Pure functions, so they're tested and run the same in the browser and on the server.
 
 import { milesBetween } from "./map";
@@ -14,11 +14,9 @@ export type BedroomFilter = 0 | 1 | 2 | 3; // 3 means "3 or more"
 export const NEAR_UTD_MILES = 3;
 
 export type ExploreOptions = {
-  budget: number; // the renter's own share per month, utilities included
+  budget: number; // per month, utilities included
   moveIn: string;
   today: string;
-  /** People sharing the apartment (1 = living alone). Each person gets a bedroom. */
-  people: number;
   bedrooms: BedroomFilter[]; // empty = any
   cities: string[]; // empty = any
   dealsOnly: boolean;
@@ -41,8 +39,6 @@ export type ExploreItem = {
   utilities: UtilityView;
   /** Real cost + average utilities: what Honest Rent ranks by. */
   estimatedTotal: number;
-  /** Estimated total divided between the people sharing. */
-  perPerson: number;
   /** Positive when the estimated total is below the advertised rent. */
   savingsVsAd: number;
   matchingPlanCount: number;
@@ -55,7 +51,6 @@ export const DEFAULT_OPTIONS: Omit<
   ExploreOptions,
   "budget" | "moveIn" | "today" | "profile"
 > = {
-  people: 1,
   bedrooms: [],
   cities: [],
   dealsOnly: false,
@@ -94,11 +89,9 @@ export function inArea(building: Building, area: string | null | undefined): boo
 
 /**
  * For each building, keep floor plans that are available by move-in, match the
- * bedroom filter, give each person a bedroom, and fit the per-person budget
- * (estimated total, utilities included). Show the cheapest one, then filter and sort.
+ * bedroom filter, and fit the budget (estimated total, utilities included). Show the cheapest one, then filter and sort.
  */
 export function explore(buildings: Building[], o: ExploreOptions): ExploreItem[] {
-  const people = Math.max(1, Math.floor(o.people));
   const items: ExploreItem[] = [];
 
   for (const building of buildings) {
@@ -113,7 +106,6 @@ export function explore(buildings: Building[], o: ExploreOptions): ExploreItem[]
     const matches = building.floor_plans
       .filter((plan) => plan.available_from <= o.moveIn)
       .filter((plan) => matchesBedrooms(plan, o.bedrooms))
-      .filter((plan) => people === 1 || plan.bedrooms >= people)
       .map((plan) => {
         const cost = realMonthlyCost(
           plan,
@@ -128,20 +120,18 @@ export function explore(buildings: Building[], o: ExploreOptions): ExploreItem[]
           cost,
           utilities,
           estimatedTotal,
-          perPerson: Math.round(estimatedTotal / people),
         };
       })
-      .filter((m) => m.perPerson <= o.budget)
+      .filter((m) => m.estimatedTotal <= o.budget)
       .sort((a, b) => a.estimatedTotal - b.estimatedTotal);
 
     if (matches.length === 0) continue;
     const best = matches[0];
 
-    // Approval is checked against each person's share of the rent.
     // Buildings whose approval rules we haven't confirmed get no fit badge.
     const fit =
       o.profile && building.approval_known
-        ? approvalFit(o.profile, building, Math.round(best.plan.rent_usd / people))
+        ? approvalFit(o.profile, building, best.plan.rent_usd)
         : null;
     if (o.goodFitOnly && fit?.level !== "good") continue;
 
@@ -160,7 +150,6 @@ export function explore(buildings: Building[], o: ExploreOptions): ExploreItem[]
       cost: best.cost,
       utilities: best.utilities,
       estimatedTotal: best.estimatedTotal,
-      perPerson: best.perPerson,
       savingsVsAd: best.cost.advertisedRent - best.estimatedTotal,
       matchingPlanCount: matches.length,
       fit,
@@ -239,7 +228,7 @@ export function applicationFeesSaved(
 export function activeFilterCount(
   o: Pick<
     ExploreOptions,
-    "bedrooms" | "cities" | "dealsOnly" | "goodFitOnly" | "people" | "nearUtd"
+    "bedrooms" | "cities" | "dealsOnly" | "goodFitOnly" | "nearUtd"
   >,
 ): number {
   return (
@@ -247,7 +236,6 @@ export function activeFilterCount(
     (o.cities.length > 0 ? 1 : 0) +
     (o.dealsOnly ? 1 : 0) +
     (o.goodFitOnly ? 1 : 0) +
-    (o.nearUtd ? 1 : 0) +
-    (o.people > 1 ? 1 : 0)
+    (o.nearUtd ? 1 : 0)
   );
 }

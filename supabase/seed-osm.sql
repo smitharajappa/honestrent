@@ -25,8 +25,6 @@ from (values
     ('K Avenue Lofts', 'Address not confirmed, Plano, TX', 'Plano', '2026-10-31', 33.032503, -96.699926, null, 'osm'),
     ('La Ventura Apartments', '2600 Ventura Drive, Plano, TX 75093', 'Plano', '2026-10-31', 33.034298, -96.797002, null, 'osm'),
     ('Legacy North', 'Address not confirmed, Plano, TX', 'Plano', '2026-10-31', 33.081806, -96.8202, null, 'osm'),
-    ('Legacy Village Apartments', 'Address not confirmed, Plano, TX', 'Plano', '2026-10-31', 33.073803, -96.820415, null, 'osm'),
-    ('MAA Legacy', 'Address not confirmed, Plano, TX', 'Plano', '2026-10-31', 33.075195, -96.82057, null, 'osm'),
     ('Mariposa', 'Address not confirmed, Plano, TX', 'Plano', '2026-10-31', 33.06778, -96.83115, null, 'osm'),
     ('Mission Gate', '8025 Ohio Drive, Plano, TX', 'Plano', '2026-10-31', 33.086813, -96.797175, null, 'osm'),
     ('Morada', 'Address not confirmed, Plano, TX', 'Plano', '2026-10-31', 33.018834, -96.699888, null, 'osm'),

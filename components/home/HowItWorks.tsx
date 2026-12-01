@@ -6,7 +6,7 @@ import { CostReveal } from "./CostReveal";
 const STEPS = [
   {
     title: "Enter your budget and move-in date.",
-    body: "Your own share if you live with roommates.",
+    body: "Rent, fees and utilities together.",
   },
   {
     title: "Answer 3 private questions.",

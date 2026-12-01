@@ -121,18 +121,6 @@ describe("explore", () => {
     expect(explore([big], opts({ bedrooms: [3] }))).toHaveLength(1);
   });
 
-  it("splits cost between roommates and gives each a bedroom", () => {
-    // 2 people: only the 2-bed qualifies. (1700 + 100) / 2 = 900 each.
-    const [item] = explore([planoFees], opts({ people: 2 }));
-    expect(item.plan.id).toBe("p2");
-    expect(item.perPerson).toBe(900);
-  });
-
-  it("compares the budget with each person's share", () => {
-    expect(explore([planoFees], opts({ people: 2, budget: 899 }))).toHaveLength(0);
-    expect(explore([planoFees], opts({ people: 2, budget: 900 }))).toHaveLength(1);
-  });
-
   it("keeps only good fits when asked, and sorts by fit", () => {
     const profile = {
       income: "45-60k",
@@ -157,15 +145,6 @@ describe("explore", () => {
     expect(items).toHaveLength(1);
     expect(items[0].fit).toBeNull();
     expect(explore([unconfirmed], opts({ profile, goodFitOnly: true }))).toHaveLength(0);
-  });
-
-  it("checks approval against each person's share of the rent", () => {
-    // $45k = $3,750/mo. Alone, 3 x 1700 = 5,100 fails; shared by 2, 3 x 850 = 2,550 passes.
-    const profile = { income: "45-60k", credit: "740-plus", idType: "ssn" } as const;
-    const alone = explore([planoFees], opts({ profile, bedrooms: [2] }))[0];
-    const shared = explore([planoFees], opts({ profile, people: 2 }))[0];
-    expect(alone.fit?.level).toBe("unlikely");
-    expect(shared.fit?.level).toBe("good");
   });
 });
 
@@ -195,9 +174,8 @@ describe("activeFilterCount", () => {
         ...DEFAULT_OPTIONS,
         bedrooms: [1, 2],
         cities: ["Plano"],
-        people: 2,
       }),
-    ).toBe(3);
+    ).toBe(2);
   });
 });
 

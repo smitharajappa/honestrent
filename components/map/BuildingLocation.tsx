@@ -17,10 +17,13 @@ import { LazyMap } from "./LazyMap";
 export function BuildingLocation({
   pin,
   places,
+  placesLoaded = true,
   miles,
 }: {
   pin: MapPin;
   places: Place[];
+  /** False where we haven't loaded nearby places: no counts are shown. */
+  placesLoaded?: boolean;
   /** Straight-line miles to campus, for the text fallback. */
   miles: number;
 }) {
@@ -58,42 +61,48 @@ export function BuildingLocation({
         summary={`${pin.name} is about ${miles.toFixed(1)} miles from ${CAMPUS.name} in a straight line.`}
         className="h-72 sm:h-96"
       />
-      <div
-        role="group"
-        aria-label="Show nearby places on the map"
-        className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1"
-      >
-        {PLACE_KINDS.map(({ kind, tab, color }) => {
-          const on = visible.includes(kind);
-          return (
-            <button
-              key={kind}
-              type="button"
-              aria-pressed={on}
-              onClick={() => toggle(kind)}
-              className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3.5 text-sm font-medium ${
-                on
-                  ? "border-brand bg-brand text-brand-fg"
-                  : "border-border-strong bg-surface text-text"
-              }`}
-            >
-              <span
-                aria-hidden="true"
-                className="size-2.5 rounded-full"
-                style={{ background: `var(${color})` }}
-              />
-              {tab}
-              <span
-                className={
-                  on ? "text-brand-fg/90 tabular-nums" : "text-text-muted tabular-nums"
-                }
+      {placesLoaded ? (
+        <div
+          role="group"
+          aria-label="Show nearby places on the map"
+          className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1"
+        >
+          {PLACE_KINDS.map(({ kind, tab, color }) => {
+            const on = visible.includes(kind);
+            return (
+              <button
+                key={kind}
+                type="button"
+                aria-pressed={on}
+                onClick={() => toggle(kind)}
+                className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3.5 text-sm font-medium ${
+                  on
+                    ? "border-brand bg-brand text-brand-fg"
+                    : "border-border-strong bg-surface text-text"
+                }`}
               >
-                {counts[kind]}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+                <span
+                  aria-hidden="true"
+                  className="size-2.5 rounded-full"
+                  style={{ background: `var(${color})` }}
+                />
+                {tab}
+                <span
+                  className={
+                    on ? "text-brand-fg/90 tabular-nums" : "text-text-muted tabular-nums"
+                  }
+                >
+                  {counts[kind]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <p className="mt-3 text-sm text-text-muted">
+          We haven&apos;t loaded nearby shops and stops for this city yet.
+        </p>
+      )}
     </div>
   );
 }

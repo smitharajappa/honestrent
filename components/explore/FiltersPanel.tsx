@@ -5,7 +5,7 @@ import { cn } from "../ui/cn";
 
 export type FilterState = Pick<
   ExploreOptions,
-  "people" | "bedrooms" | "cities" | "dealsOnly" | "goodFitOnly" | "nearUtd"
+  "bedrooms" | "cities" | "dealsOnly" | "goodFitOnly" | "nearUtd"
 >;
 
 type Props = {
@@ -30,23 +30,6 @@ function toggle<T>(list: T[], item: T): T[] {
 export function FiltersPanel({ value, onChange, cities, hasApprovalAnswers }: Props) {
   return (
     <div className="space-y-6">
-      <Group title="Living with">
-        {[1, 2, 3].map((n) => (
-          <Chip
-            key={n}
-            on={value.people === n}
-            onClick={() => onChange({ ...value, people: n })}
-          >
-            {n === 1 ? "Just me" : `${n} people`}
-          </Chip>
-        ))}
-        {value.people > 1 && (
-          <p className="w-full text-xs text-text-muted">
-            Prices show each person&apos;s share. Everyone gets their own bedroom.
-          </p>
-        )}
-      </Group>
-
       <Group title="Bedrooms">
         {BEDROOMS.map((b) => (
           <Chip

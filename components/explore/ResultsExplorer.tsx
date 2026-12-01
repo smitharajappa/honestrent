@@ -9,7 +9,6 @@ import { suggestAlternatives } from "@/lib/cost";
 import {
   activeFilterCount,
   applicationFeesSaved,
-  DEFAULT_OPTIONS,
   explore,
   insight as getInsight,
   type SortKey,
@@ -60,7 +59,6 @@ const SORTS: { value: SortKey; label: string }[] = [
 ];
 
 const NO_FILTERS: FilterState = {
-  people: DEFAULT_OPTIONS.people,
   bedrooms: [],
   cities: [],
   dealsOnly: false,
@@ -87,7 +85,7 @@ export function ResultsExplorer({
       moveIn,
       profile,
       fitLevel: item.fit?.level ?? null,
-      adults: effectiveFilters.people,
+      adults: 1,
     });
     return cash.missing.length > 0 ? null : cash.total;
   };
@@ -137,7 +135,7 @@ export function ResultsExplorer({
   const pins = useMemo<MapPin[]>(
     () =>
       items.flatMap((item) => {
-        const { building, cost, perPerson } = item;
+        const { building, cost } = item;
         if (building.latitude === null || building.longitude === null) return [];
         return [
           {
@@ -145,9 +143,7 @@ export function ResultsExplorer({
             name: building.name,
             latitude: building.latitude,
             longitude: building.longitude,
-            label: formatUsd(
-              effectiveFilters.people > 1 ? perPerson : cost.realMonthlyCost,
-            ),
+            label: formatUsd(cost.realMonthlyCost),
             href: browsing
               ? `/buildings/${building.id}`
               : searchHref(`/buildings/${building.id}`, { budget, moveIn, area }),
@@ -155,7 +151,7 @@ export function ResultsExplorer({
           },
         ];
       }),
-    [items, effectiveFilters.people, browsing, budget, moveIn, profile, area],
+    [items, browsing, budget, moveIn, profile, area],
   );
   // Real places with no prices yet: shown grey on the map, never ranked.
   const mapOnlyPins = useMemo<MapPin[]>(
@@ -184,7 +180,7 @@ export function ResultsExplorer({
   // Offered under every "Unlikely" card, so a refusal always comes with a next step.
   const firstGoodFit = items.find((i) => i.fit?.level === "good");
   const stats = getInsight(items);
-  const feesSaved = applicationFeesSaved(items, effectiveFilters.people);
+  const feesSaved = applicationFeesSaved(items, 1);
   const filterCount = activeFilterCount(effectiveFilters);
   const cities = [...new Set(buildings.map((b) => b.city))].sort();
 
@@ -281,8 +277,7 @@ export function ResultsExplorer({
                 </>
               ) : (
                 <>
-                  {area ? `${area} · ` : ""}Under {formatUsd(budget)}/mo
-                  {filters.people > 1 ? " per person" : ""} · Move in by{" "}
+                  {area ? `${area} · ` : ""}Under {formatUsd(budget)}/mo · Move in by{" "}
                   {formatDate(moveIn)}
                 </>
               )}
@@ -452,7 +447,7 @@ export function ResultsExplorer({
               </InfoNote>
             )}
             <p className="mt-2 text-sm text-text-muted">
-              Teal pins show the real monthly cost. Tap a pin to open the apartment.
+              Blue pins show the real monthly cost. Tap a pin to open the apartment.
               {mapOnlyPins.length > 0 &&
                 ` Grey dots are ${mapOnlyPins.length} more real communities whose prices we haven't verified yet.`}
             </p>
@@ -468,7 +463,6 @@ export function ResultsExplorer({
                 rank={effectiveSort === "cost" ? index + 1 : undefined}
                 index={index}
                 today={today}
-                people={effectiveFilters.people}
                 detailHref={linkTo(`/buildings/${item.building.id}`)}
                 fromLabel={fromLabel}
                 moveInTotal={moveInTotalFor(item)}

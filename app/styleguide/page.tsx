@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { CostStrip } from "@/components/ResultCard";
 import { MapThumb } from "@/components/map/MapThumb";
-import { CostReceipt } from "@/components/CostReceipt";
+import { BillSplit } from "@/components/BillSplit";
 import { FitDisplay, FitUnconfirmed } from "@/components/approval/FitBadge";
 import { LocateButton } from "@/components/location/LocateButton";
-import { HiddenCostBanner } from "@/components/building/HiddenCostBanner";
 import { SectionNav } from "@/components/building/SectionNav";
 import { BuildingLocation } from "@/components/map/BuildingLocation";
 import { LazyMap } from "@/components/map/LazyMap";
@@ -299,13 +298,32 @@ export default function StyleguidePage() {
         </p>
       </Section>
 
-      <Section title="Cost receipt">
-        <CostReceipt
+      <Section title="Bill split (made-up numbers)">
+        <BillSplit
+          large
+          building={
+            {
+              building_fees: [{ id: "f1", name: "Valet trash", monthly_usd: 100 }],
+              charges: [
+                { when: "usage", name: "Water", amount: "Amount not published" },
+                { when: "usage", name: "Electricity", amount: "about $80/mo" },
+              ],
+            } as unknown as Building
+          }
           cost={{
             advertisedRent: 1225,
             monthlyFees: 100,
             monthlyDealSavings: 141,
             realMonthlyCost: 1184,
+          }}
+          utilities={{
+            source: "unknown",
+            known: false,
+            avg: 0,
+            low: 0,
+            high: 0,
+            asOf: null,
+            reportCount: null,
           }}
         />
       </Section>
@@ -402,26 +420,7 @@ export default function StyleguidePage() {
         />
       </Section>
 
-      <Section title="Hidden-cost banner and section bar (made-up numbers)">
-        <HiddenCostBanner
-          planName="1 Bed, 700 sq ft"
-          total={1210}
-          cost={{
-            advertisedRent: 963,
-            monthlyFees: 90,
-            monthlyDealSavings: 74,
-            realMonthlyCost: 979,
-          }}
-          utilities={{
-            known: true,
-            avg: 231,
-            low: 190,
-            high: 280,
-            source: "renters",
-            reportCount: 3,
-            asOf: "2026-10-31",
-          }}
-        />
+      <Section title="Section bar">
         <div className="mt-4">
           <SectionNav
             items={[
