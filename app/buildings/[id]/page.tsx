@@ -494,8 +494,8 @@ export default async function BuildingPage({
                     </>
                   ) : (
                     <p className="text-sm text-text-muted">
-                      We don&apos;t have official incident counts for {building.city} yet,
-                      because the city doesn&apos;t publish them as open data.
+                      We don&apos;t have incident counts near this building yet. We only
+                      use counts a city publishes as open data.
                     </p>
                   )}
                   <InfoNote className="mt-4">

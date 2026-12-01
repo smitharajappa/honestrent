@@ -25,20 +25,13 @@ const CITY_SQ_MILES = 340;
 const SOURCE_URL =
   "https://www.dallasopendata.com/Public-Safety/Police-Incidents/qv6i-rri7";
 
-// Dallas buildings in our seed files: name, latitude, longitude.
-const buildings = [];
-for (const file of ["seed-live.sql", "seed-osm.sql"]) {
-  const sql = readFileSync(`supabase/${file}`, "utf8");
-  for (const m of sql.matchAll(
-    /\('([^']+)',\s*'[^']*',\s*'Dallas',\s*'[^']*',\s*(-?\d+\.\d+),\s*(-?\d+\.\d+)/g,
-  )) {
-    buildings.push({
-      name: m[1].replaceAll("''", "'"),
-      lat: Number(m[2]),
-      lng: Number(m[3]),
-    });
-  }
-}
+// Dallas buildings in seed-live.sql: name, latitude, longitude.
+const live = readFileSync("supabase/seed-live.sql", "utf8");
+const data = live.match(/\$data\$(\[[\s\S]*?\])\$data\$/);
+if (!data) throw new Error("No building data found in supabase/seed-live.sql.");
+const buildings = JSON.parse(data[1])
+  .filter((b) => b.city === "Dallas")
+  .map((b) => ({ name: b.name, lat: b.lat, lng: b.lon }));
 if (buildings.length === 0)
   throw new Error("No Dallas buildings found in the seed files.");
 
