@@ -39,7 +39,8 @@ export type ApprovalCriteria = {
   min_credit_score: number | null;
   accepts_no_ssn: boolean;
   accepts_guarantor: boolean;
-  accepts_international_credit: boolean;
+  /** null = the building doesn't say, so we don't guess. */
+  accepts_international_credit: boolean | null;
   /** Finer ID rules. Missing or null = not asked yet: falls back to accepts_no_ssn. */
   accepts_itin?: boolean | null;
   accepts_passport_only?: boolean | null;
@@ -77,6 +78,9 @@ export function idCheck(
 function ssnRuleText(c: ApprovalCriteria): string {
   const itin = c.accepts_itin ?? c.accepts_no_ssn;
   const passport = c.accepts_passport_only ?? c.accepts_no_ssn;
+  // A passport was confirmed but nobody has said anything about an ITIN.
+  if (passport && c.accepts_itin == null && c.accepts_passport_only)
+    return "Not required (passport OK)";
   if (itin && passport) return "Not required (ITIN or passport OK)";
   if (itin) return "Not required with an ITIN (passport only not accepted)";
   if (passport) return "Not required (passport OK)";
@@ -95,7 +99,9 @@ export function describeCriteria(
     {
       label: "Credit score",
       value:
-        c.min_credit_score === null ? "No minimum" : `${c.min_credit_score} or higher`,
+        c.min_credit_score === null
+          ? "No minimum stated"
+          : `${c.min_credit_score} or higher`,
     },
     {
       label: "SSN",
@@ -104,7 +110,12 @@ export function describeCriteria(
     { label: "Guarantor", value: c.accepts_guarantor ? "Accepted" : "Not accepted" },
     {
       label: "International credit report",
-      value: c.accepts_international_credit ? "Accepted" : "Not accepted",
+      value:
+        c.accepts_international_credit === null
+          ? "Not stated"
+          : c.accepts_international_credit
+            ? "Accepted"
+            : "Not accepted",
     },
   ];
 }
@@ -167,7 +178,7 @@ export function approvalFit(
       level: "good",
       reason:
         criteria.min_credit_score === null
-          ? "No minimum credit score, and your income meets the rule."
+          ? "No minimum credit score stated, and your income meets the rule."
           : usesInternationalCredit
             ? "Accepts international credit reports, and your income meets the rule."
             : "Your income and credit meet this building's rules.",

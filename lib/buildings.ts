@@ -51,6 +51,11 @@ export function normalize(
   };
 }
 
+/** Made-up test buildings stay in the database but are never shown to renters. */
+export function withoutSamples(buildings: Building[]): Building[] {
+  return buildings.filter((b) => !b.sample);
+}
+
 /** Renter-reported totals (at least 3 accepted reports per building and size). */
 async function fetchRenterBills(
   supabase: NonNullable<ReturnType<typeof getSupabase>>,
@@ -129,7 +134,9 @@ export async function fetchBuildings(): Promise<BuildingsResult> {
   const rows = (data ?? []) as unknown as Record<string, unknown>[];
   return {
     ok: true,
-    buildings: rows.map((row) => normalize(row, bills.get(row.id as string))),
+    buildings: withoutSamples(
+      rows.map((row) => normalize(row, bills.get(row.id as string))),
+    ),
   };
 }
 
@@ -152,5 +159,6 @@ export const fetchBuilding = cache(async (id: string): Promise<BuildingResult> =
     return { ok: false, reason: "query_failed" };
   }
   const rows = (data ?? []) as unknown as Record<string, unknown>[];
-  return { ok: true, building: rows[0] ? normalize(rows[0], bills.get(id)) : null };
+  const found = rows.map((row) => normalize(row, bills.get(id)));
+  return { ok: true, building: withoutSamples(found)[0] ?? null };
 });
