@@ -25,11 +25,11 @@ const QUESTIONS = [
   },
   {
     q: "Are the passes different?",
-    a: "Only in length. You pay for time: every pass has the same features.",
+    a: "Yes. Week is for renters who need no roommate: 2 places, a report for 3 homes. Month and Season add roommates, 5 places and 6 homes, and differ only in length.",
   },
   {
     q: "What if I already have a pass?",
-    a: "It keeps working until it ends. A new one starts after it, so you don't lose days.",
+    a: "It keeps working until it ends. A new one starts after it. Moving up from Week starts at once, and the days you had left are added on.",
   },
   {
     q: "Can I get a refund?",
@@ -57,11 +57,12 @@ export default async function PlusPage() {
       <div className="page-container space-y-12 py-8">
         <section aria-labelledby="passes-heading" className="space-y-4">
           <h2 id="passes-heading" className="text-2xl font-bold tracking-tight">
-            Pick how long you need
+            Pick a pass
           </h2>
           <InfoNote>
-            <strong>Demo.</strong> Nothing is charged. Choosing a pass opens a practice
-            checkout, and prices may change.
+            <strong>Demo.</strong> Nothing is charged. The extras are locked until you
+            have a pass: the practice checkout gives you one free, so you can see how it
+            works.
           </InfoNote>
           <PlusPanel />
           <PassCards />
@@ -70,7 +71,7 @@ export default async function PlusPage() {
 
         <section aria-labelledby="compare-heading" className="max-w-3xl">
           <h2 id="compare-heading" className="text-2xl font-bold tracking-tight">
-            What a pass adds
+            What each pass adds
           </h2>
           <div className="mt-3">
             <PassCompare />

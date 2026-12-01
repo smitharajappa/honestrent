@@ -1,5 +1,5 @@
-// Honest Rent Plus passes: fixed length, paid once, no auto-renew. Every pass has the same
-// features, so the only choice is how long.
+// Honest Rent Plus passes: fixed length, paid once, no auto-renew. Week is for renters who need no
+// roommate; Month and Season add roommates and differ only in length.
 // Prices are planned. Nothing is charged until payments are switched on.
 // Why these prices: docs/payments-demo.md.
 
@@ -24,7 +24,7 @@ export const PASSES: Pass[] = [
     name: "Week",
     days: 7,
     cents: 699,
-    bestFor: "You're close to choosing and want to check drive times or one last match.",
+    bestFor: "You're close to choosing and need drive times, not a roommate.",
   },
   {
     id: "month",
@@ -55,19 +55,77 @@ const OLD_PASS_NAMES = new Map(
   }),
 );
 
-/** What every pass adds, and what is free. One list for the passes page and the checkout. */
-export const FEATURES: { label: string; free: boolean }[] = [
-  { label: "Search by real monthly cost, with every published fee", free: true },
-  { label: "Approval fit and the documents to bring", free: true },
-  { label: "Building pages, move-in cash, maps and nearby places", free: true },
-  { label: "Drive times to UT Dallas", free: true },
-  { label: "Save and compare on this device", free: true },
-  { label: "Roommate profile, answering introductions and chat", free: true },
-  { label: "Drive times to up to 5 places you add", free: false },
-  { label: "See your roommate matches and how well you fit", free: false },
-  { label: "Ask for roommate introductions", free: false },
-  { label: "Printable shortlist report for your tours", free: false },
+/** What a pass lets someone do. The same limits are checked on the server. */
+export type Rights = { places: number; report: number; roommates: boolean };
+
+export const NO_RIGHTS: Rights = { places: 0, report: 0, roommates: false };
+const ALL_RIGHTS: Rights = { places: 5, report: 6, roommates: true };
+
+const RIGHTS: Record<PassId, Rights> = {
+  week: { places: 2, report: 3, roommates: false },
+  month: ALL_RIGHTS,
+  season: ALL_RIGHTS,
+};
+
+/** Old passes keep everything until they end. Unknown names give nothing. */
+export function rightsOfPass(id: string): Rights {
+  if (isPassId(id)) return RIGHTS[id];
+  return OLD_PASS_NAMES.has(id) ? ALL_RIGHTS : NO_RIGHTS;
+}
+
+type Cell = string | boolean;
+
+/** What is free and what each pass adds. One list for the passes page and the checkout. */
+export const FEATURES: { label: string; free: Cell; passes: Record<PassId, Cell> }[] = [
+  ...[
+    "Search by real monthly cost, with every published fee",
+    "Approval fit and the documents to bring",
+    "Building pages, move-in cash, maps and nearby places",
+    "Drive times to UT Dallas",
+    "Save and compare on this device",
+    "Roommate profile, answering introductions and chat",
+    "Sharing a real bill",
+  ].map((label) => ({
+    label,
+    free: true,
+    passes: { week: true, month: true, season: true },
+  })),
+  {
+    label: "Drive times to places you add",
+    free: false,
+    passes: {
+      week: `${RIGHTS.week.places} places`,
+      month: `${RIGHTS.month.places} places`,
+      season: `${RIGHTS.season.places} places`,
+    },
+  },
+  {
+    label: "Printable shortlist report",
+    free: false,
+    passes: {
+      week: `${RIGHTS.week.report} homes`,
+      month: `${RIGHTS.month.report} homes`,
+      season: `${RIGHTS.season.report} homes`,
+    },
+  },
+  {
+    label: "See your roommate matches and how well you fit",
+    free: false,
+    passes: { week: false, month: true, season: true },
+  },
+  {
+    label: "Ask for roommate introductions",
+    free: false,
+    passes: { week: false, month: true, season: true },
+  },
 ];
+
+/** The paid lines a pass includes, in words: "Drive times to places you add: 5 places". */
+export function passIncludes(id: PassId): string[] {
+  return FEATURES.filter((f) => f.free !== true && f.passes[id] !== false).map((f) =>
+    f.passes[id] === true ? f.label : `${f.label}: ${f.passes[id]}`,
+  );
+}
 
 /** Is this a pass on sale now? */
 export function isPassId(value: unknown): value is PassId {
@@ -105,14 +163,25 @@ export function activeUntil(
   return latest;
 }
 
-/** A new pass starts when the current one ends, so buying early never wastes days. */
+/**
+ * When a new pass would run. It starts when the last one ends, so buying early never wastes days.
+ * Moving up from a Week pass is different: Month and Season start now, because they add roommates,
+ * and the Week days that were left are added to the end. buy_demo_pass() does the same.
+ */
 export function nextPassWindow(
-  current: Date | null,
-  days: number,
+  rows: PassRow[],
+  pass: PassId,
   now = new Date(),
 ): { start: Date; end: Date } {
-  const start = current && current > now ? current : now;
-  return { start, end: new Date(start.getTime() + days * 86_400_000) };
+  const left = rows.filter((r) => new Date(r.ends_at) > now);
+  const last = activeUntil(left, now) ?? now;
+  const days = passById(pass).days * 86_400_000;
+  const movingUp =
+    rightsOfPass(pass).roommates && !left.some((r) => rightsOfPass(r.pass).roommates);
+  return {
+    start: movingUp ? now : last,
+    end: new Date(last.getTime() + days),
+  };
 }
 
 // ---- what someone has ---------------------------------------------------------------------
@@ -151,4 +220,19 @@ export function currentPass(rows: PassRow[], now = new Date()): CurrentPass | nu
     endsAt: best.end.toISOString(),
     daysLeft: daysLeft(best.end, now),
   };
+}
+
+/** Everything the passes running right now allow, added together. */
+export function rightsOf(rows: PassRow[], now = new Date()): Rights {
+  return rows
+    .filter((r) => new Date(r.starts_at) <= now && new Date(r.ends_at) > now)
+    .map((r) => rightsOfPass(r.pass))
+    .reduce(
+      (a, b) => ({
+        places: Math.max(a.places, b.places),
+        report: Math.max(a.report, b.report),
+        roommates: a.roommates || b.roommates,
+      }),
+      NO_RIGHTS,
+    );
 }

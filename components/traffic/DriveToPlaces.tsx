@@ -52,15 +52,17 @@ export function DriveToPlaces({
   const [loading, setLoading] = useState(false);
   const [adding, setAdding] = useState(false);
 
-  // Adding your own places needs an account and, outside the demo, a pass. Our server
+  // Adding your own places needs an account and a pass. Our server
   // checks this too; this is only so the page can say what to do.
   const gate: "sign-in" | "plus" | null = !accessToken
     ? "sign-in"
-    : plus?.signedIn && !plus.hasPlus
+    : plus?.signedIn && places.length >= plus.rights.places
       ? "plus"
       : null;
 
-  const choices: Choice[] = [CAMPUS_CHOICE, ...places];
+  // Until we know the pass, show every place: the server checks the pass anyway.
+  const allowed = plus?.signedIn ? plus.rights.places : MAX_PLACES;
+  const choices: Choice[] = [CAMPUS_CHOICE, ...places.slice(0, allowed)];
   const current = choices.find((c) => c.id === selected) ?? CAMPUS_CHOICE;
   const result = cache[current.id];
 
@@ -130,6 +132,7 @@ export function DriveToPlaces({
       {adding && (
         <AddPlace
           gate={gate}
+          allowed={plus?.signedIn ? plus.rights.places : 0}
           accessToken={accessToken}
           onClose={() => setAdding(false)}
           onSave={(p) => {
@@ -173,13 +176,18 @@ export function DriveToPlaces({
 
       {places.length > 0 && (
         <ul className="mt-4 divide-y divide-border text-sm">
-          {places.map((p) => (
+          {places.map((p, i) => (
             <li key={p.id} className="flex items-center justify-between gap-3 py-1">
               <span className="min-w-0">
                 <span className="font-medium">{p.label}</span>
                 <span className="block truncate text-xs text-text-muted">
                   {p.address}
                 </span>
+                {i >= allowed && (
+                  <span className="block text-xs text-text-muted">
+                    Locked: your pass doesn&apos;t cover this place.
+                  </span>
+                )}
               </span>
               <button
                 type="button"
@@ -209,11 +217,14 @@ export function DriveToPlaces({
 /** Add a place: type an address, pick the right match, give it a name. */
 function AddPlace({
   gate,
+  allowed,
   accessToken,
   onClose,
   onSave,
 }: {
   gate: "sign-in" | "plus" | null;
+  /** How many places their pass allows. */
+  allowed: number;
   accessToken: string | null;
   onClose: () => void;
   onSave: (p: {
@@ -238,12 +249,16 @@ function AddPlace({
         <p className="font-semibold">
           {gate === "sign-in"
             ? "Sign in to add your own places"
-            : "Adding your own places is part of Honest Rent Plus"}
+            : allowed > 0
+              ? `Your pass covers ${allowed} places`
+              : "Adding your own places comes with a pass"}
         </p>
         <p className="mt-1 text-text-muted">
           {gate === "sign-in"
-            ? "UT Dallas stays free for everyone. An account lets you add up to 5 places, like work or a grocery chain. Signing in is free and has no password."
-            : "UT Dallas stays free. A pass adds drive times to up to 5 places you choose. One payment, no auto-renew."}
+            ? "UT Dallas stays free for everyone. With a pass you can add places, like work or a grocery chain. Signing in is free and has no password."
+            : allowed > 0
+              ? "Remove one to add another. Month and Season cover 5."
+              : "UT Dallas stays free. Week adds 2 places you choose; Month and Season add 5. One payment, no auto-renew."}
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           <ButtonLink
@@ -251,7 +266,7 @@ function AddPlace({
               gate === "sign-in" ? `/sign-in?next=${encodeURIComponent(back)}` : "/plus"
             }
           >
-            {gate === "sign-in" ? "Sign in" : "See Honest Rent Plus"}
+            {gate === "sign-in" ? "Sign in" : "See passes"}
           </ButtonLink>
           <Button type="button" variant="ghost" onClick={onClose}>
             Not now

@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 const HOW = [
   {
     title: "Your phone reads the bill",
-    body: "The photo stays on your device. You check the amounts, then only they are sent.",
+    body: "The photo stays on your device. You check the amounts, sign in, and only they are sent.",
   },
   {
     title: "We check it",

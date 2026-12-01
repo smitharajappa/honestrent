@@ -31,7 +31,7 @@ export type RoommateState =
   | { status: "unavailable" }
   | {
       status: "ok";
-      /** Has a pass that includes roommate matches (or the site is in demo mode). */
+      /** Has a pass that includes roommate matches. The database checks it too. */
       hasAccess: boolean;
       profile: MyProfile | null;
       matches: Match[];
@@ -78,7 +78,7 @@ export async function loadRoommates(token: string | null): Promise<RoommateState
   if (!row) {
     return {
       status: "ok",
-      hasAccess: viewer.hasRoommates,
+      hasAccess: viewer.rights.roommates,
       profile: null,
       matches: [],
       cityCount: 0,
@@ -98,14 +98,16 @@ export async function loadRoommates(token: string | null): Promise<RoommateState
     .eq("city", profile.city)
     .limit(200);
   const list = (others ?? []) as DirectoryProfile[];
+  // Without a pass the directory is empty, so the count comes from its own function.
+  const { data: people } = await sb.rpc("roommate_people_in_my_city");
   return {
     status: "ok",
-    hasAccess: viewer.hasRoommates,
+    hasAccess: viewer.rights.roommates,
     profile,
-    matches: viewer.hasRoommates
+    matches: viewer.rights.roommates
       ? rankMatches(profile, list, 20, new Map(communities.map((c) => [c.id, c.name])))
       : [],
-    cityCount: list.length,
+    cityCount: typeof people === "number" ? people : list.length,
     intros,
     communities,
   };
@@ -162,7 +164,7 @@ export async function removeRoommateProfile(
 export type ActionResult = { ok: true } | { ok: false; error: string };
 const TRY_AGAIN = "That didn't work just now. Please try again in a minute.";
 
-/** Ask someone for an introduction. Needs a pass (free during the demo). */
+/** Ask someone for an introduction. Needs a Month or Season pass. */
 export type AskResult =
   { ok: true; status: "pending" | "accepted" } | { ok: false; error: string };
 
@@ -173,15 +175,17 @@ export async function askIntro(
   const viewer = await viewerFromToken(token);
   const sb = viewer && token ? userClient(token) : null;
   if (!viewer || !sb) return { ok: false, error: "Sign in first." };
-  if (!viewer.hasRoommates)
+  if (!viewer.rights.roommates)
     return {
       ok: false,
-      error: "Introductions come with a pass.",
+      error: "Introductions come with a Month or Season pass.",
     };
 
   const { data, error } = await sb.rpc("ask_roommate_intro", { p_other: otherId });
   if (error?.code === "23505")
     return { ok: false, error: "You already have an introduction with this person." };
+  if (error?.message.includes("Needs a pass"))
+    return { ok: false, error: "Introductions come with a Month or Season pass." };
   if (error?.message.includes("Too many"))
     return {
       ok: false,

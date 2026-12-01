@@ -25,7 +25,7 @@ async function refusal(
 ): Promise<{ needs: Needs; error: string } | null> {
   const viewer = await viewerFromToken(token);
   if (!viewer) return { needs: "sign-in", error: "Sign in to add your own places." };
-  if (!viewer.hasPlus) {
+  if (viewer.rights.places === 0) {
     return {
       needs: "plus",
       error: "Adding your own places is part of a Honest Rent Plus pass.",

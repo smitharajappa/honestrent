@@ -3,8 +3,6 @@
 import type { ShortlistItem } from "./shortlist";
 import type { MoveInCash } from "./moveIn";
 
-export const MAX_REPORT = 6;
-
 /** The shortlist in print order: compare picks first, then saved ones, without repeats. */
 export function reportIds(compare: string[], saved: string[]): string[] {
   return [...new Set([...compare, ...saved])];

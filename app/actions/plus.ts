@@ -4,9 +4,9 @@ import { userClient, viewerFromToken } from "@/lib/auth-server";
 import {
   isPassId,
   nextPassWindow,
-  passById,
   type CurrentPass,
   type PassId,
+  type Rights,
 } from "@/lib/plus";
 import { getSupabase } from "@/lib/supabase";
 
@@ -15,13 +15,10 @@ export type PlusStatus =
   | {
       signedIn: true;
       email: string | null;
-      hasPlus: boolean;
-      demoOpen: boolean;
-      plusUntil: string | null;
+      /** What their passes allow right now. */
+      rights: Rights;
       /** The pass running now, if any. */
       pass: CurrentPass | null;
-      /** Can use roommate matches and introductions. */
-      roommates: boolean;
     };
 
 /** What the signed-in renter can use right now. */
@@ -31,11 +28,8 @@ export async function myPlusStatus(token: string | null): Promise<PlusStatus> {
   return {
     signedIn: true,
     email: viewer.email,
-    hasPlus: viewer.hasPlus,
-    demoOpen: viewer.demoOpen,
-    plusUntil: viewer.plusUntil,
+    rights: viewer.rights,
     pass: viewer.pass,
-    roommates: viewer.hasRoommates,
   };
 }
 
@@ -86,8 +80,7 @@ export async function previewPass(
 ): Promise<{ startsAt: string; endsAt: string } | null> {
   const viewer = await viewerFromToken(token);
   if (!viewer || !isPassId(pass)) return null;
-  const current = viewer.plusUntil ? new Date(viewer.plusUntil) : null;
-  const w = nextPassWindow(current, passById(pass).days);
+  const w = nextPassWindow(viewer.passes, pass);
   return { startsAt: w.start.toISOString(), endsAt: w.end.toISOString() };
 }
 

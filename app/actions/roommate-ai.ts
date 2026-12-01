@@ -81,7 +81,8 @@ export async function suggestQuestions(
   const none = { questions: [], ai: false, canAskAi: false };
   const viewer = await viewerFromToken(token);
   const sb = viewer && token ? userClient(token) : null;
-  if (!viewer || !sb || typeof otherId !== "string" || !viewer.hasRoommates) return none;
+  if (!viewer || !sb || typeof otherId !== "string" || !viewer.rights.roommates)
+    return none;
   const [{ data: mine }, { data: theirs }] = await Promise.all([
     sb
       .from("roommate_profiles")

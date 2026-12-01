@@ -49,6 +49,10 @@ export default function PrivacyPage() {
               in this browser until you clear them.
             </li>
             <li>
+              Amounts from a bill you filled in before signing in: kept in this browser
+              for a day, then ignored. Never the photo or its words.
+            </li>
+            <li>
               Your location or ZIP, if you use &quot;measure from here&quot;. It is used
               in the open tab to work out distances and is never sent to our server or
               saved.

@@ -29,15 +29,11 @@ export function PlusPanel() {
         <p className="break-words">
           Signed in as <strong>{status.email}</strong>.
         </p>
-        <PassStatus
-          pass={status.pass}
-          demoOpen={Boolean(status.demoOpen)}
-          hideLink
-          className="mt-2"
-        />
+        <PassStatus pass={status.pass} hideLink className="mt-2" />
         {status.pass && (
           <p className="mt-1 text-text-muted">
-            A new pass starts when this one ends, so you don&apos;t lose days.
+            Buying again never loses days: a new pass starts when this one ends, and
+            moving up from Week starts now with the days you had left added on.
           </p>
         )}
       </div>

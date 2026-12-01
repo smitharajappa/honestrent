@@ -46,28 +46,30 @@ async function readWords(
 type State =
   | { step: "idle" }
   | { step: "reading"; percent: number }
-  | { step: "done"; read: BillRead }
+  | { step: "done" }
   | { step: "failed"; message: string };
 
 /**
- * "Read my bill": the photo is opened and read inside the browser, then forgotten. Only the
- * amounts go into the form, for the renter to check.
+ * "Read my bill": the photo is opened and read inside the browser, then forgotten. The words are
+ * handed to the page, which keeps them in memory only while it is open. Works before sign-in and
+ * before a building is chosen.
  */
 export function BillPhoto({
-  buildingName,
+  read,
   month,
-  onRead,
+  hasBuilding,
+  onWords,
 }: {
-  /** Empty until a building is chosen. */
-  buildingName: string;
+  /** What the page made of the words, for the building chosen now. */
+  read: BillRead | null;
   month: string;
-  onRead: (read: BillRead) => void;
+  hasBuilding: boolean;
+  onWords: (words: string) => void;
 }) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<State>({ step: "idle" });
-  // Changing the building replaces this box, so a read that is still running must be dropped:
-  // it belongs to the building chosen before.
+  // If the page is left while a photo is being read, drop the result.
   const gone = useRef(false);
   useEffect(() => {
     gone.current = false;
@@ -92,8 +94,7 @@ export function BillPhoto({
         setState({ step: "reading", percent }),
       );
       if (gone.current) return;
-      const read = readBill(text, buildingName);
-      if (!foundAny(read)) {
+      if (!foundAny(readBill(text, ""))) {
         setState({
           step: "failed",
           message:
@@ -101,8 +102,8 @@ export function BillPhoto({
         });
         return;
       }
-      setState({ step: "done", read });
-      onRead(read);
+      setState({ step: "done" });
+      onWords(text);
     } catch {
       setState({
         step: "failed",
@@ -114,11 +115,9 @@ export function BillPhoto({
     }
   }
 
-  const read = state.step === "done" ? state.read : null;
-
   return (
-    <div className="rounded-md border border-border-strong p-4">
-      <p className="font-semibold">Read my bill from a photo (optional)</p>
+    <div className="rounded-md border-2 border-dashed border-border-strong bg-surface-muted p-4 sm:p-5">
+      <h2 className="text-lg font-bold">Start with a photo of your bill</h2>
       <p className="mt-0.5 flex items-start gap-2 text-sm text-text-muted">
         <LockIcon className="mt-0.5 size-4 shrink-0" />
         <span>
@@ -138,20 +137,20 @@ export function BillPhoto({
       />
       <Button
         type="button"
-        variant="secondary"
+        variant={read ? "secondary" : "primary"}
         className="mt-3"
-        disabled={!buildingName || state.step === "reading"}
+        disabled={state.step === "reading"}
         onClick={() => input.current?.click()}
       >
         {state.step === "reading"
           ? `Reading on your device… ${state.percent}%`
-          : state.step === "done"
+          : read
             ? "Read another photo"
-            : "Choose a photo"}
+            : "Choose or take a photo"}
       </Button>
-      {!buildingName && (
-        <p className="mt-2 text-sm text-text-muted">Choose the building first.</p>
-      )}
+      <p className="mt-2 text-sm text-text-muted">
+        JPEG, PNG or WebP. No photo? Type the amounts below instead.
+      </p>
       <div aria-live="polite">
         {state.step === "failed" && (
           <p className="mt-3 flex items-start gap-2 text-sm text-warning-text">
@@ -167,7 +166,7 @@ export function BillPhoto({
               Check every amount below and add any we missed: reading can make mistakes.
             </p>
             <ul className="mt-2 space-y-1 text-sm">
-              {readChecks(read, month).map((c) => (
+              {readChecks(read, month, hasBuilding).map((c) => (
                 <li key={c.label} className="flex gap-2">
                   {c.ok ? (
                     <CheckIcon className="mt-0.5 size-4 shrink-0 text-success-text" />

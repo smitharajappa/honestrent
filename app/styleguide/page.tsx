@@ -215,10 +215,8 @@ export default function StyleguidePage() {
               endsAt: "2026-11-18T00:00:00Z",
               daysLeft: 11,
             }}
-            demoOpen={false}
           />
-          <PassStatus pass={null} demoOpen />
-          <PassStatus pass={null} demoOpen={false} />
+          <PassStatus pass={null} />
         </div>
         <p className="mt-3 text-xs text-text-muted">
           One way to say what pass someone has: on the Plus page, the Account page and in
