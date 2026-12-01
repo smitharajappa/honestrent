@@ -97,7 +97,8 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong className="text-text">Bills you share (if you share one):</strong>{" "}
-              building, month, bedrooms and amounts only. No names, unit numbers or
+              building, month, bedrooms and amounts only, plus the water and sewer figures
+              in your lease if you add them. No names, unit numbers, leases or
               screenshots.
             </li>
             <li>

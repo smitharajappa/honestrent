@@ -4,8 +4,8 @@ import type { UtilityView } from "@/lib/utilities";
 import { cn } from "./ui/cn";
 
 /**
- * The price as an itemised receipt: advertised rent, plus required fees, plus utilities
- * billed by the building, minus deals. Charges the ad left out get the highlighter
+ * The price as an itemised receipt: base rent, plus required fees, plus utilities
+ * billed by the building, minus deals. Charges on top of base rent get the highlighter
  * (the one meaning of that yellow). Amounts are monospaced so they line up and can be
  * checked by eye. Screen readers get the same lines as a list.
  */
@@ -21,7 +21,7 @@ export function CostReceipt({
   const util = utilities?.known ? utilities.avg : 0;
   const total = cost.realMonthlyCost + util;
   const lines: { label: string; amount: string; hidden?: boolean; save?: boolean }[] = [
-    { label: "Advertised rent", amount: formatUsd(cost.advertisedRent) },
+    { label: "Base rent", amount: formatUsd(cost.advertisedRent) },
   ];
   if (cost.monthlyFees > 0)
     lines.push({

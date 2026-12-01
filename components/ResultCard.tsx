@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ExploreItem } from "@/lib/explore";
 import { bedroomLabel, formatDate, formatUsd } from "@/lib/format";
+import { billsByUsage } from "@/lib/charges";
 import { isDealActive } from "@/lib/cost";
 import { SOURCE_LABELS, type UtilityView } from "@/lib/utilities";
 import { FitDisplay, FitUnconfirmed } from "./approval/FitBadge";
@@ -44,9 +45,10 @@ export function UtilitiesLine({ utilities }: { utilities: UtilityView }) {
   }
   return (
     <>
-      Includes about {formatUsd(utilities.avg)} utilities (usually{" "}
-      {formatUsd(utilities.low)}–{formatUsd(utilities.high)}) ·{" "}
-      {SOURCE_LABELS[utilities.source]}
+      Includes about {formatUsd(utilities.avg)} utilities
+      {utilities.low !== utilities.high &&
+        ` (usually ${formatUsd(utilities.low)}–${formatUsd(utilities.high)})`}{" "}
+      · {SOURCE_LABELS[utilities.source]}
       {utilities.reportCount ? ` (${utilities.reportCount})` : ""}
     </>
   );
@@ -57,19 +59,22 @@ type StripCell = { label: string; value: string; hidden?: boolean; muted?: boole
 /**
  * The same four columns on every card, so cards can be compared at a glance (like the
  * fixed fee columns on Japanese rental listings). Anything the building hasn't shared
- * says so instead of being left out. Charges the ad hid get the highlighter.
+ * says so instead of being left out. Charges on top of base rent get the highlighter.
  */
 export function CostStrip({
   cost,
   utilities,
   moveInTotal,
   feesKnown = true,
+  byUsage = false,
 }: {
   cost: ExploreItem["cost"];
   utilities: UtilityView;
   moveInTotal: number | null;
   /** False when the building hasn't shared any fees: unknown is not the same as $0. */
   feesKnown?: boolean;
+  /** The building says it bills utilities by use, without giving amounts. */
+  byUsage?: boolean;
 }) {
   const NOT_SHARED = "Not disclosed";
   const util: StripCell =
@@ -79,7 +84,11 @@ export function CostStrip({
         ? { label: "Utilities", value: "You pay", muted: true }
         : utilities.known && utilities.avg > 0
           ? { label: "Utilities", value: `+${formatUsd(utilities.avg)}`, hidden: true }
-          : { label: "Utilities", value: NOT_SHARED, muted: true };
+          : {
+              label: "Utilities",
+              value: byUsage ? "Billed by usage" : NOT_SHARED,
+              muted: true,
+            };
   const cells: StripCell[] = [
     { label: "Rent", value: formatUsd(cost.advertisedRent) },
     cost.monthlyFees > 0
@@ -217,12 +226,15 @@ export function ResultCard({
                   ? "est. total / mo"
                   : "real cost / mo"}
             </p>
+            {utilities.source !== "included" && (
+              <p className="text-xs text-text-muted">
+                {utilities.known ? "excludes electricity" : "excludes utilities"}
+              </p>
+            )}
             {!shared && difference !== 0 && (
               <p className="mt-0.5 text-xs text-text-muted tabular-nums">
-                ad:{" "}
-                <span className="figure line-through">
-                  {formatUsd(cost.advertisedRent)}
-                </span>
+                base rent:{" "}
+                <span className="figure">{formatUsd(cost.advertisedRent)}</span>
               </p>
             )}
             {shared && (
@@ -238,6 +250,7 @@ export function ResultCard({
           utilities={utilities}
           moveInTotal={moveInTotal}
           feesKnown={building.building_fees.length > 0}
+          byUsage={billsByUsage(building)}
         />
         {cost.monthlyDealSavings > 0 && (
           <p className="mt-2 text-xs text-success-text">

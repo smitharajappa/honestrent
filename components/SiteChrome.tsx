@@ -52,6 +52,12 @@ export function SiteFooter() {
             Find a roommate
           </Link>{" "}
           <Link
+            href="/share-bill"
+            className="font-semibold text-brand-text underline underline-offset-2"
+          >
+            Share a bill
+          </Link>{" "}
+          <Link
             href="/privacy"
             className="font-semibold text-brand-text underline underline-offset-2"
           >

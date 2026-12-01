@@ -1,4 +1,5 @@
 import { TrustNotes } from "../TrustNotes";
+import { ButtonLink } from "../ui/Button";
 import { CostReveal } from "./CostReveal";
 
 // A real sequence, so it is a numbered list. Plain text: no icon tiles or step cards.
@@ -49,15 +50,28 @@ export function HomeSections() {
           ))}
         </ol>
         <p className="mt-8 max-w-2xl text-text-muted">
-          Listing sites show the rent a building advertises. We add what the advert leaves
-          out, check who accepts renters without an SSN or US credit, and never rank a
-          building higher because it pays us. Free to search, no account needed.
+          Base rent is rarely the whole bill. We list every charge a building publishes,
+          say what it doesn&apos;t, check who accepts renters without an SSN or US credit,
+          and never rank a building higher because it pays us. Free to search, no account
+          needed.
         </p>
         <div className="mt-8 max-w-xl">
           <TrustNotes />
         </div>
       </div>
-      <CostReveal />
+      <div className="self-start">
+        <CostReveal />
+        <div className="mt-5 rounded-md border border-border bg-surface p-5 sm:p-6">
+          <h3 className="text-base font-bold">What does your building charge?</h3>
+          <p className="mt-1 text-sm text-text-muted">
+            Share one month, or the three water figures in your lease. Amounts only. A
+            range shows once 3 renters share for the same building and size.
+          </p>
+          <ButtonLink href="/share-bill" variant="secondary" className="mt-3">
+            Share a bill
+          </ButtonLink>
+        </div>
+      </div>
     </section>
   );
 }

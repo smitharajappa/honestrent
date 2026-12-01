@@ -40,6 +40,7 @@ import { HiddenCostBanner } from "@/components/building/HiddenCostBanner";
 import { MoveInCashCard } from "@/components/building/MoveInCashCard";
 import { SectionNav, type NavItem } from "@/components/building/SectionNav";
 import { UtilitiesSection } from "@/components/building/UtilitiesSection";
+import { EveryCharge } from "@/components/building/EveryCharge";
 import { UtilitiesLine } from "@/components/ResultCard";
 import {
   COMPARISON_TEXT,
@@ -132,7 +133,6 @@ export default async function BuildingPage({
     return new Date(Date.UTC(y, m, 1)).toISOString().slice(0, 10);
   })();
   const deals = building.building_deals.filter((d) => isDealActive(d, today));
-  const totalFees = building.building_fees.reduce((sum, f) => sum + f.monthly_usd, 0);
   const hasPin = building.latitude !== null && building.longitude !== null;
   const places = hasPin
     ? await fetchPlacesNear(building.latitude!, building.longitude!)
@@ -145,13 +145,13 @@ export default async function BuildingPage({
     : null;
   const safety = hasPin ? await fetchSafety(building.id) : null;
   const navItems: NavItem[] = [
+    !mapOnly && { id: "fees", label: "Every charge" },
+    !mapOnly && { id: "utilities", label: "Utilities" },
     !mapOnly && { id: "plans", label: "Plans" },
     hasPin && { id: "location", label: "Location" },
     hasPin && { id: "safety", label: "Safety" },
     hasPin && { id: "drive", label: "Drive" },
-    !mapOnly && { id: "fees", label: "Fees" },
     !mapOnly && { id: "deals", label: "Deals" },
-    !mapOnly && { id: "utilities", label: "Utilities" },
     !mapOnly && cheapest && { id: "move-in", label: "Move-in cash" },
     !mapOnly && { id: "documents", label: "Documents" },
     !mapOnly && { id: "approval", label: "Approval" },
@@ -256,6 +256,17 @@ export default async function BuildingPage({
             />
           )}
 
+          {!mapOnly && (
+            <>
+              <Section id="fees" title="Every charge">
+                <EveryCharge building={building} />
+              </Section>
+              <Section id="utilities" title="Utilities billed by the building">
+                <UtilitiesSection building={building} />
+              </Section>
+            </>
+          )}
+
           {mapOnly && (
             <Section id="unverified" title="We haven't verified this community yet">
               <p className="text-sm text-text-muted">
@@ -324,7 +335,7 @@ export default async function BuildingPage({
                         ) : null;
                       })()}
                       <p className="mt-1 text-sm text-text-muted">
-                        Advertised {formatUsd(cost.advertisedRent)}
+                        Base rent {formatUsd(cost.advertisedRent)}
                       </p>
                     </div>
                   </li>
@@ -509,27 +520,6 @@ export default async function BuildingPage({
                 </Section>
               )}
 
-              <Section id="fees" title="Required monthly fees">
-                {building.building_fees.length === 0 ? (
-                  <p className="text-sm text-text-muted">
-                    No required monthly fees. Rent is the full price.
-                  </p>
-                ) : (
-                  <dl className="space-y-2 text-sm tabular-nums">
-                    {building.building_fees.map((fee) => (
-                      <div key={fee.id} className="flex justify-between gap-3">
-                        <dt className="text-text-muted">{fee.name}</dt>
-                        <dd>{formatUsd(fee.monthly_usd)}/mo</dd>
-                      </div>
-                    ))}
-                    <div className="flex justify-between gap-3 border-t border-border pt-2 font-semibold">
-                      <dt>Total added to rent</dt>
-                      <dd>{formatUsd(totalFees)}/mo</dd>
-                    </div>
-                  </dl>
-                )}
-              </Section>
-
               <Section id="deals" title="Move-in deals">
                 {deals.length === 0 ? (
                   <p className="text-sm text-text-muted">No current deals.</p>
@@ -558,10 +548,6 @@ export default async function BuildingPage({
                     </p>
                   </>
                 )}
-              </Section>
-
-              <Section id="utilities" title="Utilities billed by the building">
-                <UtilitiesSection building={building} />
               </Section>
 
               {cheapest && (

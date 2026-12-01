@@ -58,7 +58,11 @@ export function CompareView({ buildings, today, moveIn }: Props) {
 
   const best: BestValues = {
     realCost: Math.min(...items.map((i) => i.estimatedTotal)),
-    fees: Math.min(...items.map((i) => i.cost.monthlyFees)),
+    fees: Math.min(
+      ...items
+        .filter((i) => i.building.building_fees.length > 0)
+        .map((i) => i.cost.monthlyFees),
+    ),
     deals: Math.max(...items.map((i) => i.cost.monthlyDealSavings)),
   };
 
@@ -84,17 +88,21 @@ export function CompareView({ buildings, today, moveIn }: Props) {
         </span>
       ),
     },
-    { label: "Advertised rent", render: (i) => formatUsd(i.cost.advertisedRent) },
+    { label: "Base rent", render: (i) => formatUsd(i.cost.advertisedRent) },
     {
       label: "Required fees",
       render: (i, b) => (
         <span>
-          + {formatUsd(i.cost.monthlyFees)}/mo{" "}
-          {i.cost.monthlyFees === b.fees && items.length > 1 && (
-            <span className="text-xs text-success-text">(lowest)</span>
-          )}
+          {i.building.building_fees.length > 0
+            ? `+ ${formatUsd(i.cost.monthlyFees)}/mo `
+            : "Not disclosed "}
+          {i.building.building_fees.length > 0 &&
+            i.cost.monthlyFees === b.fees &&
+            items.length > 1 && (
+              <span className="text-xs text-success-text">(lowest)</span>
+            )}
           <span className="block text-xs text-text-muted">
-            {i.building.building_fees.map((f) => f.name).join(", ") || "None"}
+            {i.building.building_fees.map((f) => f.name).join(", ")}
           </span>
         </span>
       ),

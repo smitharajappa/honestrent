@@ -22,10 +22,12 @@ export type BillReport = {
   billMonth: string; // YYYY-MM-01
   bedrooms: number;
   amounts: Record<BillItemKey, number>;
+  /** Last year's monthly water and sewer figures stated in the lease (16 TAC 24.279). */
+  lease: { avg: number; high: number | null; low: number | null } | null;
 };
 
 export type BillErrors = Partial<
-  Record<"building" | "month" | "bedrooms" | "amounts" | "consent", string>
+  Record<"building" | "month" | "bedrooms" | "amounts" | "lease" | "consent", string>
 >;
 
 export type BillValidation =
@@ -80,8 +82,25 @@ export function validateBillReport(
   }
   const total = Object.values(amounts).reduce((sum, a) => sum + a, 0);
   if (bad) errors.amounts = `Enter amounts in dollars, up to $${MAX_ITEM} each.`;
-  else if (total < 1 || total > MAX_TOTAL) {
-    errors.amounts = "Enter at least one amount from your bill.";
+  else if (total > MAX_TOTAL) {
+    errors.amounts = `The amounts add up to more than $${MAX_TOTAL}. Please check them.`;
+  }
+
+  const [avg, high, low] = ["leaseAvg", "leaseHigh", "leaseLow"].map((key) =>
+    parseAmount(text(raw, key)),
+  );
+  const anyLease = [avg, high, low].some((n) => Number.isNaN(n) || n > 0);
+  let lease: BillReport["lease"] = null;
+  if (anyLease) {
+    const inRange = [avg, high, low].every((n) => n >= 0 && n <= MAX_ITEM);
+    const ordered = (high === 0 || high >= avg) && (low === 0 || low <= avg);
+    if (!inRange || avg < 1)
+      errors.lease = `Enter the average, in dollars up to $${MAX_ITEM}. Highest and lowest are optional.`;
+    else if (!ordered) errors.lease = "The lowest, average and highest don't line up.";
+    else lease = { avg, high: high || null, low: low || null };
+  }
+  if (!bad && total < 1 && !anyLease) {
+    errors.amounts = "Enter at least one amount from your bill, or your lease figures.";
   }
 
   if (raw.consent !== "on") {
@@ -89,5 +108,5 @@ export function validateBillReport(
   }
 
   if (Object.keys(errors).length > 0) return { ok: false, spam: false, errors };
-  return { ok: true, value: { buildingId, billMonth, bedrooms, amounts } };
+  return { ok: true, value: { buildingId, billMonth, bedrooms, amounts, lease } };
 }

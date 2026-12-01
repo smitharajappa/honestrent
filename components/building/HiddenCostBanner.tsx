@@ -9,8 +9,8 @@ import { Card } from "../ui/Card";
 import { PlusCircleIcon, TagIcon } from "../ui/icons";
 
 /**
- * The reason Honest Rent exists, at the top of every building page: the ad price, what gets
- * added, and the total, which counts up from the ad price. Every part has words and an icon,
+ * The reason Honest Rent exists, at the top of every building page: the base rent, what gets
+ * added, and the total, which counts up from the base rent. Every part has words and an icon,
  * never color alone.
  */
 export function HiddenCostBanner({
@@ -39,7 +39,7 @@ export function HiddenCostBanner({
   return (
     <Card
       as="section"
-      aria-label="What the ad does not say"
+      aria-label="Base rent compared with the real monthly cost"
       className="relative mt-6 overflow-hidden p-5 sm:p-6"
     >
       <div
@@ -47,7 +47,7 @@ export function HiddenCostBanner({
         className="pointer-events-none absolute -top-14 -right-14 size-44 rounded-full blur-3xl"
         style={{ background: "var(--glow)" }}
       />
-      <p className="eyebrow relative">What the ad doesn&apos;t say</p>
+      <p className="eyebrow relative">Rent is not the whole price</p>
       <div className="relative mt-2 flex flex-wrap items-end gap-x-4 gap-y-1 tabular-nums">
         <p className="text-4xl font-extrabold tracking-tight sm:text-5xl">
           <CountUp
@@ -58,8 +58,8 @@ export function HiddenCostBanner({
           <span className="text-base font-medium text-text-muted">/mo</span>
         </p>
         <p className="pb-1 text-sm text-text-muted">
-          for {planName} · ad says{" "}
-          <span className="font-semibold text-text line-through decoration-text-muted">
+          for {planName} · base rent{" "}
+          <span className="font-semibold text-text">
             {formatUsd(cost.advertisedRent)}
           </span>
         </p>
@@ -119,7 +119,7 @@ export function HiddenCostBanner({
         <p className="relative mt-3 text-sm text-text-muted">
           That is{" "}
           <strong className="font-semibold text-text">{formatUsd(Math.abs(gap))}</strong>{" "}
-          a month {gap > 0 ? "more" : "less"} than the ad price.
+          a month {gap > 0 ? "more" : "less"} than base rent.
         </p>
       )}
     </Card>
