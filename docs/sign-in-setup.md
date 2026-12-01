@@ -32,7 +32,8 @@ or prints your key). Add a site address to check another one: `npm run check:aut
 
 - Free, no account: search, real cost, fees, approval fit, building pages, maps, nearby places,
   drive times to UT Dallas.
-- Needs sign-in plus a pass: drive times to up to 5 places you add.
+- Needs sign-in plus a pass: drive times to up to 5 places you add, roommate matches and asking
+  for introductions.
 - While the site is in demo mode (`NEXT_PUBLIC_DEMO_MODE` not set to `off`), signed-in renters get
   Plus features free. Set it to `off` when real data and payments go live.
 - Passes can't be bought yet. The waitlist at `/plus` measures demand first.
@@ -41,7 +42,7 @@ or prints your key). Add a site address to check another one: `npm run check:aut
 
 ```sql
 insert into public.plus_passes (user_id, pass, ends_at)
-select id, 'tour', now() + interval '14 days' from auth.users where email = 'name@example.com';
+select id, 'month', now() + interval '30 days' from auth.users where email = 'name@example.com';
 ```
 
 ## Read the demand test

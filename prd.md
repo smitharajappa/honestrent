@@ -151,20 +151,20 @@ FEATURES
       rules, "I'm interested" taps). Counts only, never renter details.
 
   Round 3 (then; needs accounts, payments and email services):
-  R3.1 "Honest Rent Plus" waitlist test before building payments. BUILT (Nov 2026): four passes
-       (1-Week $5.99, 2-Week $8.99, 3-Week $11.99, 4-Week
-       $14.99; one-time, no auto-renew) shown at /plus with a join button, plus anonymous
+  R3.1 "Honest Rent Plus" waitlist test before building payments. BUILT (Nov 2026, repriced
+       12/1/2026): three passes with the same features (Week, 7 days, $6.99; Month, 30 days,
+       $14.99; Season, 90 days, $24.99; one-time, no auto-renew) shown at /plus with a join button, plus anonymous
        daily view and join counts. Optional sign-in (Google or email link) exists. Passes
-       unlock only extras (drive times to places you add); search, real cost and approval fit
+       unlock only extras (drive times to places you add, roommate matches and introductions); search, real cost and approval fit
        stay free. See docs/sign-in-setup.md.
-  R3.2 Move Pass: optional paid access for 30, 60 or 90 days.
-  R3.3 Price history and alerts (Move Pass): price-drop alerts and the highest
+  R3.2 Merged into R3.1 (12/1/2026): the Move Pass became the Honest Rent Plus passes above.
+  R3.3 Price history and alerts (Plus pass): price-drop alerts and the highest
        price in the last 30 days.
-  R3.4 Commute with traffic (Move Pass): typical rush-hour drive time to work.
+  R3.4 Commute with traffic (Plus pass): typical rush-hour drive time to work.
   R3.5 Saved places and buildings synced across devices (accounts).
 
   Round 4 (later):
-  R4.1 Roommate matching (2-, 3- and 4-week passes; a profile, answering and chat stay free). FIRST VERSION BUILT
+  R4.1 Roommate matching (any pass; a profile, answering and chat stay free). FIRST VERSION BUILT
        (Nov 2026): signed-in renters make a
        profile (nickname, city, budget, move-in date, languages, interests, sleep, cleaning,
        guests, smoking, pets, study habits, room type, up to 3 apartment communities, optional
@@ -213,9 +213,12 @@ FLYWHEEL (v3):
 HOW WE MAKE MONEY (to test):
   Renters:
     - Core search, real cost and approval fit stay free and unlimited.
-    - Move Pass (optional, 30/60/90 days) unlocks alerts, commute with traffic,
-      roommate matching and synced saves. Prices to test, for example $9 for 30
-      days and $19 for 90 days. Compare its value with the guarantor fee (about
+    - Honest Rent Plus (optional; 7, 30 or 90 days at $6.99, $14.99 or $24.99, all
+      prices to test) unlocks drive times to the renter's own places and roommate
+      matching today; alerts and synced saves are planned, and are not sold until
+      built. Expected revenue is small (5% of 455 to 1,203 newcomers on a Month pass
+      is about $330 to $855 a year after card fees), so commissions stay the main
+      business. Compare its value with the guarantor fee (about
       one month's rent) and application fees saved, not with locators, who are
       free to renters in Texas.
   Properties:
@@ -293,7 +296,7 @@ KILL CRITERIA:
   3. A competitor (Sunny, Apartment List, Apartments.com AI) already shows
      both real monthly cost and approval fit for Dallas.
   4. Fewer than 5% of renters who see the Honest Rent Plus waitlist join it in the
-     first season (then drop the Move Pass and stay commission-only).
+     first season (then drop the passes and stay commission-only).
   5. Fewer than 2 operators self-report after seeing a lead report (then data
      stays manual and we stay a small local guide).
 

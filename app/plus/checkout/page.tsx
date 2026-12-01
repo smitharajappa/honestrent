@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Checkout } from "@/components/plus/Checkout";
-import { isPassId } from "@/lib/plus";
+import { DEFAULT_PASS, isPassId } from "@/lib/plus";
 
 export const metadata: Metadata = {
   title: "Checkout (demo)",
@@ -17,7 +17,7 @@ export default async function CheckoutPage({
   const { pass } = await searchParams;
   return (
     <main className="page-container max-w-3xl py-10">
-      <Checkout initialPass={isPassId(pass) ? pass : "tour"} />
+      <Checkout initialPass={isPassId(pass) ? pass : DEFAULT_PASS} />
     </main>
   );
 }

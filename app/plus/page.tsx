@@ -1,73 +1,94 @@
 import type { Metadata } from "next";
+import { InfoNote } from "@/components/ui/InfoNote";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { PassCards } from "@/components/plus/PassCards";
+import { PassCompare } from "@/components/plus/PassCompare";
 import { PlusPanel } from "@/components/plus/PlusPanel";
-import { CheckIcon } from "@/components/ui/icons";
+import { WaitlistForm } from "@/components/plus/WaitlistForm";
 
 export const metadata: Metadata = {
-  title: "Honest Rent Plus",
+  title: "Pricing",
   description:
-    "Optional passes for roommate matches, drive times to your own places, price alerts and synced saves.",
+    "Search, real cost and approval fit are free. Optional passes add roommate matches and drive times to your own places.",
 };
 
-const FREE = [
-  "Search by real monthly cost, with every fee and utility",
-  "Approval fit and what each building will really ask for",
-  "Building pages, move-in cash, maps and nearby places",
-  "Drive times to UT Dallas",
+const QUESTIONS = [
+  {
+    q: "Can I pay today?",
+    a: "No. Real payments aren't switched on. The checkout is a demo: no card is read and nothing is charged. Prices are planned and may change.",
+  },
+  {
+    q: "Will it renew by itself?",
+    a: "No. You pay once, the pass ends on its date, and nothing else is charged.",
+  },
+  {
+    q: "Are the passes different?",
+    a: "Only in length. Every pass has the same features.",
+  },
+  {
+    q: "What if I already have a pass?",
+    a: "It keeps working until it ends. A new one starts after it, so you don't lose days.",
+  },
+  {
+    q: "Can I get a refund?",
+    a: "The refund rule isn't decided yet. We'll publish it here before any real payment.",
+  },
+  {
+    q: "Does a pass change the ranking?",
+    a: "No. Results are ranked the same way for everyone, and never by who pays us.",
+  },
 ];
-const PLUS = [
-  "Drive times from every apartment to up to 5 places you add (work, a grocery chain, a place of worship)",
-  "Roommate matches and introductions (2-, 3- and 4-week passes): see who fits your habits, room type and community. A free profile, answering introductions and chatting stay free",
-  "Price-drop alerts (coming)",
-  "Saved apartments and places on every device (coming)",
-];
+
+const PLANNED = ["Price-drop alerts", "Saved apartments and places on every device"];
 
 export default function PlusPage() {
   return (
     <main>
-      <PageHeader eyebrow="Honest Rent Plus" title="Honest Rent Plus">
-        Search and real cost stay free, always. A pass adds extras for renters who are
-        about to sign. One payment, no auto-renew.
+      <PageHeader title="Pricing">
+        Finding a place is free. A pass adds extras while you choose. One payment, no
+        auto-renew.
       </PageHeader>
-      <div className="page-container py-8">
-        <div className="grid gap-6 md:grid-cols-2">
-          <section
-            aria-labelledby="free-heading"
-            className="rounded-md border border-border p-5"
-          >
-            <h2 id="free-heading" className="font-bold">
-              Always free
-            </h2>
-            <ul className="mt-3 space-y-2 text-sm">
-              {FREE.map((t) => (
-                <li key={t} className="flex gap-2">
-                  <CheckIcon className="mt-0.5 size-4 shrink-0 text-success-text" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </section>
-          <section
-            aria-labelledby="plus-heading"
-            className="rounded-md border border-brand p-5"
-          >
-            <h2 id="plus-heading" className="font-bold">
-              With a pass
-            </h2>
-            <ul className="mt-3 space-y-2 text-sm">
-              {PLUS.map((t) => (
-                <li key={t} className="flex gap-2">
-                  <CheckIcon className="mt-0.5 size-4 shrink-0 text-brand-text" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </section>
-        </div>
-
-        <div className="mt-10">
-          <h2 className="mb-4 text-2xl font-bold tracking-tight">Pick a pass</h2>
+      <div className="page-container space-y-12 py-8">
+        <section aria-labelledby="passes-heading" className="space-y-4">
+          <h2 id="passes-heading" className="text-2xl font-bold tracking-tight">
+            Pick how long you need
+          </h2>
+          <InfoNote>
+            <strong>Demo.</strong> Nothing is charged. Choosing a pass opens a practice
+            checkout, and prices may change.
+          </InfoNote>
           <PlusPanel />
+          <PassCards />
+        </section>
+
+        <section aria-labelledby="compare-heading" className="max-w-3xl">
+          <h2 id="compare-heading" className="text-2xl font-bold tracking-tight">
+            What a pass adds
+          </h2>
+          <div className="mt-3">
+            <PassCompare />
+          </div>
+          <p className="mt-4 text-sm text-text-muted">
+            <strong className="text-text">Planned, not included yet:</strong>{" "}
+            {PLANNED.join("; ")}.
+          </p>
+        </section>
+
+        <div className="grid items-start gap-10 lg:grid-cols-2">
+          <section aria-labelledby="questions-heading">
+            <h2 id="questions-heading" className="text-2xl font-bold tracking-tight">
+              Questions
+            </h2>
+            <dl className="mt-3 divide-y divide-border">
+              {QUESTIONS.map((x) => (
+                <div key={x.q} className="py-3">
+                  <dt className="font-semibold">{x.q}</dt>
+                  <dd className="mt-1 text-text-muted">{x.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+          <WaitlistForm />
         </div>
       </div>
     </main>

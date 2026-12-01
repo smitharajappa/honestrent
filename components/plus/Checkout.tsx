@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { buyDemoPass, previewPass, type DemoPurchase } from "@/app/actions/plus";
 import { formatDate } from "@/lib/format";
-import { dollars, includesRoommates, passById, PASSES, type PassId } from "@/lib/plus";
+import { dollars, FEATURES, passById, PASSES, type PassId } from "@/lib/plus";
 import { useAuth } from "../auth/AuthContext";
 import { PASS_CHANGED } from "../auth/usePlusStatus";
 import { Badge } from "../ui/Badge";
@@ -50,12 +50,9 @@ function Stepper({ step }: { step: Step }) {
   );
 }
 
-const INCLUDED = (id: PassId) => [
-  "Drive times from every apartment to up to 5 places you add",
-  includesRoommates(id)
-    ? "Roommate matches, percentages and introductions"
-    : "Roommate matches are not part of the 1-week pass (they start at 2 weeks)",
-  "Search and real cost: always free",
+const INCLUDED = [
+  ...FEATURES.filter((f) => !f.free).map((f) => f.label),
+  "Everything free stays free after the pass ends",
 ];
 
 /**
@@ -145,9 +142,7 @@ export function Checkout({ initialPass }: { initialPass: PassId }) {
             Demo purchase: {dollars(p.cents)} was not charged.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-2">
-            {includesRoommates(pass) && (
-              <ButtonLink href="/roommates">Find a roommate</ButtonLink>
-            )}
+            <ButtonLink href="/roommates">Find a roommate</ButtonLink>
             <ButtonLink href="/account#pass" variant="secondary">
               See my pass
             </ButtonLink>
@@ -182,7 +177,7 @@ export function Checkout({ initialPass }: { initialPass: PassId }) {
           <div className="space-y-6">
             <Card className="p-5">
               <h2 className="text-lg font-bold">Your pass</h2>
-              <fieldset className="mt-3 grid grid-cols-2 gap-2">
+              <fieldset className="mt-3 grid gap-2 sm:grid-cols-3">
                 <legend className="sr-only">Choose a pass</legend>
                 {PASSES.map((x) => (
                   <label key={x.id} className="block cursor-pointer">
@@ -210,7 +205,7 @@ export function Checkout({ initialPass }: { initialPass: PassId }) {
                 ))}
               </fieldset>
               <ul className="mt-4 space-y-1.5 text-sm">
-                {INCLUDED(pass).map((t) => (
+                {INCLUDED.map((t) => (
                   <li key={t} className="flex gap-2">
                     <CheckIcon className="mt-0.5 size-4 shrink-0 text-success-text" />
                     {t}
