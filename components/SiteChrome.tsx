@@ -6,7 +6,7 @@ import { ShieldIcon } from "./ui/icons";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b border-border-strong bg-surface print:static">
+    <header className="sticky top-0 z-30 border-b border-border-strong bg-surface print:hidden">
       <div className="page-container flex h-16 items-center gap-6">
         <Link
           href="/"
@@ -37,7 +37,7 @@ const GROUPS: { title: string; links: NavLink[] }[] = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-border">
+    <footer className="mt-16 border-t border-border print:hidden">
       <div className="page-container grid gap-8 py-10 text-sm text-text-muted lg:grid-cols-[1.4fr_2fr]">
         <div className="max-w-md space-y-3">
           <p className="flex items-start gap-2">

@@ -17,7 +17,7 @@ export default async function SignInPage({
   const target = Array.isArray(next) ? next[0] : next;
   return (
     <main>
-      <PageHeader eyebrow="Sign in" title="Sign in to Honest Rent">
+      <PageHeader title="Sign in to Honest Rent">
         Optional. Search, real cost and approval fit work without an account.
       </PageHeader>
       <div className="page-container grid gap-8 py-8 md:grid-cols-[26rem_1fr] md:items-start">

@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Your account", robots: { index: fals
 export default function AccountPage() {
   return (
     <main>
-      <PageHeader eyebrow="Account" title="Your account">
+      <PageHeader title="Your account">
         Your sign-in, your pass and what we keep.
       </PageHeader>
       <div className="mx-auto w-full max-w-xl px-4 py-8">

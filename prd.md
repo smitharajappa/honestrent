@@ -115,10 +115,13 @@ FEATURES
   R2.9 Estimated total - done means: results rank by estimated total per month
        (real cost + average utilities billed by the building), with the
        estimate and its range clearly labeled.
-  R2.10 Anonymous renter bills - done means: renters can share one month's
-       charges for a building as line items and amounts (building, month,
-       bedrooms, amounts only). Never names, unit numbers or screenshots.
-       Reports feed the utility ranges after a basic sanity check.
+  R2.10 Real bills - done means: signed-in renters can share one month's charges for a
+       building as line items and amounts (building, month, bedrooms, amounts only), one per
+       person, building and month. A photo can be read on the renter's own device; the photo,
+       names, unit and account numbers are never sent or stored. Checks: printed total, building
+       name, month, and distance from other renters' and the building's own figures. Reports
+       feed the ranges only after team review and 3 accepted reports, labelled "read from a
+       photo" or typed in, never "verified". (Changed 12/1/2026: sign-in, photo and checks.)
   R2.11 Location search - done means: renters can search by city, ZIP or
        neighbourhood anywhere in DFW. Areas without data yet show a
        "Request my area" button that records demand (area name and date only).
@@ -155,7 +158,8 @@ FEATURES
        12/1/2026): three passes with the same features (Week, 7 days, $6.99; Month, 30 days,
        $14.99; Season, 90 days, $24.99; one-time, no auto-renew) shown at /plus with a join button, plus anonymous
        daily view and join counts. Optional sign-in (Google or email link) exists. Passes
-       unlock only extras (drive times to places you add, roommate matches and introductions); search, real cost and approval fit
+       unlock only extras (drive times to places you add, roommate matches and introductions, a
+       printable shortlist report); search, real cost and approval fit
        stay free. See docs/sign-in-setup.md.
   R3.2 Merged into R3.1 (12/1/2026): the Move Pass became the Honest Rent Plus passes above.
   R3.3 Price history and alerts (Plus pass): price-drop alerts and the highest
@@ -263,9 +267,15 @@ LEGAL AND TRUST GUARDRAILS:
   - Approval predictions use documents, credit and income only, never national
     origin or other protected traits (fair housing).
   - Roommate matching uses lifestyle preferences only: no field, filter or ranking for race,
-    ethnicity, religion, nationality, sex, family status or disability. A roommate site that
-    asked such questions and filtered on them was held liable under fair housing law
-    (Roommates.com, 2012), so get legal advice before ever adding one. Free-text notes must not
+    ethnicity, religion, nationality, family status or disability. Languages are shown but not
+    scored, because they could stand in for national origin. One exception, optional: a renter
+    may ask to share only with their own gender; it decides who can be matched and is never
+    shown. (Corrected 12/1/2026: an earlier version said Roommates.com was held liable in 2012.
+    In fact the Ninth Circuit held in 2012 that the Fair Housing Act does not cover choosing a
+    roommate for a shared home. That court does not cover Texas, and state law and advertising
+    rules may differ, so get legal advice before launch.)
+  - AI (Gemini, demo only) may fill in a form or suggest questions. It never scores, ranks or
+    filters people, and gets no name, email, gender or language. Free-text notes must not
     exclude people by who they are.
   - Neighbourhood incident counts are shown the same way for every building and every
     renter. We never use victim, suspect, race, sex or any personal field from police

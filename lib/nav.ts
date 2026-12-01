@@ -6,7 +6,11 @@ export type NavLink = { href: string; label: string; hint?: string };
 export const MAIN_LINKS: NavLink[] = [
   { href: "/", label: "Find apartments" },
   { href: "/roommates", label: "Roommates" },
-  { href: "/share-bill", label: "Share a bill", hint: "Show what renters really pay" },
+  {
+    href: "/share-bill",
+    label: "Real bills",
+    hint: "Share yours and show what renters pay",
+  },
   { href: "/plus", label: "Pricing", hint: "What's free and what a pass adds" },
 ];
 

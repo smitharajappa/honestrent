@@ -1,9 +1,12 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { submitBill, type BillState } from "@/app/actions/bill";
-import { BILL_ITEMS } from "@/lib/billReport";
+import { readChecks, type BillRead } from "@/lib/billRead";
+import { BILL_ITEMS, parseAmount, type BillItemKey } from "@/lib/billReport";
 import { formatUsd } from "@/lib/format";
+import { useAuth } from "./auth/AuthContext";
+import { BillPhoto } from "./bill/BillPhoto";
 import { Button, ButtonLink } from "./ui/Button";
 import { Field } from "./ui/Field";
 import { AlertIcon, CheckIcon, LockIcon } from "./ui/icons";
@@ -31,9 +34,68 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
     status: "idle",
   });
   const doneRef = useRef<HTMLHeadingElement>(null);
+  const { accessToken, ready, available } = useAuth();
+  // Kept here, not in the page, so nothing typed is lost when a check fails.
+  const [buildingId, setBuildingId] = useState(defaultBuildingId ?? "");
+  const [month, setMonth] = useState("");
+  const [bedrooms, setBedrooms] = useState("");
+  const [amounts, setAmounts] = useState<Partial<Record<BillItemKey, string>>>({});
+  const [lease, setLease] = useState<Record<string, string>>({});
+  const [consent, setConsent] = useState(false);
+  const [read, setRead] = useState<BillRead | null>(null);
+  const buildingName = buildings.find((b) => b.id === buildingId)?.name ?? "";
+
   useEffect(() => {
     if (state.status === "done") doneRef.current?.focus();
   }, [state.status]);
+
+  // A changed amount is no longer "read from a photo", so it is labelled typed in.
+  const asRead =
+    read !== null &&
+    BILL_ITEMS.every(
+      (i) => parseAmount(amounts[i.key] ?? "") === (read.amounts[i.key] ?? 0),
+    );
+
+  function fillFrom(found: BillRead) {
+    setRead(found);
+    setAmounts(
+      Object.fromEntries(
+        BILL_ITEMS.flatMap((i) => {
+          const usd = found.amounts[i.key];
+          return usd ? [[i.key, usd.toFixed(2)]] : [];
+        }),
+      ),
+    );
+    // Pick the month for them when the bill clearly names one we take.
+    const named = found.months.find((m) => months.some((x) => x.value === m));
+    if (!month && named) setMonth(named);
+  }
+
+  if (!ready) return <p className="text-text-muted">One moment…</p>;
+  if (!accessToken) {
+    return (
+      <div>
+        <h2 className="text-lg font-bold">Sign in to share a bill</h2>
+        <p className="mt-1 max-w-xl text-text-muted">
+          We take one bill per person, building and month, so nobody can make up a range
+          alone. Your name and email are never shown with it, and who shared is kept apart
+          from the amounts.
+        </p>
+        {available && (
+          <ButtonLink
+            href={`/sign-in?next=${encodeURIComponent(
+              defaultBuildingId
+                ? `/share-bill?building=${defaultBuildingId}`
+                : "/share-bill",
+            )}`}
+            className="mt-4"
+          >
+            Sign in
+          </ButtonLink>
+        )}
+      </div>
+    );
+  }
 
   if (state.status === "done") {
     return (
@@ -73,7 +135,12 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
             label="Building"
             placeholder="Choose…"
             options={buildings.map((b) => ({ value: b.id, label: b.name }))}
-            defaultValue={defaultBuildingId ?? ""}
+            value={buildingId}
+            onChange={(e) => {
+              setBuildingId(e.target.value);
+              // A photo read for one building says nothing about another.
+              if (e.target.value !== buildingId) setRead(null);
+            }}
           />
           {errors.building && <ErrorText>{errors.building}</ErrorText>}
         </div>
@@ -84,7 +151,8 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
             label="Bill month"
             placeholder="Choose…"
             options={months}
-            defaultValue=""
+            value={month}
+            onChange={(e) => setMonth(e.target.value)}
           />
           {errors.month && <ErrorText>{errors.month}</ErrorText>}
         </div>
@@ -95,11 +163,40 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
             label="Apartment size"
             placeholder="Choose…"
             options={BEDROOMS}
-            defaultValue=""
+            value={bedrooms}
+            onChange={(e) => setBedrooms(e.target.value)}
           />
           {errors.bedrooms && <ErrorText>{errors.bedrooms}</ErrorText>}
         </div>
       </div>
+
+      <BillPhoto
+        key={buildingId}
+        buildingName={buildingName}
+        month={month}
+        onRead={fillFrom}
+      />
+      <input type="hidden" name="token" value={accessToken} />
+      {read && asRead && (
+        <>
+          <input type="hidden" name="source" value="photo" />
+          <input
+            type="hidden"
+            name="buildingSeen"
+            value={read.buildingSeen ? "yes" : "no"}
+          />
+          <input
+            type="hidden"
+            name="monthSeen"
+            value={readChecks(read, month)[1].ok ? "yes" : "no"}
+          />
+          <input
+            type="hidden"
+            name="linesAddUp"
+            value={read.linesAddUp === null ? "" : read.linesAddUp ? "yes" : "no"}
+          />
+        </>
+      )}
 
       <div role="group" aria-labelledby="amounts-heading">
         <p id="amounts-heading" className="text-sm font-semibold">
@@ -120,9 +217,18 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
               inputMode="decimal"
               autoComplete="off"
               placeholder="0.00"
+              value={amounts[item.key] ?? ""}
+              onChange={(e) => setAmounts((a) => ({ ...a, [item.key]: e.target.value }))}
             />
           ))}
         </div>
+        {read && (
+          <p role="status" className="mt-3 text-sm text-text-muted">
+            {asRead
+              ? "This will be labelled “Read from a photo”."
+              : "You changed an amount, so this will be labelled “Typed in”."}
+          </p>
+        )}
         {errors.amounts && <ErrorText>{errors.amounts}</ErrorText>}
       </div>
 
@@ -146,6 +252,8 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
               inputMode="decimal"
               autoComplete="off"
               placeholder="0.00"
+              value={lease[f.id] ?? ""}
+              onChange={(e) => setLease((l) => ({ ...l, [f.id]: e.target.value }))}
             />
           ))}
         </div>
@@ -157,20 +265,22 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
           <input
             type="checkbox"
             name="consent"
+            checked={consent}
+            onChange={(e) => setConsent(e.target.checked)}
             className="mt-0.5 size-5 shrink-0 cursor-pointer accent-brand"
           />
-          <span>
-            I&apos;m sharing amounts only, with no names, unit numbers or account numbers.
-          </span>
+          <span>These amounts are from my own bill or lease, and I checked them.</span>
         </label>
         {errors.consent && <ErrorText>{errors.consent}</ErrorText>}
       </div>
 
+      {errors.form && <ErrorText>{errors.form}</ErrorText>}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="flex items-start gap-2 text-sm text-text-muted">
           <LockIcon className="mt-0.5 size-4 shrink-0" />
-          We store the building, month, size and amounts. Nothing that identifies you.
-          Amounts over {formatUsd(1000)} a line are rejected.
+          We store the building, month, size and amounts. Apart from them, we keep that
+          your account shared this building and month, to stop repeats. Amounts over{" "}
+          {formatUsd(1000)} a line are rejected.
         </p>
         <Button
           type="submit"
@@ -179,7 +289,7 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
           aria-busy={pending}
           className="sm:w-56"
         >
-          {pending ? "Sending…" : "Share anonymously"}
+          {pending ? "Sending…" : "Share the amounts"}
         </Button>
       </div>
     </form>

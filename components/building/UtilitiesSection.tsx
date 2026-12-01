@@ -42,7 +42,9 @@ export function UtilitiesSection({ building }: { building: Building }) {
                     {u.known ? (
                       <>
                         {SOURCE_LABELS[u.source]}
-                        {u.reportCount ? ` (${u.reportCount} renters)` : ""}
+                        {u.reportCount
+                          ? ` (${u.reportCount} renters, ${u.photoCount ?? 0} read from a bill photo)`
+                          : ""}
                         {u.asOf ? ` · ${formatDate(u.asOf)}` : ""}
                       </>
                     ) : (
@@ -109,7 +111,8 @@ export function UtilitiesSection({ building }: { building: Building }) {
       <div className="rounded-md border border-border p-4">
         <p className="text-sm">
           <strong className="font-semibold">Live here?</strong> Share last month&apos;s
-          charges, or the three figures in your lease. Amounts only, no name or unit.
+          charges, or the three figures in your lease. Your phone can read the bill; only
+          the amounts are sent.
         </p>
         <ButtonLink
           href={`/share-bill?building=${building.id}`}

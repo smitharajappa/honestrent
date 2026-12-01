@@ -20,6 +20,11 @@
 - **Kept** is after Stripe's 2.9% + 30 cents, plus 1.5% for a foreign card
   ([pricing](https://stripe.com/pricing)), before tax, refunds and currency conversion. Check
   again before payments start.
+- **What people pay for:** time with four extras. Drive times to 5 places of their own, seeing roommate
+  matches, asking for introductions, and a printable shortlist report. The report and drive times are
+  worth something to a renter who wants no roommate.
+- **No roommate sale without roommates:** the page shows how many real people are looking, by city (3 or
+  more only), and says not to buy for roommates where there are none.
 - **No "Most popular" badge.** Nobody has bought a pass. Month says "Recommended", which is our view.
 - **Not sold until built:** price-drop alerts and synced saves.
 - **Still a guess.** The waitlist records which pass each person would choose. Waitlist answers

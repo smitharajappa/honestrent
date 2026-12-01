@@ -30,10 +30,14 @@ import { Badge } from "../ui/Badge";
 import { Button, ButtonLink } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { CheckIcon } from "../ui/icons";
+import { AskEachOther } from "./AskEachOther";
 import { Chat } from "./Chat";
 import { ProfileForm } from "./ProfileForm";
 
 type Tab = "matches" | "intros" | "profile";
+
+const examples = exampleMatches();
+const scores = examples.map((m) => m.score);
 
 function VerifiedBadge() {
   return (
@@ -71,6 +75,7 @@ function MatchCard({
   m,
   intro,
   canAsk,
+  token = null,
   onAsk,
   busy,
   message,
@@ -80,6 +85,7 @@ function MatchCard({
   m: Match;
   intro: Intro | undefined;
   canAsk: boolean;
+  token?: string | null;
   onAsk: () => void;
   busy: boolean;
   message?: string;
@@ -152,6 +158,11 @@ function MatchCard({
         </p>
       )}
       {p.about && <p className="mt-3 text-sm">{p.about}</p>}
+      {!example && canAsk && (
+        <div className="mt-2">
+          <AskEachOther token={token} otherId={p.id} />
+        </div>
+      )}
       <div className="mt-4">
         {example ? (
           <p className="text-sm text-text-muted">
@@ -354,7 +365,7 @@ export function RoommatesPanel() {
             <>
               <p className="mb-3 text-sm text-text-muted">
                 People in {profile.city}, best fit first. Matched on habits, budget,
-                move-in date, languages and interests.
+                move-in date and interests.
               </p>
               <ul className="grid gap-4 md:grid-cols-2">
                 {matches.map((m) => (
@@ -363,6 +374,7 @@ export function RoommatesPanel() {
                     m={m}
                     intro={introFor(m.profile.id)}
                     canAsk={hasAccess}
+                    token={accessToken}
                     busy={busyId === m.profile.id}
                     onAsk={() => ask(m.profile.id)}
                     message={notes[m.profile.id]}
@@ -374,15 +386,15 @@ export function RoommatesPanel() {
           )}
           <details className="mt-8" open={matches.length === 0}>
             <summary className="min-h-11 cursor-pointer text-sm font-semibold text-brand-text">
-              How matching works: 90%, 50% and 0%
+              How matching works: {scores.join("%, ")}%
             </summary>
             <p className="mb-3 mt-1 text-sm text-text-muted">
               Made-up people scored against a made-up renter with the same rules we use
-              for real matches. A 90% match shares habits and a community, 50% fits some
-              things, 0% shares almost nothing.
+              for real matches. A {scores[0]}% match shares habits and a community,{" "}
+              {scores[1]}% fits some things, 0% shares almost nothing.
             </p>
             <ul className="grid gap-4 md:grid-cols-3">
-              {exampleMatches().map((m) => (
+              {examples.map((m) => (
                 <MatchCard
                   key={m.profile.id}
                   m={m}

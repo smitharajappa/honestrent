@@ -1,7 +1,15 @@
-import { dollars, PASSES, perDayCents, savingVsShorter, type Pass } from "@/lib/plus";
+import {
+  dollars,
+  FEATURES,
+  PASSES,
+  perDayCents,
+  savingVsShorter,
+  type Pass,
+} from "@/lib/plus";
 import { Badge } from "../ui/Badge";
 import { ButtonLink } from "../ui/Button";
 import { Card } from "../ui/Card";
+import { CheckIcon } from "../ui/icons";
 
 /** A receipt line: a label, dots, and an amount. */
 function Line({ label, children }: { label: string; children: React.ReactNode }) {
@@ -13,6 +21,8 @@ function Line({ label, children }: { label: string; children: React.ReactNode })
     </div>
   );
 }
+
+const PAID = FEATURES.filter((f) => !f.free);
 
 function PassCard({ pass }: { pass: Pass }) {
   const saving = savingVsShorter(pass);
@@ -39,6 +49,15 @@ function PassCard({ pass }: { pass: Pass }) {
           {saving ? `${saving.percent}% vs ${saving.than}` : "–"}
         </Line>
       </dl>
+      <p className="mt-4 text-sm font-semibold">You get, for {pass.days} days:</p>
+      <ul className="mt-2 space-y-1.5 text-sm">
+        {PAID.map((f) => (
+          <li key={f.label} className="flex gap-2">
+            <CheckIcon className="mt-0.5 size-4 shrink-0 text-success-text" />
+            {f.label}
+          </li>
+        ))}
+      </ul>
       <div className="mt-auto pt-5">
         <ButtonLink
           href={`/plus/checkout?pass=${pass.id}`}

@@ -32,8 +32,8 @@ or prints your key). Add a site address to check another one: `npm run check:aut
 
 - Free, no account: search, real cost, fees, approval fit, building pages, maps, nearby places,
   drive times to UT Dallas.
-- Needs sign-in plus a pass: drive times to up to 5 places you add, roommate matches and asking
-  for introductions.
+- Needs sign-in plus a pass: drive times to up to 5 places you add, roommate matches, asking
+  for introductions, and the printable shortlist report.
 - While the site is in demo mode (`NEXT_PUBLIC_DEMO_MODE` not set to `off`), signed-in renters get
   Plus features free. Set it to `off` when real data and payments go live.
 - Passes can't be bought yet. The waitlist at `/plus` measures demand first.

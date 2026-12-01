@@ -63,9 +63,8 @@ async function fetchRenterBills(
   supabase: NonNullable<ReturnType<typeof getSupabase>>,
   buildingId?: string,
 ): Promise<Map<string, RenterBillSummary[]>> {
-  let query = supabase
-    .from("renter_bill_summary")
-    .select("building_id, bedrooms, report_count, avg_usd, low_usd, high_usd");
+  // Every column, so this keeps working before and after photo_count was added (Dec 2026).
+  let query = supabase.from("renter_bill_summary").select("*");
   if (buildingId) query = query.eq("building_id", buildingId);
   const { data, error } = await query;
   const byBuilding = new Map<string, RenterBillSummary[]>();
@@ -78,6 +77,7 @@ async function fetchRenterBills(
       avg_usd: row.avg_usd,
       low_usd: row.low_usd,
       high_usd: row.high_usd,
+      photo_count: row.photo_count ?? 0,
     });
     byBuilding.set(row.building_id, list);
   }

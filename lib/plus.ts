@@ -66,6 +66,7 @@ export const FEATURES: { label: string; free: boolean }[] = [
   { label: "Drive times to up to 5 places you add", free: false },
   { label: "See your roommate matches and how well you fit", free: false },
   { label: "Ask for roommate introductions", free: false },
+  { label: "Printable shortlist report for your tours", free: false },
 ];
 
 /** Is this a pass on sale now? */

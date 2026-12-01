@@ -68,7 +68,7 @@ export function HomeSections() {
             range shows once 3 renters share for the same building and size.
           </p>
           <ButtonLink href="/share-bill" variant="secondary" className="mt-3">
-            Share a bill
+            Share a real bill
           </ButtonLink>
         </div>
       </div>

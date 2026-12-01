@@ -187,6 +187,11 @@ Compare). All links live in `lib/nav.ts`. The current page gets pen blue **and**
 depend on color. The header and the phone bar are both 64px tall and solid (no blur): anything
 sticky sits at `top-16`, anything floating on a phone sits above `bottom-16`.
 
+`plus/PeopleNow` (real people looking, before anyone buys), `shortlist/ShortlistReport` (the printable
+sheet), `bill/BillPhoto` (reads a bill on the device), `roommates/DescribeYourself` and
+`roommates/AskEachOther` (AI, always labelled), `nav/PassChip` (days left). A small label above a heading
+must add something: never repeat the heading. Never call a bill or a report "verified".
+
 If a new pattern is needed, add it there and to `/styleguide`.
 
 ## What other rental sites do, and our rule (Dec 2026)

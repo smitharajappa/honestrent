@@ -11,6 +11,7 @@ import { ButtonLink } from "../ui/Button";
 import { cn } from "../ui/cn";
 import { ChevronDownIcon, CompareIcon, HeartIcon } from "../ui/icons";
 import { CountBadge } from "./CountBadge";
+import { PassChip } from "./PassChip";
 import { MoreLinks } from "./MoreLinks";
 import { useDisclosure } from "./useDisclosure";
 
@@ -136,7 +137,10 @@ export function HeaderTools() {
         {available &&
           authReady &&
           (user ? (
-            <ProfileMenu />
+            <>
+              <PassChip />
+              <ProfileMenu />
+            </>
           ) : (
             <ButtonLink href="/sign-in" variant="secondary">
               Sign in

@@ -349,6 +349,22 @@
   }
 }
 
+/* Printed pages are always dark text on white, whatever the screen theme. */
+@media print {
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #1b2230;
+    --text-muted: #545c6a;
+    --border: #d9dbd4;
+    --rule: #c4c8c0;
+    --mark: #ffe45c;
+    --mark-fg: #1b2230;
+    --success-text: #17663f;
+    color-scheme: light;
+  }
+}
+
 /* Page width: uses the screen on laptops, with comfortable side margins. */
 @utility page-container {
   margin-inline: auto;

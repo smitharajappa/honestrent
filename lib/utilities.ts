@@ -17,6 +17,8 @@ export type UtilityView = {
   asOf: string | null;
   /** How many renters reported, when the source is renters. */
   reportCount: number | null;
+  /** How many of those were read from a bill photo. */
+  photoCount?: number;
   /** True when this is a known number the renter can rely on as an average. */
   known: boolean;
 };
@@ -91,6 +93,7 @@ export function utilitiesFor(building: Building, bedrooms: number): UtilityView 
     source: pick.source,
     asOf: "as_of" in row ? row.as_of : null,
     reportCount: "report_count" in row ? row.report_count : null,
+    photoCount: "photo_count" in row ? (row.photo_count ?? 0) : 0,
     known: true,
   };
 }

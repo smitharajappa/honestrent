@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { InfoNote } from "@/components/ui/InfoNote";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { PeopleNow } from "@/components/plus/PeopleNow";
 import { PassCards } from "@/components/plus/PassCards";
 import { PassCompare } from "@/components/plus/PassCompare";
 import { PlusPanel } from "@/components/plus/PlusPanel";
 import { WaitlistForm } from "@/components/plus/WaitlistForm";
+import { fetchCityCounts } from "@/lib/roommate-counts";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -23,7 +25,7 @@ const QUESTIONS = [
   },
   {
     q: "Are the passes different?",
-    a: "Only in length. Every pass has the same features.",
+    a: "Only in length. You pay for time: every pass has the same features.",
   },
   {
     q: "What if I already have a pass?",
@@ -41,7 +43,11 @@ const QUESTIONS = [
 
 const PLANNED = ["Price-drop alerts", "Saved apartments and places on every device"];
 
-export default function PlusPage() {
+// The people counts are checked again every 10 minutes.
+export const revalidate = 600;
+
+export default async function PlusPage() {
+  const counts = await fetchCityCounts();
   return (
     <main>
       <PageHeader title="Pricing">
@@ -59,6 +65,7 @@ export default function PlusPage() {
           </InfoNote>
           <PlusPanel />
           <PassCards />
+          <PeopleNow counts={counts} />
         </section>
 
         <section aria-labelledby="compare-heading" className="max-w-3xl">

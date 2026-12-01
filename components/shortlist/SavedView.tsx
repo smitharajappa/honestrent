@@ -8,6 +8,7 @@ import { ResultCard } from "../ResultCard";
 import { ButtonLink } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { HeartIcon } from "../ui/icons";
+import { ReportLink } from "./ReportLink";
 import { CompareTray } from "./CompareTray";
 import { useShortlist } from "./ShortlistContext";
 
@@ -47,6 +48,7 @@ export function SavedView({
 
   return (
     <>
+      <ReportLink />
       <ol className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {items.map((item) => (
           <ResultCard
