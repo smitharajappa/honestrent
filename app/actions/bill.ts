@@ -21,7 +21,7 @@ export async function submitBill(
   const supabase = getSupabase();
   if (!supabase) return { status: "invalid", errors: { amounts: TRY_AGAIN } };
 
-  const { buildingId, billMonth, bedrooms, amounts } = result.value;
+  const { buildingId, billMonth, bedrooms, amounts, lease } = result.value;
   const { error } = await supabase.from("renter_bill_reports").insert({
     building_id: buildingId,
     bill_month: billMonth,
@@ -32,6 +32,11 @@ export async function submitBill(
     drainage_usd: amounts.drainage,
     admin_usd: amounts.admin,
     other_usd: amounts.other,
+    ...(lease && {
+      lease_avg_usd: lease.avg,
+      lease_high_usd: lease.high,
+      lease_low_usd: lease.low,
+    }),
   });
   if (error) {
     console.error("Failed to save bill report:", error.code, error.message);

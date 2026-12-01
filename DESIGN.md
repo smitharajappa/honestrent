@@ -55,9 +55,11 @@ approval says who decides and why.
 - **Ballpoint blue `brand`, 10%:** actions only (buttons, links, focus, selected states). Why: it
   is the pen you sign a lease with, and blue reads as "you can press this" without borrowing a
   bank's or a listing site's color. It replaced teal, which many generated apps use.
-- **Highlighter `mark`:** used **only** on charges the advert hid (required fees, utilities billed
+- **Highlighter `mark`:** used **only** on charges on top of base rent (required fees, utilities billed
   by the building) and the `marker` text style. Why: renters mark up surprise charges on their
-  own ledgers with a highlighter. If it is yellow, it was hidden. Never used for anything else.
+  own ledgers with a highlighter. If it is yellow, it is not in the base rent. Never used for anything else. We say "base rent", never "the ad
+  says": several buildings (Windsor, Northside, AMLI, BH) already advertise the total, so claiming they
+  hid it would be false.
 - **Deal sticker `accent`:** a pale green tag for move-in deals. Why: a price sticker, and green
   already means "taken off".
 - **`rule`:** dotted leader lines and dashed tear lines. Decoration only.
@@ -88,7 +90,7 @@ approval says who decides and why.
   dark-mode aware: the solid blue square is readable on both.
 - **Receipt pieces** (utilities in `globals.css`): `figure` (equal-width digits for every
   price), `leader` (the dotted line between a label and its amount) and `marker` (the
-  highlighter, for hidden charges only).
+  highlighter, for charges on top of base rent).
 - **Stamps:** `components/ui/Stamp.tsx` (`stamp` utility). Good fit, Possible with guarantor and
   Unlikely are tilted ink stamps. "Rules not confirmed" is a straight, dashed outline, because
   nobody has decided anything yet.
@@ -97,6 +99,10 @@ approval says who decides and why.
   management fee, deposit and key money in fixed columns, so renters compare at a glance. A
   part the building hasn't shared says **"Not disclosed"** instead of disappearing (like the
   UK rule that rent and deposit must be filled in before a listing goes live).
+- **Every charge:** `components/building/EveryCharge.tsx`, first on each building page. Four groups by
+  when you pay (required monthly, changes with use, once, optional). An amount the building doesn't
+  publish says "Not published: ask", never $0. The home page example is one real bill, shared with
+  permission, amounts only.
 - **One big total, breakdown on tap:** like Airbnb's total price. The card leads with the
   estimated total; "Full breakdown" opens `components/CostReceipt.tsx` (each line of the bill,
   so it can be checked by eye).
@@ -117,7 +123,7 @@ After the redesign it still looked generated, so we checked it against published
 | Removed                                                                               | Why                                                                                                 |
 | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | Pill label above the headline                                                         | The default generated hero. It also looked clickable.                                               |
-| One headline phrase highlighted in colour                                             | A common generated move; the highlighter now means only "hidden charge".                            |
+| One headline phrase highlighted in colour                                             | A common generated move; the highlighter now means only "on top of base rent".                      |
 | Small capital monospace labels on sections                                            | Read as decoration. Labels are now plain sentence case.                                             |
 | Monospace for prices, zigzag receipt edge                                             | Monospace used to look "technical" is a known tell. Equal-width digits do the real job.             |
 | Marketing hero with two buttons before the product                                    | Real rental sites open on search and listings. The home page now is the search.                     |
@@ -181,7 +187,7 @@ only).
 | StreetEasy help                              | The same total in search, listing, saved and emails                     | One total per plan on every screen                                                 | To check                                  |
 | StreetEasy help, Zillow (summary)            | Required, optional and usage-based charges kept apart                   | Never add optional charges to the total; label usage-based ones as estimates       | Partly                                    |
 | StreetEasy help                              | "Total" only after the provider confirms its fees                       | Never call a price complete while a part is "Not disclosed"                        | To do                                     |
-| HousingAnywhere (Amsterdam)                  | "Incl." or "excl. utilities" on every card                              | Put it in words next to the price, not only in the cost strip                      | To do                                     |
+| HousingAnywhere (Amsterdam)                  | "Incl." or "excl. utilities" on every card                              | Put it in words next to the price, not only in the cost strip                      | Done (1 Dec)                              |
 | HousingAnywhere (one listing)                | Required documents, each with an example of what counts                 | Each document says what counts and why it is asked for                             | Partly                                    |
 | Apartment List (one building)                | "Last updated" date and time                                            | Show "last verified" wherever a price appears                                      | Done on cards, building pages and Compare |
 | Rightmove, Apartment List                    | Search and results first; "Featured" listings at the top                | Results first, and never a paid or featured slot                                   | Done                                      |
@@ -234,15 +240,15 @@ by who pays; cookie banners that cover the results.
 
 ## Do / Don't
 
-| Do                                                   | Don't                                          |
-| ---------------------------------------------------- | ---------------------------------------------- |
-| Lead with the real monthly cost                      | Lead with advertised rent                      |
-| Pair every status color with words and an icon       | Use color alone to mean something              |
-| Show the "last verified" date wherever prices appear | Hide how fresh the data is                     |
-| Keep renter answers on their device                  | Ask for SSN, exact score or immigration status |
-| Use pen blue for actions only                        | Paint labels, info boxes or icons blue         |
-| Use the highlighter only for charges the ad hid      | Highlight deals, headings or anything else     |
-| Use `figure` for every price                         | Mix proportional and monospaced prices         |
+| Do                                                       | Don't                                          |
+| -------------------------------------------------------- | ---------------------------------------------- |
+| Lead with the real monthly cost                          | Lead with advertised rent                      |
+| Pair every status color with words and an icon           | Use color alone to mean something              |
+| Show the "last verified" date wherever prices appear     | Hide how fresh the data is                     |
+| Keep renter answers on their device                      | Ask for SSN, exact score or immigration status |
+| Use pen blue for actions only                            | Paint labels, info boxes or icons blue         |
+| Use the highlighter only for charges on top of base rent | Highlight deals, headings or anything else     |
+| Use `figure` for every price                             | Mix proportional and monospaced prices         |
 
 ## Review loop
 

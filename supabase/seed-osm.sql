@@ -40,7 +40,6 @@ from (values
     ('Waters Edge', '5000 Whitestone Lane, Plano, TX 75024', 'Plano', '2026-10-31', 33.058783, -96.798719, 'https://watersedgeplano.com/', 'osm'),
     ('Windrose Tower', 'Address not confirmed, Plano, TX', 'Plano', '2026-10-31', 33.084883, -96.826994, null, 'osm'),
     ('Windsor Metro West Apartments', 'Address not confirmed, Plano, TX', 'Plano', '2026-10-31', 33.087423, -96.82693, null, 'osm'),
-    ('Windsor at Legacy', '6400 Windcrest Drive, Plano, TX 75024', 'Plano', '2026-10-31', 33.062903, -96.80298, 'https://www.windsoratlegacy.com/', 'osm'),
     ('Amber Dawn', 'Address not confirmed, Richardson, TX', 'Richardson', '2026-10-31', 32.938733, -96.755902, null, 'osm'),
     ('Bell CityLine Apartments', '1230 East CityLine Drive, Richardson, TX', 'Richardson', '2026-10-31', 32.998801, -96.701336, null, 'osm'),
     ('Belt & Main', '150 West Main Street, Richardson, TX 75081', 'Richardson', '2026-10-31', 32.9506, -96.732369, 'https://beltandmain.com/', 'osm'),
@@ -69,8 +68,7 @@ from (values
     ('The Riley', '3551 Wilshire Way, Richardson, TX 75082', 'Richardson', '2026-10-31', 33.000653, -96.698415, null, 'osm'),
     ('The Wexler', '935 South Waterview Drive, Richardson, TX 75080', 'Richardson', '2026-10-31', 32.94119, -96.756945, null, 'osm'),
     ('University Village', '2800 Waterview Parkway, Richardson, TX 75080', 'Richardson', '2026-10-31', 32.989381, -96.754898, 'https://housing.utdallas.edu/contact/', 'osm'),
-    ('Vantage at Spring Creek', '2810 Routh Creek Parkway, Richardson, TX 75082', 'Richardson', '2026-10-31', 32.993112, -96.705969, 'https://www.vantagespringcreek.com', 'osm'),
-    ('Windsor CityLine Apartments', '1250 Hunt Street, Richardson, TX 75082', 'Richardson', '2026-10-31', 32.99976, -96.700813, null, 'osm')
+    ('Vantage at Spring Creek', '2810 Routh Creek Parkway, Richardson, TX 75082', 'Richardson', '2026-10-31', 32.993112, -96.705969, 'https://www.vantagespringcreek.com', 'osm')
 ) as v(name, address, city, last_verified, latitude, longitude, website, source)
 where not exists (
   select 1 from public.buildings b where b.name = v.name and b.city = v.city

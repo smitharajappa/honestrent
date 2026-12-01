@@ -33,6 +33,9 @@ export function HeaderLinks() {
           )}
         </span>
       </Link>
+      <Link href="/share-bill" className={`${link} max-md:hidden`}>
+        Share a bill
+      </Link>
       {available && authReady && (
         <>
           <Link href="/roommates" className={`${link} max-md:hidden`}>

@@ -54,7 +54,7 @@ type Props = {
 
 const SORTS: { value: SortKey; label: string }[] = [
   { value: "cost", label: "Lowest real cost" },
-  { value: "savings", label: "Biggest savings vs. ad" },
+  { value: "savings", label: "Biggest savings vs. base rent" },
   { value: "fit", label: "Best approval fit" },
   { value: "near", label: "Nearest to my place" },
 ];

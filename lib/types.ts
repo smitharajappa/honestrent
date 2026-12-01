@@ -57,6 +57,13 @@ export type RenterBillSummary = {
   high_usd: number;
 };
 
+/** A published charge that isn't a required monthly fee. `amount` is shown as written. */
+export type Charge = {
+  when: "usage" | "once" | "optional";
+  name: string;
+  amount: string;
+};
+
 export type Building = ApprovalCriteria & {
   id: string;
   name: string;
@@ -94,5 +101,7 @@ export type Building = ApprovalCriteria & {
   bus_route?: string | null;
   building_utility_estimates?: UtilityEstimate[];
   building_utility_items?: UtilityItem[];
+  /** Usage-based, one-time and optional charges (added 1 Dec 2026). */
+  charges?: Charge[];
   renter_bills?: RenterBillSummary[];
 };

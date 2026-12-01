@@ -5,25 +5,51 @@ Every figure was read on the building's own public website on 1 Dec 2026.
 Four sites refused automated reading (Vantage, The James, Jada, Opal) or did not load (Jefferson
 Galatyn, The Beverly). They were left alone: phone them.
 
-## Required monthly fees above base rent
+## Required monthly fees on top of base rent
 
-| Community                          | Operator       | Base rent used         | Required fees a month | What they are                             |
-| ---------------------------------- | -------------- | ---------------------- | --------------------- | ----------------------------------------- |
-| Camden Buckingham, Richardson      | Camden         | $1,269 (A, 1 bed)      | $154                  | Listed total $1,423 minus rent            |
-| Camden Legacy Park, Plano          | Camden         | $1,909 (B3, 2 bed)     | $155                  | Listed total $2,064 minus rent            |
-| Camden Legacy Creek, Plano         | Camden         | $1,479 (A1, 1 bed)     | $155                  | Listed total $1,634 minus rent            |
-| MAA Los Rios, Plano                | MAA            | $1,183 (1 bed)         | $103                  | Community fee $18 + MAA Connect $85       |
-| Cutters Point, Richardson          | BH             | $867 ("from")          | $91                   | Listed total $958 minus rent              |
-| The Flats at Palisades, Richardson | UDR            | $1,286 (1 bed, "from") | $58 to $63            | Valet trash $43, packages $10-15, pest $5 |
-| Maya at White Rock, Dallas         | BH             | $1,014 ("from")        | $35                   | Listed total $1,049 minus rent            |
-| Northside, Richardson              | Balfour Beatty | $1,544 (1 bed)         | $25.36                | Listed total $1,569.36 minus rent         |
-| AMLI West Plano                    | AMLI           | $1,289 (studio)        | $2.50                 | Listed total $1,291.50 minus rent         |
+| Community                          | Operator       | Base rent used         | Required fees a month | What they are                                     |
+| ---------------------------------- | -------------- | ---------------------- | --------------------- | ------------------------------------------------- |
+| Camden Buckingham, Richardson      | Camden         | $1,269 (A, 1 bed)      | $154                  | Listed total $1,423 minus rent                    |
+| Camden Legacy Park, Plano          | Camden         | $1,909 (B3, 2 bed)     | $155                  | Listed total $2,064 minus rent                    |
+| Camden Legacy Creek, Plano         | Camden         | $1,479 (A1, 1 bed)     | $155                  | Listed total $1,634 minus rent                    |
+| MAA Los Rios, Plano                | MAA            | $1,183 (1 bed)         | $103                  | Community fee $18 + MAA Connect $85               |
+| Cutters Point, Richardson          | BH             | $867 ("from")          | $91                   | Listed total $958 minus rent                      |
+| The Flats at Palisades, Richardson | UDR            | $1,286 (1 bed, "from") | $58 to $63            | Valet trash $43, packages $10-15, pest $5         |
+| Maya at White Rock, Dallas         | BH             | $1,014 ("from")        | $35                   | Listed total $1,049 minus rent                    |
+| Northside, Richardson              | Balfour Beatty | $1,544 (1 bed)         | $25.36                | Listed total $1,569.36 minus rent                 |
+| AMLI West Plano                    | AMLI           | $1,289 (studio)        | $2.50                 | Listed total $1,291.50 minus rent                 |
+| Windsor CityLine, Richardson       | Windsor        | $1,462 (1 bed, "from") | $68                   | Amenity $25, pest $3, trash $35, utility admin $5 |
+| Windsor at Legacy, Plano           | Windsor        | $1,599 (1 bed, "from") | $75                   | Amenity $25, pest $3, trash $40, utility admin $7 |
 
-**Average: $87 a month across 9 communities** (lowest end of each range), or **$68 when each of the
-6 operators counts once**. 7 of 9 are at or above $30; two are below. Kill criterion 1 is under $25 on
-average across 10 buildings in Richardson and Plano. Maya is in Dallas, so this is **8 of 10** ($93 a
-month on average for those 8), not done yet. It is a convenience sample: the buildings whose sites could be read. It leaves out
-utilities that vary and move-in deals.
+**Required fees on top of base rent average $89 a month** across the 10 Richardson and Plano communities
+(range $2.50 to $155; $60 without the three Camden buildings). Maya is in Dallas and is not counted.
+
+**That is not the same as a hidden fee.** 5 of the 10 already lead with a total that includes required
+fees on their own sites: Windsor CityLine, Windsor at Legacy, Northside, AMLI West Plano and Cutters
+Point. The other 5 lead with base rent (three Camden, MAA Los Rios, Palisades).
+
+**Kill criterion 1** is "real monthly cost differs from advertised rent by less than $25 on average across
+10". Counting $0 for the five that already show the total, the average gap is **$62.50**, so it is not
+triggered, but it depends on Camden: without Camden it is about **$23, below the line**. Utilities, which
+only one building publishes, are not counted. Say this plainly if asked.
+
+Limits: these are the buildings whose sites could be read, not a random sample. Fees are not like for
+like: Camden's and Northside's include internet, and MAA Connect may too. Utilities that vary and
+move-in deals are left out. 7 operators; 3 of the 10 are Camden and 2 are Windsor. Windsor's rent is its
+listed total minus its listed fees.
+
+## Utilities and other charges published
+
+- The Flats at Palisades: water and sewer about $40, electricity about $106 a month (the building's
+  12-month average, all sizes; udr.com apartment-expenses page). Only the $40 is in our total.
+- Windsor CityLine: water, sewer, stormwater and electricity by usage, plus 9% of water and sewer as an
+  admin fee. Windsor at Legacy: water, sewer, stormwater and electricity by usage.
+- AMLI and MAA: renters pay utilities; amounts not published. Northside: usage billed to the resident
+  account. BH (Cutters, Maya): variable fees apply, not listed. Camden: not stated on the pages read.
+- A lease that bills water by meter or formula must state last year's average, highest and lowest
+  monthly bill: 16 TAC 24.279(a)(4), read 1 Dec 2026.
+- Ranking note: a building that publishes utilities has them added to its total, so it can rank below one
+  that hides them. Cards say "excludes utilities" where they are missing.
 
 ## Approval rules that buildings publish
 
@@ -39,10 +65,10 @@ Sources: liveatnorthside.com/international-students and /floor-plans; udr.com (T
 Palisades) FAQ: qualification requirements, deposits and fees; thepradera.com/faqs and /floorplans;
 camdenliving.com FAQs and floor plans; maac.com (Los Rios); amli.com (West Plano); livebh.com.
 
-## Prices already out of date on our live site
+## Prices that were out of date before the 1 Dec update
 
-Camden Buckingham plan A is live at $1,149 and is now $1,269; plan C is live at $1,539 and is now
-$1,429. Cutters Point is live with $90 of fees and one month free; its site now says $91 and six weeks free.
+Camden Buckingham plan A was live at $1,149 and is now $1,269; plan C was live at $1,539 and is now
+$1,429. Cutters Point was live with $90 of fees and one month free; its site now says $91 and six weeks free.
 
 ## How it is loaded
 
@@ -53,9 +79,9 @@ selected apartments (Palisades) or with unclear terms (AMLI) are not subtracted.
 ## Seen, not used for "real cost"
 
 Marquis at Waterview, The Mallory Eastside and The Pradera publish rents but not a full list of
-required fees. Windsor CityLine and Windsor at Legacy publish only a total. UT Dallas housing
-(University Village, Canyon Creek Heights) charges per semester, utilities included. The app shows
-missing fees as "$0", so adding these now would mislead renters.
+required fees. UT Dallas housing
+(University Village, Canyon Creek Heights) charges per semester, utilities included. Without the fees we
+cannot show a real cost.
 
 ## What students and universities say (not our interviews)
 

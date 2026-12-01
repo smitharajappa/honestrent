@@ -1,18 +1,18 @@
 import type { Insight } from "@/lib/explore";
 import { formatUsd } from "@/lib/format";
 
-/** Three headline numbers that show why advertised rent can't be trusted. */
+/** Three headline numbers that show why base rent is not the whole price. */
 export function InsightBanner({ insight }: { insight: Insight }) {
   const gap = insight.biggestGap;
   return (
     <section
-      aria-label="What these prices hide"
+      aria-label="What base rent leaves out"
       className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4"
     >
       <Stat
         label="Required fees add"
         value={`+${formatUsd(insight.avgFees)}/mo`}
-        note="on average, on top of advertised rent"
+        note="on average, on top of base rent"
         tone="warning"
       />
       <Stat
@@ -22,7 +22,7 @@ export function InsightBanner({ insight }: { insight: Insight }) {
             ? `+${formatUsd(insight.avgUtilities)}/mo`
             : "Not known"
         }
-        note="on average, varies month to month"
+        note="average of the buildings that publish it"
         tone={insight.avgUtilities > 0 ? "warning" : "neutral"}
       />
       <Stat
@@ -32,11 +32,11 @@ export function InsightBanner({ insight }: { insight: Insight }) {
         tone="success"
       />
       <Stat
-        label="Biggest gap from the ad"
+        label="Biggest gap from base rent"
         value={
           gap ? `${gap.gap > 0 ? "+" : "−"}${formatUsd(Math.abs(gap.gap))}/mo` : "None"
         }
-        note={gap ? gap.name : "Every price matches its ad"}
+        note={gap ? gap.name : "Every total matches its base rent"}
         tone="neutral"
       />
     </section>

@@ -1,7 +1,8 @@
-import Link from "next/link";
 import { bedroomLabel, formatDate, formatUsd } from "@/lib/format";
 import type { Building, UtilityBilling } from "@/lib/types";
 import { SOURCE_LABELS, utilitiesFor } from "@/lib/utilities";
+import { billsByUsage } from "@/lib/charges";
+import { ButtonLink } from "../ui/Button";
 import { Badge } from "../ui/Badge";
 import { Tip } from "../ui/Tip";
 
@@ -23,7 +24,11 @@ export function UtilitiesSection({ building }: { building: Building }) {
 
   return (
     <div className="space-y-4">
-      <p className="text-sm">{BILLING_TEXT[billing]}</p>
+      <p className="text-sm">
+        {billing === "unknown" && billsByUsage(building)
+          ? "The building says some utilities are billed on top of rent. It doesn't say how they are metered or split, so ask."
+          : BILLING_TEXT[billing]}
+      </p>
 
       {billing !== "included" && (
         <ul className="divide-y divide-border rounded-md border border-border">
@@ -49,9 +54,11 @@ export function UtilitiesSection({ building }: { building: Building }) {
                   {u.known ? (
                     <>
                       <p className="text-lg font-bold">~{formatUsd(u.avg)}/mo</p>
-                      <p className="text-xs text-text-muted">
-                        usually {formatUsd(u.low)}–{formatUsd(u.high)}
-                      </p>
+                      {u.low !== u.high && (
+                        <p className="text-xs text-text-muted">
+                          usually {formatUsd(u.low)}–{formatUsd(u.high)}
+                        </p>
+                      )}
                     </>
                   ) : (
                     <Badge>Not known yet</Badge>
@@ -92,23 +99,26 @@ export function UtilitiesSection({ building }: { building: Building }) {
 
       <Tip summary="How to check these numbers yourself">
         <p>
-          In Texas, when a building bills water and sewer by meter or by formula, you can
-          ask for last year&apos;s average, lowest and highest monthly bill for all
-          apartments before you sign. Public Utility Commission rules require owners to
-          provide it.
+          In Texas, when a building bills water and sewer by meter or by formula, the
+          lease must state last year&apos;s average, highest and lowest monthly bill for
+          all apartments (Public Utility Commission rule 24.279). Ask to see it before you
+          sign.
         </p>
       </Tip>
 
-      <p className="text-sm">
-        Live here?{" "}
-        <Link
+      <div className="rounded-md border border-border p-4">
+        <p className="text-sm">
+          <strong className="font-semibold">Live here?</strong> Share last month&apos;s
+          charges, or the three figures in your lease. Amounts only, no name or unit.
+        </p>
+        <ButtonLink
           href={`/share-bill?building=${building.id}`}
-          className="font-semibold text-brand-text underline underline-offset-2"
+          variant="secondary"
+          className="mt-3"
         >
-          Share last month&apos;s charges anonymously
-        </Link>{" "}
-        <span className="text-text-muted">to help the next renter.</span>
-      </p>
+          Share your charges
+        </ButtonLink>
+      </div>
     </div>
   );
 }

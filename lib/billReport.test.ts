@@ -82,3 +82,36 @@ describe("validateBillReport", () => {
     expect(empty.ok === false && !empty.spam && empty.errors.amounts).toBeTruthy();
   });
 });
+
+describe("lease figures", () => {
+  const empty = { water: "", sewer: "", trash: "", drainage: "", admin: "" };
+
+  it("accepts lease figures without a bill", () => {
+    const r = validateBillReport(
+      { ...good, ...empty, leaseAvg: "62.10", leaseHigh: "90", leaseLow: "41" },
+      TODAY,
+    );
+    expect(r.ok && r.value.lease).toEqual({ avg: 62.1, high: 90, low: 41 });
+  });
+
+  it("leaves lease empty when nothing is entered", () => {
+    const r = validateBillReport(good, TODAY);
+    expect(r.ok && r.value.lease).toBeNull();
+  });
+
+  it("needs the average, and figures that line up", () => {
+    const bad = (over: object) => {
+      const r = validateBillReport({ ...good, ...over }, TODAY);
+      return !r.ok && !r.spam ? r.errors.lease : undefined;
+    };
+    expect(bad({ leaseHigh: "90" })).toBeTruthy();
+    expect(bad({ leaseAvg: "62", leaseHigh: "50" })).toBeTruthy();
+    expect(bad({ leaseAvg: "62", leaseLow: "70" })).toBeTruthy();
+    expect(bad({ leaseAvg: "abc" })).toBeTruthy();
+  });
+
+  it("needs something: a bill or lease figures", () => {
+    const r = validateBillReport({ ...good, ...empty }, TODAY);
+    expect(!r.ok && !r.spam && r.errors.amounts).toBeTruthy();
+  });
+});

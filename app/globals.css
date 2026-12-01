@@ -46,7 +46,7 @@
   /* Neighbourhood facts: calm slate-blue, never red or graded. */
   --slate-soft: #eaf0f6;
   --slate-text: #3b4d61;
-  /* Highlighter yellow: marks charges the advert hid. Never used for anything else. */
+  /* Highlighter yellow: marks charges on top of base rent. Never used for anything else. */
   --mark: #ffe45c;
   --mark-fg: #1b2230;
   /* Deal tags: a green price sticker. */

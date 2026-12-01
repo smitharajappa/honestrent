@@ -20,6 +20,12 @@ const BEDROOMS = [0, 1, 2, 3, 4].map((n) => ({
   label: n === 0 ? "Studio" : `${n} bedroom${n === 1 ? "" : "s"}`,
 }));
 
+const LEASE_FIELDS = [
+  { id: "leaseAvg", label: "Average" },
+  { id: "leaseHigh", label: "Highest" },
+  { id: "leaseLow", label: "Lowest" },
+];
+
 export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
   const [state, action, pending] = useActionState<BillState, FormData>(submitBill, {
     status: "idle",
@@ -101,7 +107,7 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
         </p>
         <p className="mt-0.5 text-sm text-text-muted">
           Leave blank anything that wasn&apos;t on your bill. Rent and fixed fees
-          aren&apos;t needed.
+          aren&apos;t needed. Only have your lease? Fill in the next part instead.
         </p>
         <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {BILL_ITEMS.map((item) => (
@@ -118,6 +124,32 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
           ))}
         </div>
         {errors.amounts && <ErrorText>{errors.amounts}</ErrorText>}
+      </div>
+
+      <div role="group" aria-labelledby="lease-heading">
+        <p id="lease-heading" className="text-sm font-semibold">
+          Figures in your lease (optional)
+        </p>
+        <p className="mt-0.5 text-sm text-text-muted">
+          If your building bills water by meter or formula, a Texas lease must state last
+          year&apos;s monthly water and sewer bill for all apartments. Copy only these
+          numbers. Never send the lease.
+        </p>
+        <div className="mt-4 grid gap-5 sm:grid-cols-3">
+          {LEASE_FIELDS.map((f) => (
+            <Field
+              key={f.id}
+              id={f.id}
+              name={f.id}
+              label={f.label}
+              prefix="$"
+              inputMode="decimal"
+              autoComplete="off"
+              placeholder="0.00"
+            />
+          ))}
+        </div>
+        {errors.lease && <ErrorText>{errors.lease}</ErrorText>}
       </div>
 
       <div>

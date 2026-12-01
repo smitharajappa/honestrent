@@ -12,6 +12,8 @@ const COVERED = new Set([
   "Los Rios Park Apartments",
   "AMLI West Plano",
   "The Flats at Palisades",
+  "Windsor at Legacy",
+  "Windsor CityLine Apartments",
 ]);
 const q = (s) => `'${String(s).replaceAll("'", "''")}'`;
 

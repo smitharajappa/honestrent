@@ -14,6 +14,8 @@ import { TrafficChart } from "@/components/traffic/TrafficChart";
 import { TrustNotes } from "@/components/TrustNotes";
 import { ProfileMenuPanel } from "@/components/auth/ProfileMenu";
 import { CostReveal } from "@/components/home/CostReveal";
+import { EveryCharge } from "@/components/building/EveryCharge";
+import type { Building } from "@/lib/types";
 import { PassStatus } from "@/components/plus/PassStatus";
 import { Avatar } from "@/components/ui/Avatar";
 import { Logo, LogoMark } from "@/components/ui/Logo";
@@ -52,7 +54,11 @@ const COLORS: { name: string; className: string; use: string }[] = [
   { name: "text", className: "bg-text", use: "Main text" },
   { name: "text-muted", className: "bg-text-muted", use: "Secondary text" },
   { name: "brand", className: "bg-brand", use: "Ballpoint blue: actions only (10%)" },
-  { name: "mark", className: "bg-mark", use: "Highlighter: charges the ad hid, only" },
+  {
+    name: "mark",
+    className: "bg-mark",
+    use: "Highlighter: charges on top of base rent, only",
+  },
   { name: "rule", className: "bg-rule", use: "Dotted leaders and tear lines" },
   { name: "success", className: "bg-success-soft", use: "Good fit, savings, ready" },
   { name: "warning", className: "bg-warning-soft", use: "Extra fees, guarantor, stale" },
@@ -175,8 +181,8 @@ export default function StyleguidePage() {
       <Section title="Cost reveal (home page)">
         <CostReveal className="max-w-md" />
         <p className="mt-3 text-xs text-text-muted">
-          The ad price, what it leaves out, and the real total. Counts up when it appears,
-          and stays still for people who ask for less motion.
+          One real bill: the rent, what was charged on top, and the total. Counts up when
+          it appears, and stays still for people who ask for less motion.
         </p>
       </Section>
 
@@ -222,10 +228,10 @@ export default function StyleguidePage() {
             Unlikely
           </Badge>
           <Badge tone="warning" icon={<PlusCircleIcon className="size-3.5" />}>
-            $35/mo more than advertised
+            $35/mo more than base rent
           </Badge>
           <Badge tone="success" icon={<TagIcon className="size-3.5" />}>
-            $41/mo less than advertised
+            $41/mo less than base rent
           </Badge>
           <Badge tone="info" icon={<AlertIcon className="size-3.5" />}>
             Info
@@ -288,8 +294,8 @@ export default function StyleguidePage() {
           />
         </div>
         <p className="mt-2 text-sm text-text-muted">
-          Highlighter on charges the ad hid. &ldquo;Not disclosed&rdquo; when the building
-          hasn&apos;t shared every part.
+          Highlighter on charges on top of base rent. &ldquo;Not disclosed&rdquo; when the
+          building hasn&apos;t shared every part.
         </p>
       </Section>
 
@@ -377,6 +383,23 @@ export default function StyleguidePage() {
           reason. Green, amber and soft-rose ink; &ldquo;Rules not confirmed&rdquo; is a
           dashed, straight outline because nothing has been decided.
         </p>
+      </Section>
+
+      <Section title="Every charge (made-up numbers)">
+        <EveryCharge
+          building={
+            {
+              website: null,
+              last_verified: "2026-12-01",
+              building_fees: [{ id: "f1", name: "Valet trash", monthly_usd: 25 }],
+              application_fee_usd: 50,
+              charges: [
+                { when: "usage", name: "Water", amount: "Amount not published" },
+                { when: "optional", name: "Parking", amount: "$25/mo" },
+              ],
+            } as unknown as Building
+          }
+        />
       </Section>
 
       <Section title="Hidden-cost banner and section bar (made-up numbers)">
@@ -507,7 +530,7 @@ export default function StyleguidePage() {
 
       <Section title="Help and info">
         <InfoNote>
-          Real cost = advertised rent + required monthly fees − deals over the lease.
+          Real cost = base rent + required monthly fees − deals over the lease.
         </InfoNote>
         <Tip summary="What's a guarantor?" className="mt-3">
           <p>Someone who promises to pay if you can&apos;t.</p>
