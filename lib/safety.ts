@@ -44,6 +44,14 @@ export const OFFICIAL_CRIME_MAPS: Record<string, { label: string; url: string }>
     label: "Richardson Police crime statistics and map",
     url: "https://www.richardsonpolice.net/i-want-to/find/crime-stats",
   },
+  Plano: {
+    label: "Plano Police reports and statistics",
+    url: "https://www.plano.gov/police-surveys-and-reports",
+  },
+  Addison: {
+    label: "Addison Police crime data and map",
+    url: "https://police.addisontx.gov/Services/Crime-Data",
+  },
   Dallas: {
     label: "Dallas Police crime dashboard",
     url: "https://dallascitydata.dallascityhall.com/#/views/CrimeAnalyticsDashboard/CrimeOverviewD",
