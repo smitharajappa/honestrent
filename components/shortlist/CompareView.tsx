@@ -8,7 +8,7 @@ import { itemsFor, type ShortlistItem } from "@/lib/shortlist";
 import type { Building } from "@/lib/types";
 import { useApproval } from "../approval/ApprovalContext";
 import { AnswersNote, FitDisplay } from "../approval/FitBadge";
-import { MapThumb } from "../map/MapThumb";
+import { BuildingImage } from "../building/BuildingImage";
 import { BillSplit } from "../BillSplit";
 import { UtilitiesLine } from "../ResultCard";
 import { Badge, SampleBadge } from "../ui/Badge";
@@ -205,12 +205,8 @@ export function CompareView({ buildings, today, moveIn }: Props) {
               </th>
               {items.map((i) => (
                 <th key={i.building.id} scope="col" className="min-w-56 p-4 align-top">
-                  <div className="h-20 overflow-hidden rounded-md">
-                    <MapThumb
-                      name={i.building.name}
-                      latitude={i.building.latitude}
-                      longitude={i.building.longitude}
-                    />
+                  <div className="h-28 overflow-hidden rounded-md">
+                    <BuildingImage building={i.building} sizes="320px" />
                   </div>
                   <Link
                     href={`/buildings/${i.building.id}`}

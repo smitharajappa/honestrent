@@ -112,11 +112,14 @@ export function MapThumb({
   latitude,
   longitude,
   className,
+  captionClassName,
 }: {
   name: string;
   latitude: number | null;
   longitude: number | null;
   className?: string;
+  /** Where the source line sits, when something else covers the bottom edge. */
+  captionClassName?: string;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const hasPlace = latitude != null && longitude != null;
@@ -169,14 +172,19 @@ export function MapThumb({
               : "Loading map…"}
         </p>
       )}
-      {hasPlace && (
+      {src && (
         <>
           {/* The building sits at the centre of the picture. */}
           <span
             aria-hidden="true"
             className="absolute top-1/2 left-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-surface bg-brand shadow-raised"
           />
-          <span className="absolute right-1 bottom-1 rounded-sm bg-surface/90 px-1 text-[10px] text-text-muted">
+          <span
+            className={cn(
+              "absolute right-1 rounded-sm bg-surface/90 px-1 text-[11px] text-text-muted",
+              captionClassName ?? "bottom-1",
+            )}
+          >
             © OpenStreetMap
           </span>
         </>

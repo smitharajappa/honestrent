@@ -5,7 +5,7 @@ import { billsByUsage } from "@/lib/charges";
 import { isDealActive } from "@/lib/cost";
 import { SOURCE_LABELS, type UtilityView } from "@/lib/utilities";
 import { FitDisplay, FitUnconfirmed } from "./approval/FitBadge";
-import { MapThumb } from "./map/MapThumb";
+import { BuildingImage } from "./building/BuildingImage";
 import { BillSplit } from "./BillSplit";
 import { CompareToggle, SaveButton } from "./shortlist/ShortlistButtons";
 import { RevealItem } from "./motion/Reveal";
@@ -147,10 +147,9 @@ export function ResultCard({
       className="group relative flex flex-col overflow-hidden rounded-md border border-border bg-surface transition-colors duration-150 hover:border-border-strong"
     >
       <div className="relative h-40 overflow-hidden">
-        <MapThumb
-          name={building.name}
-          latitude={building.latitude}
-          longitude={building.longitude}
+        <BuildingImage
+          building={building}
+          sizes="(width >= 80rem) 400px, (width >= 40rem) 50vw, 100vw"
         />
         <div className="absolute top-3 left-3 flex gap-1.5">
           {rank === 1 && (
@@ -165,7 +164,7 @@ export function ResultCard({
             <Badge
               tone="accent"
               icon={<TagIcon className="size-3.5" />}
-              className="max-w-[68%] shadow-card"
+              className="max-w-[48%] shadow-card"
             >
               <span className="truncate">Deal: {deal.description}</span>
             </Badge>

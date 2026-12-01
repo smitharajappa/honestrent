@@ -24,7 +24,9 @@ import {
   UsersIcon,
 } from "@/components/ui/icons";
 import { VerifiedNote } from "@/components/VerifiedNote";
+import { BuildingImage } from "@/components/building/BuildingImage";
 import { MapThumb } from "@/components/map/MapThumb";
+import { photoOf } from "@/lib/buildingPhotos";
 import { BuildingLocation } from "@/components/map/BuildingLocation";
 import { RevealOnScroll } from "@/components/motion/Reveal";
 import { CompareToggle, SaveButton } from "@/components/shortlist/ShortlistButtons";
@@ -183,6 +185,8 @@ export default async function BuildingPage({
       )
     : null;
 
+  const hasPhoto = !building.sample && photoOf(building.name, building.city) !== null;
+
   return (
     <main className="page-container pt-6 pb-16">
       <ButtonLink href={backHref} variant="ghost" className="-ml-3">
@@ -190,12 +194,26 @@ export default async function BuildingPage({
         {search.ok ? "Back to results" : "Search apartments"}
       </ButtonLink>
 
-      <div className="relative mt-3 h-48 overflow-hidden rounded-md border border-border sm:h-72">
-        <MapThumb
-          name={building.name}
-          latitude={building.latitude}
-          longitude={building.longitude}
-        />
+      <div className="relative mt-3 flex h-56 overflow-hidden rounded-md border border-border sm:h-80">
+        <div className="min-w-0 flex-1">
+          <BuildingImage
+            building={building}
+            sizes="(width >= 64rem) 700px, 100vw"
+            priority
+            captionClassName="bottom-14"
+          />
+        </div>
+        {/* With a photo, laptops have room for the streets around it too. */}
+        {hasPhoto && (
+          <div className="hidden min-w-0 flex-1 border-l border-border lg:block">
+            <MapThumb
+              name={building.name}
+              latitude={building.latitude}
+              longitude={building.longitude}
+              captionClassName="bottom-14"
+            />
+          </div>
+        )}
         {!mapOnly && (
           <SaveButton
             buildingId={building.id}

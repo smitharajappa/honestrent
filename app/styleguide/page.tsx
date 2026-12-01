@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { CostStrip } from "@/components/ResultCard";
+import { MoreLinks } from "@/components/nav/MoreLinks";
+import { MORE_LINKS } from "@/lib/nav";
+import { BuildingImage } from "@/components/building/BuildingImage";
+import { PassCards } from "@/components/plus/PassCards";
+import { PassCompare } from "@/components/plus/PassCompare";
 import { MapThumb } from "@/components/map/MapThumb";
 import { BillSplit } from "@/components/BillSplit";
 import { FitDisplay, FitUnconfirmed } from "@/components/approval/FitBadge";
@@ -201,8 +206,8 @@ export default function StyleguidePage() {
         <div className="grid gap-6 sm:grid-cols-3">
           <PassStatus
             pass={{
-              id: "tour",
-              name: "2-Week",
+              id: "month",
+              name: "Month",
               endsAt: "2026-11-18T00:00:00Z",
               daysLeft: 11,
             }}
@@ -215,6 +220,43 @@ export default function StyleguidePage() {
           One way to say what pass someone has: on the Plus page, the Account page and in
           the profile menu.
         </p>
+      </Section>
+
+      <Section title="Building photo">
+        <p className="text-sm text-text-muted">
+          A dated aerial photo, with the source on it. Made-up buildings and buildings
+          without a photo show the map picture.
+        </p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {[
+            { name: "The Flats at Palisades", city: "Richardson" },
+            { name: "AMLI Treehouse", city: "Addison" },
+          ].map((b) => (
+            <div key={b.name} className="h-40 overflow-hidden rounded-md">
+              <BuildingImage
+                building={{ ...b, sample: false, latitude: null, longitude: null }}
+                sizes="(width >= 40rem) 50vw, 100vw"
+              />
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Navigation">
+        <p className="text-sm text-text-muted">
+          The live ones are on this page: the header on a laptop, the bottom bar on a
+          phone. This is the list inside More.
+        </p>
+        <div className="mt-4 max-w-80 rounded-md border border-border-strong bg-surface">
+          <MoreLinks links={MORE_LINKS} pathname="/privacy" />
+        </div>
+      </Section>
+
+      <Section title="Passes">
+        <PassCards />
+        <div className="mt-6 max-w-3xl">
+          <PassCompare />
+        </div>
       </Section>
 
       <Section title="Badges">
