@@ -63,7 +63,9 @@ export function CostReveal({ className }: { className?: string }) {
             className="flex items-baseline gap-2"
           >
             {/* Highlighter only on charges on top of rent. */}
-            <span className="marker">{r.label}</span>
+            <span className="min-w-0">
+              <span className="marker">{r.label}</span>
+            </span>
             <span aria-hidden="true" className="leader" />
             <span className="figure text-base font-medium">+{cents(r.amount)}</span>
           </motion.li>

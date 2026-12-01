@@ -104,7 +104,7 @@ approval says who decides and why.
   publish says "Not published: ask", never $0. The home page example is one real bill, shared with
   permission, amounts only.
 - **One big total, breakdown on tap:** like Airbnb's total price. The card leads with the
-  estimated total; "Full breakdown" opens `components/CostReceipt.tsx` (each line of the bill,
+  estimated total; "See the full split" opens `components/BillSplit.tsx` (each line of the bill,
   so it can be checked by eye).
 - **Map thumbnails instead of drawn covers:** `components/map/MapThumb.tsx` draws the streets
   around each building from our own map tiles, once, and keeps it as a picture. Why: drawn
@@ -169,7 +169,7 @@ After the redesign it still looked generated, so we checked it against published
 `Card`, `Badge`, `Stamp` (approval fit), `Tip`, `InfoNote`, `icons`.
 
 Honest Rent-specific: `map/MapThumb` (map picture of the building's block), `CostStrip`
-(the four fixed cost columns), `CostReceipt` (rent, + fees, + utilities, − deals, as receipt lines), `home/CostReveal` (the worked example of ad price vs real cost), `home/HowItWorks` (a plain numbered list beside the example), `ui/Logo`, `ResultCard`, `explore/FiltersPanel` (toggle
+(the four fixed cost columns), `BillSplit` (one building's monthly bill, every fee on its own line; unpublished amounts say "Not published" and are never added), `home/CostReveal` (one real bill), `home/HowItWorks` (a plain numbered list beside the example), `ui/Logo`, `ResultCard`, `explore/FiltersPanel` (toggle
 chips), `explore/InsightBanner`, `shortlist/SaveButton` and `CompareToggle`, `CompareTray`,
 `TrustNotes`, `location/LocateButton` (device location or a ZIP code to measure from; kept in the tab, never sent or saved), `map/LazyMap` (maps, MapLibre + OpenFreeMap tiles) and `motion/Reveal` (fade-up animation presets; respects "reduce motion").
 

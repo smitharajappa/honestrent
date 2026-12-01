@@ -14,6 +14,8 @@ const COVERED = new Set([
   "The Flats at Palisades",
   "Windsor at Legacy",
   "Windsor CityLine Apartments",
+  "Legacy Village Apartments",
+  "MAA Legacy",
 ]);
 const q = (s) => `'${String(s).replaceAll("'", "''")}'`;
 

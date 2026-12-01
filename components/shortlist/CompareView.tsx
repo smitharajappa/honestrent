@@ -9,7 +9,7 @@ import type { Building } from "@/lib/types";
 import { useApproval } from "../approval/ApprovalContext";
 import { AnswersNote, FitDisplay } from "../approval/FitBadge";
 import { MapThumb } from "../map/MapThumb";
-import { CostReceipt } from "../CostReceipt";
+import { BillSplit } from "../BillSplit";
 import { UtilitiesLine } from "../ResultCard";
 import { Badge, SampleBadge } from "../ui/Badge";
 import { ButtonLink } from "../ui/Button";
@@ -76,7 +76,12 @@ export function CompareView({ buildings, today, moveIn }: Props) {
             {formatUsd(i.estimatedTotal)}
           </p>
           {i.estimatedTotal === b.realCost && <Badge tone="success">Lowest</Badge>}
-          <CostReceipt cost={i.cost} utilities={i.utilities} />
+          <BillSplit
+            building={i.building}
+            cost={i.cost}
+            utilities={i.utilities}
+            className="mt-3"
+          />
         </div>
       ),
     },

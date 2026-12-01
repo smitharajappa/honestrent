@@ -6,7 +6,7 @@ import { isDealActive } from "@/lib/cost";
 import { SOURCE_LABELS, type UtilityView } from "@/lib/utilities";
 import { FitDisplay, FitUnconfirmed } from "./approval/FitBadge";
 import { MapThumb } from "./map/MapThumb";
-import { CostReceipt } from "./CostReceipt";
+import { BillSplit } from "./BillSplit";
 import { CompareToggle, SaveButton } from "./shortlist/ShortlistButtons";
 import { RevealItem } from "./motion/Reveal";
 import { Badge, SampleBadge } from "./ui/Badge";
@@ -20,7 +20,6 @@ type Props = {
   /** Position in the list; later cards fade in a little after earlier ones. */
   index?: number;
   detailHref: string;
-  people?: number;
   /** A nearby good fit to suggest when this building is "Unlikely". */
   alternative?: { name: string; href: string };
   /** "you" or "ZIP 75080": where distances are measured from. */
@@ -131,24 +130,14 @@ export function ResultCard({
   today,
   index,
   detailHref,
-  people = 1,
   alternative,
   fromLabel,
   moveInTotal = null,
 }: Props) {
-  const {
-    building,
-    plan,
-    cost,
-    utilities,
-    estimatedTotal,
-    perPerson,
-    matchingPlanCount,
-    fit,
-  } = item;
+  const { building, plan, cost, utilities, estimatedTotal, matchingPlanCount, fit } =
+    item;
   const difference = estimatedTotal - cost.advertisedRent;
   const availableNow = plan.available_from <= today;
-  const shared = people > 1;
   const isEstimate = utilities.known && utilities.avg > 0;
   const deal = building.building_deals.find((d) => isDealActive(d, today));
 
@@ -217,29 +206,20 @@ export function ResultCard({
           <div className="shrink-0 text-right">
             <p className="figure text-3xl leading-none font-medium">
               {isEstimate ? "~" : ""}
-              {formatUsd(shared ? perPerson : estimatedTotal)}
+              {formatUsd(estimatedTotal)}
             </p>
             <p className="mt-1 text-xs font-medium text-text-muted">
-              {shared
-                ? "per person / mo"
-                : isEstimate
-                  ? "est. total / mo"
-                  : "real cost / mo"}
+              {isEstimate ? "est. total / mo" : "real cost / mo"}
             </p>
             {utilities.source !== "included" && (
               <p className="text-xs text-text-muted">
                 {utilities.known ? "excludes electricity" : "excludes utilities"}
               </p>
             )}
-            {!shared && difference !== 0 && (
+            {difference !== 0 && (
               <p className="mt-0.5 text-xs text-text-muted tabular-nums">
                 base rent:{" "}
                 <span className="figure">{formatUsd(cost.advertisedRent)}</span>
-              </p>
-            )}
-            {shared && (
-              <p className="text-xs text-text-muted tabular-nums">
-                {formatUsd(estimatedTotal)} total
               </p>
             )}
           </div>
@@ -259,12 +239,9 @@ export function ResultCard({
         )}
         <details className="group/details relative z-10 mt-2 text-sm">
           <summary className="inline-flex min-h-11 cursor-pointer list-none items-center font-semibold text-brand-text underline underline-offset-2 [&::-webkit-details-marker]:hidden">
-            Full breakdown
+            See the full split
           </summary>
-          <CostReceipt cost={cost} utilities={utilities} className="mt-0" />
-          <p className="mt-1.5 text-xs text-text-muted">
-            <UtilitiesLine utilities={utilities} />
-          </p>
+          <BillSplit building={building} cost={cost} utilities={utilities} />
         </details>
 
         {fit && <FitDisplay fit={fit} compact alternative={alternative} />}

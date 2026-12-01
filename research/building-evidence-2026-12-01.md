@@ -51,6 +51,36 @@ listed total minus its listed fees.
 - Ranking note: a building that publishes utilities has them added to its total, so it can rank below one
   that hides them. Cards say "excludes utilities" where they are missing.
 
+## 15 more communities (read the same day, 26 in all)
+
+Required fees on top of base rent, and the building's own water and sewer / electricity averages:
+
+| Community (operator)                 | City           | Required fees                              | Water and sewer | Electricity    |
+| ------------------------------------ | -------------- | ------------------------------------------ | --------------- | -------------- |
+| Legacy Village (UDR)                 | Plano          | $108                                       | $34             | $85            |
+| Savoye (UDR)                         | Addison        | $74, parking included                      | $25             | $88            |
+| Fiori on Vitruvian Park (UDR)        | Addison        | $160, parking included                     | $24             | $69            |
+| Vitruvian West (UDR)                 | Addison        | $84, parking included (+$70 in building I) | $25             | $89            |
+| Addison Apartments at the Park (UDR) | Addison        | $39                                        | $60             | $80 (+$10 gas) |
+| The Canal (UDR)                      | Farmers Branch | $121                                       | $58             | $80            |
+| Central Square at Frisco (UDR)       | Frisco         | $61                                        | $59             | $42            |
+| Cool Springs at Frisco Bridges (UDR) | Frisco         | $31                                        | $72             | $57            |
+| MAA Eastside                         | Richardson     | $88                                        | not published   | not published  |
+| MAA Legacy                           | Plano          | $18                                        | not published   | not published  |
+| MAA Highwood                         | Plano          | $103                                       | not published   | not published  |
+| MAA Addison Circle                   | Addison        | $18                                        | not published   | not published  |
+| AMLI Addison                         | Addison        | $3                                         | not published   | not published  |
+| AMLI Treehouse                       | Addison        | $42.50                                     | not published   | not published  |
+| AMLI Frisco Crossing                 | Frisco         | $2.50                                      | not published   | not published  |
+
+Sources: each community's page on udr.com (overview, apartment-expenses, utilities and qualification
+FAQs), maac.com and amli.com. UDR publishes "starting at" rents, so bathrooms and dates are assumed. Where
+UDR lists a parking charge without saying it is required, it is shown but not added. UDR's rules: income
+2.5x rent, or a guarantor earning over 4x; the pages read do not state an SSN rule.
+
+**Not a market sample:** of 26, UDR runs 9, MAA 5, AMLI 4, Camden 3, BH 2, Windsor 2 and Balfour Beatty 1. The 10-building
+kill-criterion figures above are unchanged; they cover the original Richardson and Plano set.
+
 ## Approval rules that buildings publish
 
 | Community          | No SSN                | No US credit             | Income         | Guarantor                                                                      | Other                                                                                                                      |

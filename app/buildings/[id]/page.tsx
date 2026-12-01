@@ -25,7 +25,6 @@ import {
 } from "@/components/ui/icons";
 import { VerifiedNote } from "@/components/VerifiedNote";
 import { MapThumb } from "@/components/map/MapThumb";
-import { CostReceipt } from "@/components/CostReceipt";
 import { BuildingLocation } from "@/components/map/BuildingLocation";
 import { RevealOnScroll } from "@/components/motion/Reveal";
 import { CompareToggle, SaveButton } from "@/components/shortlist/ShortlistButtons";
@@ -36,7 +35,7 @@ import { fetchRoommateInterest } from "@/lib/roommate-interest";
 import { isDealActive, planRows } from "@/lib/cost";
 import { CAMPUS, milesBetween } from "@/lib/map";
 import { utilitiesFor } from "@/lib/utilities";
-import { HiddenCostBanner } from "@/components/building/HiddenCostBanner";
+import { BillSplit } from "@/components/BillSplit";
 import { MoveInCashCard } from "@/components/building/MoveInCashCard";
 import { SectionNav, type NavItem } from "@/components/building/SectionNav";
 import { UtilitiesSection } from "@/components/building/UtilitiesSection";
@@ -134,9 +133,12 @@ export default async function BuildingPage({
   })();
   const deals = building.building_deals.filter((d) => isDealActive(d, today));
   const hasPin = building.latitude !== null && building.longitude !== null;
-  const places = hasPin
-    ? await fetchPlacesNear(building.latitude!, building.longitude!)
-    : [];
+  // Nearby places were loaded around these cities only; elsewhere "0" would be wrong.
+  const placesLoaded = ["Richardson", "Plano", "Dallas"].includes(building.city);
+  const places =
+    hasPin && placesLoaded
+      ? await fetchPlacesNear(building.latitude!, building.longitude!)
+      : [];
   const drive = hasPin
     ? await fetchTypicalDrive(
         { latitude: building.latitude!, longitude: building.longitude! },
@@ -247,13 +249,25 @@ export default async function BuildingPage({
             <InfoNote className="mt-6">{building.notes}</InfoNote>
           )}
 
-          {!mapOnly && cheapest && (
-            <HiddenCostBanner
-              cost={cheapest.cost}
-              utilities={cheapestUtilities}
-              total={cheapestTotal}
-              planName={cheapest.plan.name}
-            />
+          {!mapOnly && cheapest && cheapestUtilities && (
+            <Card as="section" aria-labelledby="bill-heading" className="mt-6 p-5 sm:p-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 border-b border-dashed border-rule pb-3">
+                <h2 id="bill-heading" className="text-base font-bold">
+                  The monthly bill
+                </h2>
+                <span className="text-xs text-text-muted">{cheapest.plan.name}</span>
+              </div>
+              <BillSplit
+                building={building}
+                cost={cheapest.cost}
+                utilities={cheapestUtilities}
+                large
+                className="mt-4"
+              />
+              <div className="mt-3">
+                <VerifiedNote lastVerified={building.last_verified} today={today} />
+              </div>
+            </Card>
           )}
 
           {!mapOnly && (
@@ -354,6 +368,7 @@ export default async function BuildingPage({
                   longitude: building.longitude!,
                 }}
                 places={places}
+                placesLoaded={placesLoaded}
                 miles={campusMiles!}
               />
               <p className="mt-3 text-sm text-text-muted tabular-nums">
@@ -690,13 +705,8 @@ export default async function BuildingPage({
                 <span className="text-base font-medium text-text-muted">/mo</span>
               </p>
               <p className="mt-0.5 text-sm text-text-muted">
-                Advertised {formatUsd(cheapest.cost.advertisedRent)} ·{" "}
-                {cheapest.plan.name}
+                Base rent {formatUsd(cheapest.cost.advertisedRent)} · {cheapest.plan.name}
               </p>
-              <CostReceipt
-                cost={cheapest.cost}
-                utilities={cheapestUtilities ?? undefined}
-              />
               {cheapestUtilities && (
                 <p className="mt-1.5 text-xs text-text-muted">
                   <UtilitiesLine utilities={cheapestUtilities} />
