@@ -2,7 +2,7 @@
 // with Supabase and read only that person's own passes (row-level security).
 
 import { createClient } from "@supabase/supabase-js";
-import { activeUntil, currentPass, roommatesUntil, type CurrentPass } from "./plus";
+import { activeUntil, currentPass, type CurrentPass } from "./plus";
 import { IS_DEMO } from "./site";
 
 export type Viewer = {
@@ -14,7 +14,7 @@ export type Viewer = {
   demoOpen: boolean;
   /** Can use Plus features right now. */
   hasPlus: boolean;
-  /** Can see roommate matches and ask for introductions (a 2-, 3- or 4-week pass). */
+  /** Can see roommate matches and ask for introductions (part of every pass). */
   hasRoommates: boolean;
   /** The pass running now, for showing in the profile. */
   pass: CurrentPass | null;
@@ -53,7 +53,7 @@ export async function viewerFromToken(token: unknown): Promise<Viewer | null> {
     plusUntil: until ? until.toISOString() : null,
     demoOpen: IS_DEMO,
     hasPlus: IS_DEMO || until !== null,
-    hasRoommates: IS_DEMO || roommatesUntil(passes) !== null,
+    hasRoommates: IS_DEMO || until !== null,
     pass: currentPass(passes),
   };
 }

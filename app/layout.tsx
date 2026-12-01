@@ -6,6 +6,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, Public_Sans } from "next/font/google";
 import { ApprovalProvider } from "@/components/approval/ApprovalContext";
 import { ShortlistProvider } from "@/components/shortlist/ShortlistContext";
+import { BottomNav } from "@/components/nav/BottomNav";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { IS_DEMO, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -58,7 +59,8 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${publicSans.variable} ${archivo.variable}`}>
-      <body className="flex min-h-screen flex-col font-sans antialiased">
+      {/* The phone bar is 64px tall, so phones keep that much room at the end of the page. */}
+      <body className="flex min-h-screen flex-col font-sans antialiased max-lg:pb-16 print:pb-0">
         {/* Approval answers live in memory only; the shortlist is saved on this device. */}
         <MotionProvider>
           <AuthProvider>
@@ -77,6 +79,7 @@ export default function RootLayout({
                       {children}
                     </div>
                     <SiteFooter />
+                    <BottomNav />
                   </MyPlacesProvider>
                 </ShortlistProvider>
               </ApprovalProvider>

@@ -1,29 +1,51 @@
 # Passes and the demo checkout
 
-## Strategy (roommates and passes)
+## Strategy (12/1/2026)
 
-|                                                      | Free              | With a 2-, 3- or 4-week pass |
-| ---------------------------------------------------- | ----------------- | ---------------------------- |
-| Make a roommate profile                              | yes               |                              |
-| See how many people are in your city                 | yes               |                              |
-| See matches and percentages, ask for an introduction |                   | yes                          |
-| Answer an introduction someone sent you              | yes               |                              |
-| Chat after you both accept                           | yes (both people) |                              |
+| Pass   | Days | Price  | Per day | Kept, US card | Kept, foreign card |
+| ------ | ---- | ------ | ------- | ------------- | ------------------ |
+| Week   | 7    | $6.99  | $1.00   | $6.49         | $6.38              |
+| Month  | 30   | $14.99 | $0.50   | $14.25        | $14.03             |
+| Season | 90   | $24.99 | $0.28   | $23.96        | $23.59             |
 
-- The 1-week pass (7 days, "Browse" in the database) does not include roommates. Finding someone to sign with takes about two
-  weeks, so the 2-week pass (14 days, "Most popular") is the entry pass for it. No new pass was added.
-- Free profiles keep supply growing. Free answering and chatting means a paying person never
-  hits a wall on the other side.
-- Test it before building more: the waitlist stays on the Plus page. PRD kill rule: if under 5%
-  of renters who see the offer join the waitlist, drop the pass.
+- **Same features in every pass.** The renter only chooses how long. The old passes differed in
+  small ways that were hard to explain.
+- **Why 90 days:** Ana (DESIGN.md) starts six weeks before she arrives. The old longest pass, 28
+  days, ended before she landed.
+- **Why these prices:** SpareRoom lists about $14 to $15 for a week and $28 to $30 for four weeks
+  (its [listing options](https://www.spareroom.com/content/placeditadvert/listing-options/) and
+  [help page](https://www.spareroom.com/content/info-faq/early-bird-explained/), read in a search
+  summary only on 12/1/2026, and the two pages differ). We are new and have fewer people, so about
+  half. A Month costs less than one typical $50 application fee.
+- **Kept** is after Stripe's 2.9% + 30 cents, plus 1.5% for a foreign card
+  ([pricing](https://stripe.com/pricing)), before tax, refunds and currency conversion. Check
+  again before payments start.
+- **No "Most popular" badge.** Nobody has bought a pass. Month says "Recommended", which is our view.
+- **Not sold until built:** price-drop alerts and synced saves.
+- **Still a guess.** The waitlist records which pass each person would choose. Waitlist answers
+  from before 12/1/2026 were about the old prices: the old ids (`browse`, `tour`, `apply`,
+  `move_in`) keep them apart. The daily view and join counts are not split by price, so count
+  from the day this goes live. PRD kill rule: if under 5% of renters who see the offer join the
+  waitlist, drop the passes.
 
-Pass names are the length, so they explain themselves: 1-Week (look around), 2-Week (visit and
-compare), 3-Week (choose and apply), 4-Week (search to keys). The stored ids (`browse`, `tour`,
-`apply`, `move_in`) never change, so renaming needs no database update.
+|                                                      | Free              | With any pass |
+| ---------------------------------------------------- | ----------------- | ------------- |
+| Make a roommate profile                              | yes               | yes           |
+| See how many people are in your city                 | yes               | yes           |
+| See matches and percentages, ask for an introduction |                   | yes           |
+| Answer an introduction someone sent you              | yes               | yes           |
+| Chat after you both accept                           | yes (both people) | yes           |
+
+Free profiles keep supply growing. Free answering and chatting means a paying person never hits a
+wall on the other side.
+
+Stored ids are `week`, `month` and `season`. The old ids can't be bought any more, but anyone who
+has one keeps it, with every feature, until it ends. Prices live in `lib/plus.ts`; lengths are also
+in the database function `buy_demo_pass()`. Change both together.
 
 ## The demo checkout (no real payment)
 
-`/plus/checkout?pass=tour` shows Review, Pay and Done. It shows a made-up test card
+`/plus/checkout?pass=month` shows Review, Pay and Done. It shows a made-up test card
 (4242 4242 4242 4242) that can't be edited, and never reads real card details. "Pay" calls the
 database function `buy_demo_pass()`, which adds a pass to the signed-in account with source
 `demo`. Passes stack: a new one starts when the running one ends. Limits: 5 demo purchases a

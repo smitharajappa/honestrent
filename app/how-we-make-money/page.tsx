@@ -14,6 +14,10 @@ const PARTS = [
     body: "Some buildings pay when a renter they were sent signs a lease. Texas requires a real estate license to be paid for this, so we would work with a licensed partner broker. We have no broker yet, and no building pays us.",
   },
   {
+    title: "Planned: optional passes for renters",
+    body: "A pass would add roommate matches and drive times to your own places, for one payment with no auto-renew. Search, real cost and approval fit stay free. Nothing is charged yet.",
+  },
+  {
     title: "Planned: tell you, and share it",
     body: "We plan to show which buildings pay and how much, and give part of it back to the renter as a move-in credit. This doesn't exist yet, so don't count on it.",
   },

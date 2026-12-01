@@ -106,7 +106,11 @@ approval says who decides and why.
 - **One big total, breakdown on tap:** like Airbnb's total price. The card leads with the
   estimated total; "See the full split" opens `components/BillSplit.tsx` (each line of the bill,
   so it can be checked by eye).
-- **Map thumbnails instead of drawn covers:** `components/map/MapThumb.tsx` draws the streets
+- **Aerial photos first:** `components/building/BuildingImage.tsx` shows a dated government aerial
+  photo with the building in the middle, always labelled "Aerial photo", the month and the source.
+  Never a stock photo, and never one copied from a listing site. Roofs and grounds tell a renter about
+  parking, trees, pools and busy roads; a leasing office's own photo replaces it once they agree.
+- **Map thumbnails when there is no photo:** `components/map/MapThumb.tsx` draws the streets
   around each building from our own map tiles, once, and keeps it as a picture. Why: drawn
   skylines were decoration pretending to be a photo. A map is real and tells the renter
   something (what is nearby). A real photo replaces it once a building supplies one.
@@ -172,6 +176,16 @@ Honest Rent-specific: `map/MapThumb` (map picture of the building's block), `Cos
 (the four fixed cost columns), `BillSplit` (one building's monthly bill, every fee on its own line; unpublished amounts say "Not published" and are never added), `home/CostReveal` (one real bill), `home/HowItWorks` (a plain numbered list beside the example), `ui/Logo`, `ResultCard`, `explore/FiltersPanel` (toggle
 chips), `explore/InsightBanner`, `shortlist/SaveButton` and `CompareToggle`, `CompareTray`,
 `TrustNotes`, `location/LocateButton` (device location or a ZIP code to measure from; kept in the tab, never sent or saved), `map/LazyMap` (maps, MapLibre + OpenFreeMap tiles) and `motion/Reveal` (fade-up animation presets; respects "reduce motion").
+
+`plus/PassCards` (Free plus the three passes as receipt slips) and `plus/PassCompare` (free vs any
+pass). Say "Recommended", never "Most popular", until sales prove it; unbuilt features go under
+"Planned, not included yet", never with a check mark.
+
+`nav/HeaderNav` (laptops: main pages, More, Saved, Compare, account), `nav/BottomNav` (phones and
+tablets: Search, Saved, Compare, Roommates, More), `nav/CountBadge` (the number on Saved and
+Compare). All links live in `lib/nav.ts`. The current page gets pen blue **and** a bar, so it doesn't
+depend on color. The header and the phone bar are both 64px tall and solid (no blur): anything
+sticky sits at `top-16`, anything floating on a phone sits above `bottom-16`.
 
 If a new pattern is needed, add it there and to `/styleguide`.
 
