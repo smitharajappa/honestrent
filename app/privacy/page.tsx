@@ -102,6 +102,11 @@ export default function PrivacyPage() {
               screenshots.
             </li>
             <li>
+              <strong className="text-text">Building reports (leasing offices):</strong>{" "}
+              the building&apos;s fees and rules, and a work email we use only to check
+              them. The email is never shown.
+            </li>
+            <li>
               <strong className="text-text">&quot;Request my area&quot;:</strong> the area
               name and the date.
             </li>

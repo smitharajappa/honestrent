@@ -131,6 +131,9 @@ FEATURES
        show a link until a bulk source exists). See research/safety-data.md.
 
   Next round: self-reporting and local rules (scaling the data; v3):
+  STATUS 12/1/2026: S1 form, S3 rules and S4 "I'm interested" counts are built. S2: the badge is
+  built (set by the team after checking); the 15% bill audit is not. R3.3: price history is recorded;
+  alerts are not built. R1.6 roommate cost split was removed (it did not make sense as a filter).
   S1. Building self-report form - done means: a leasing office can enter fees,
       deals, approval rules, documents and last year's water/wastewater average
       in one form, and download it as the itemised fee list its city or state
