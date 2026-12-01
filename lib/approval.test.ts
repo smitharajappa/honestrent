@@ -109,7 +109,7 @@ describe("approvalFit", () => {
     );
     expect(fit).toEqual({
       level: "good",
-      reason: "No minimum credit score, and your income meets the rule.",
+      reason: "No minimum credit score stated, and your income meets the rule.",
     });
   });
 
@@ -174,7 +174,7 @@ describe("describeCriteria", () => {
     );
     expect(rules.map((r) => r.value)).toEqual([
       "At least 2.5× the monthly rent",
-      "No minimum",
+      "No minimum stated",
       "Not required (ITIN or passport OK)",
       "Accepted",
       "Accepted",
@@ -249,5 +249,23 @@ describe("idCheck (finer ID rules)", () => {
       level: "unlikely",
       reason: "This building needs an SSN or an ITIN.",
     });
+  });
+});
+
+describe("rules a building doesn't state", () => {
+  it("says Not stated instead of Not accepted", () => {
+    const rules = describeCriteria(criteria({ accepts_international_credit: null }));
+    expect(rules.find((r) => r.label === "International credit report")?.value).toBe(
+      "Not stated",
+    );
+  });
+
+  it("doesn't claim an ITIN is fine when only a passport was confirmed", () => {
+    const rules = describeCriteria(
+      criteria({ accepts_no_ssn: true, accepts_passport_only: true, accepts_itin: null }),
+    );
+    expect(rules.find((r) => r.label === "SSN")?.value).toBe(
+      "Not required (passport OK)",
+    );
   });
 });

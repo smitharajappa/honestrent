@@ -1,0 +1,98 @@
+-- Honest Rent: an approval rule a building doesn't state is null ("Not stated"), not false.
+alter table public.buildings alter column accepts_international_credit drop not null;
+
+-- The block below is the same as supabase/seed-live.sql on 1 Dec 2026.
+-- REAL communities. Every price was read on the community's own public website on 1 Dec 2026.
+-- Sources, assumptions and what is not stated: research/building-evidence-2026-12-01.md.
+-- Safe to re-run: buildings and plans are updated in place, never deleted and recreated, so
+-- renter leads stay attached. Approval rules are set only where the community publishes them.
+
+do $load$
+declare
+  v_data jsonb := $data$[
+    {"names": ["Northside"], "name": "Northside", "city": "Richardson", "address": "3000 Northside Boulevard, Richardson, TX 75080", "lat": 32.99389, "lon": -96.750201, "zip": "75080", "website": "https://www.liveatnorthside.com/floor-plans/", "known": true, "mult": 2.0, "nossn": true, "guar": true, "passport": true, "app": 50, "admin": 200, "deposit": null, "guarantors": ["The Guarantors"], "docs": ["Copy of your passport", "Proof of income of at least 2x the monthly rent"], "notes": "The prices were read on the community's own website on 1 Dec 2026 and can change daily. Phase 1 studios and one-bedrooms only. Listed total prices include cable, internet and valet trash; usage-based utilities are extra and billed by the building. The community's international students page says no SSN, US credit history or guarantor is required. Screening still reviews credit, criminal record and income. If you don't meet the standard rules, it offers an additional two-month deposit or The Guarantors. Rent must be paid with a US bank account, US card, cashier's check, personal check or money order. Deposits are not confirmed: ask the leasing office (972-428-3024).", "plans": [{"name": "Supernova Deluxe studio, unfurnished, 895 sq ft", "bedrooms": 0, "bathrooms": 1, "rent": 1696, "lease": 12, "available": "2026-12-01"}, {"name": "Doppler 1 bed, unfurnished, 664 sq ft", "bedrooms": 1, "bathrooms": 1, "rent": 1544, "lease": 12, "available": "2026-12-01"}, {"name": "Kepler studio, furnished, 675 sq ft", "bedrooms": 0, "bathrooms": 1, "rent": 1446, "lease": 12, "available": "2027-08-19"}, {"name": "Nova studio, unfurnished, 594 sq ft", "bedrooms": 0, "bathrooms": 1, "rent": 1496, "lease": 12, "available": "2027-08-19"}, {"name": "Apex 1 bed, unfurnished, 562 sq ft", "bedrooms": 1, "bathrooms": 1, "rent": 1380, "lease": 12, "available": "2027-08-19"}], "fees": [{"name": "Cable, internet and valet trash ($25.36, rounded)", "usd": 25}], "deals": []},
+    {"names": ["MAA Los Rios", "Los Rios Park Apartments"], "name": "MAA Los Rios", "city": "Plano", "address": "4701 14th Street, Plano, TX 75074", "lat": 33.012744, "lon": -96.646449, "zip": "75074", "website": "https://www.maac.com/texas/dallas/maa-los-rios/", "known": false, "mult": 3.0, "nossn": false, "guar": false, "passport": null, "app": 60, "admin": 200, "deposit": 200, "guarantors": [], "docs": [], "notes": "The prices were read on the community's own website on 1 Dec 2026 and can change daily. Lease length is assumed to be 12 months. The $200 deposit is the application deposit, which becomes a refundable security deposit; an additional deposit may be required after credit screening. The admin fee is MAA's processing fee. Approval rules are not stated: ask the leasing office (940-464-5528).", "plans": [{"name": "1 bed, 650 sq ft", "bedrooms": 1, "bathrooms": 1, "rent": 1183, "lease": 12, "available": "2026-12-01"}, {"name": "1 bed, 724 sq ft", "bedrooms": 1, "bathrooms": 1, "rent": 1233, "lease": 12, "available": "2026-12-18"}, {"name": "2 bed 1 bath, 885 sq ft", "bedrooms": 2, "bathrooms": 1, "rent": 1523, "lease": 12, "available": "2026-12-01"}, {"name": "2 bed 2 bath, 1,084 sq ft", "bedrooms": 2, "bathrooms": 2, "rent": 1643, "lease": 12, "available": "2026-12-02"}, {"name": "3 bed, 1,256 sq ft", "bedrooms": 3, "bathrooms": 2, "rent": 1723, "lease": 12, "available": "2026-12-01"}, {"name": "3 bed, 1,377 sq ft", "bedrooms": 3, "bathrooms": 2, "rent": 1848, "lease": 12, "available": "2026-12-01"}], "fees": [{"name": "Community fee", "usd": 18}, {"name": "MAA Connect", "usd": 85}], "deals": []},
+    {"names": ["AMLI West Plano"], "name": "AMLI West Plano", "city": "Plano", "address": "5961 West Parker Road, Plano, TX 75093", "lat": 33.047023, "lon": -96.827561, "zip": "75093", "website": "https://www.amli.com/apartments/dallas/north-dallas-apartments/amli-west-plano/floorplans", "known": false, "mult": 3.0, "nossn": false, "guar": false, "passport": null, "app": null, "admin": null, "deposit": null, "guarantors": [], "docs": [], "notes": "The prices were read on the community's own website on 1 Dec 2026 and can change daily. Lease length is assumed to be 12 months. The site lists total prices $2.50 above base rent, rounded here to $3. It advertises one month free on future base rent; terms apply, so confirm before counting on it. Application fee, deposit and approval rules are not confirmed: ask the leasing office (844-583-4227).", "plans": [{"name": "E1 studio, 632 sq ft", "bedrooms": 0, "bathrooms": 1, "rent": 1289, "lease": 12, "available": "2026-12-01"}, {"name": "A3, 1 bed, 715 sq ft", "bedrooms": 1, "bathrooms": 1, "rent": 1570, "lease": 12, "available": "2026-12-01"}, {"name": "A4, 1 bed, 858 sq ft", "bedrooms": 1, "bathrooms": 1, "rent": 1771, "lease": 12, "available": "2026-12-01"}, {"name": "C4, 2 bed, 1,083 sq ft", "bedrooms": 2, "bathrooms": 2, "rent": 2136, "lease": 12, "available": "2026-12-11"}, {"name": "C6, 2 bed, 1,207 sq ft", "bedrooms": 2, "bathrooms": 2, "rent": 2416, "lease": 12, "available": "2026-12-01"}], "fees": [{"name": "Required fees in the listed total price ($2.50, rounded)", "usd": 3}], "deals": []},
+    {"names": ["The Flats at Palisades"], "name": "The Flats at Palisades", "city": "Richardson", "address": "2525 Empire Drive, Richardson, TX 75080", "lat": 32.987549, "lon": -96.715246, "zip": "75080", "website": "https://www.udr.com/dallas-apartments/richardson/the-flats-at-palisades/", "known": false, "mult": 3.0, "nossn": false, "guar": false, "passport": null, "app": 85, "admin": 125, "deposit": 500, "guarantors": ["Greenlight"], "docs": ["Government-issued photo ID", "Proof of income after you apply (checked by Snappt)"], "notes": "The prices were read on the community's own website on 1 Dec 2026 and can change daily. Lease length is assumed to be 12 months. Rents are the 'starting at' price for each size; the move-in dates are assumed. Package lockers are $10 to $15, so the lower figure is used. The deposit is listed as $250 to $500, or $0 with Greenlight cover, so the highest is used. The published rules say household income of 2.5x rent, or a guarantor earning 4x rent, and count savings and the housing expenses shown on a student's I-20. Credit is judged on several factors, not the score alone. They don't say whether an SSN is needed: ask the leasing office (469-988-6505). A special on selected apartments is not included.", "plans": [{"name": "Studio", "bedrooms": 0, "bathrooms": 1, "rent": 1198, "lease": 12, "available": "2026-12-01"}, {"name": "1 bed", "bedrooms": 1, "bathrooms": 1, "rent": 1286, "lease": 12, "available": "2026-12-01"}, {"name": "2 bed", "bedrooms": 2, "bathrooms": 2, "rent": 1924, "lease": 12, "available": "2026-12-01"}], "fees": [{"name": "Valet trash", "usd": 43}, {"name": "Package lockers (from)", "usd": 10}, {"name": "Pest control", "usd": 5}], "deals": []},
+    {"names": ["Cutters Point Apartment Homes"], "name": "Cutters Point Apartment Homes", "city": "Richardson", "address": "1111 Abrams Rd, Richardson, TX 75081", "lat": 32.9289465, "lon": -96.7345862, "zip": "75081", "website": "https://livebh.com/apartments/cutters-point-apartment-homes/", "known": false, "mult": 3.0, "nossn": false, "guar": false, "passport": null, "app": null, "admin": null, "deposit": null, "guarantors": [], "docs": [], "notes": "The prices were read on the community's own website on 1 Dec 2026 and can change daily. Lease length is assumed to be 12 months. Move-in dates are assumed. The site gives the lowest total price per plan and one base rent, so the same fee is applied to every plan. Application fee, deposits and approval rules are not confirmed: ask the leasing office (945-203-5392).", "plans": [{"name": "1 Bed, 700 sq ft", "bedrooms": 1, "bathrooms": 1, "rent": 867, "lease": 12, "available": "2026-12-01"}, {"name": "2 Bed, 1,067 sq ft", "bedrooms": 2, "bathrooms": 2, "rent": 1356, "lease": 12, "available": "2026-12-01"}, {"name": "3 Bed, 1,392 sq ft", "bedrooms": 3, "bathrooms": 2, "rent": 1509, "lease": 12, "available": "2026-12-01"}], "fees": [{"name": "Monthly fees in the listed total price", "usd": 91}], "deals": [{"description": "Six weeks free on new leases (restrictions apply)", "kind": "free_weeks", "amount": 6, "until": null}]},
+    {"names": ["Maya at White Rock"], "name": "Maya at White Rock", "city": "Dallas", "address": "7414 East Grand Avenue, Dallas, TX 75214", "lat": 32.8074747, "lon": -96.7298556, "zip": "75214", "website": "https://livebh.com/apartments/maya-at-white-rock-apartment/", "known": false, "mult": 3.0, "nossn": false, "guar": false, "passport": null, "app": null, "admin": null, "deposit": null, "guarantors": [], "docs": [], "notes": "The prices were read on the community's own website on 1 Dec 2026 and can change daily. Lease length is assumed to be 12 months. Move-in dates are assumed. The site gives the lowest total price per plan and one base rent, so the same fee is applied to every plan. Application fee, deposits and approval rules are not confirmed: ask the leasing office (254-282-5811).", "plans": [{"name": "1 Bed, 465 sq ft", "bedrooms": 1, "bathrooms": 1, "rent": 1014, "lease": 12, "available": "2026-12-01"}, {"name": "1 Bed, 569 sq ft", "bedrooms": 1, "bathrooms": 1, "rent": 1191, "lease": 12, "available": "2026-12-01"}, {"name": "2 Bed 1 Bath, 839 sq ft", "bedrooms": 2, "bathrooms": 1, "rent": 1431, "lease": 12, "available": "2026-12-01"}, {"name": "2 Bed 2 Bath, 931 sq ft", "bedrooms": 2, "bathrooms": 2, "rent": 1543, "lease": 12, "available": "2026-12-01"}], "fees": [{"name": "Monthly fees in the listed total price", "usd": 35}], "deals": []},
+    {"names": ["Camden Buckingham"], "name": "Camden Buckingham", "city": "Richardson", "address": "430 East Buckingham Rd, Richardson, TX 75081", "lat": 32.9339335, "lon": -96.7279465, "zip": "75081", "website": "https://www.camdenliving.com/apartments/richardson-tx/camden-buckingham", "known": false, "mult": 3.0, "nossn": false, "guar": false, "passport": null, "app": null, "admin": null, "deposit": null, "guarantors": [], "docs": [], "notes": "The prices were read on the community's own website on 1 Dec 2026 and can change daily. Its FAQ says guarantors are accepted for a $65 fee plus the guarantor's application fee, and Vero screens applicants. Other approval rules, deposits and the application fee are not confirmed: ask the leasing office (469-772-8909).", "plans": [{"name": "A, 1 Bed, 719 sq ft", "bedrooms": 1, "bathrooms": 1, "rent": 1269, "lease": 15, "available": "2026-12-05"}, {"name": "B, 1 Bed, 799 sq ft", "bedrooms": 1, "bathrooms": 1, "rent": 1409, "lease": 15, "available": "2026-12-02"}, {"name": "C, 2 Bed, 1,095 sq ft", "bedrooms": 2, "bathrooms": 2, "rent": 1429, "lease": 15, "available": "2026-12-02"}, {"name": "D, 2 Bed, 1,116 sq ft", "bedrooms": 2, "bathrooms": 2, "rent": 1429, "lease": 15, "available": "2026-12-02"}, {"name": "E, 2 Bed, 1,087 sq ft", "bedrooms": 2, "bathrooms": 2, "rent": 1569, "lease": 15, "available": "2026-12-02"}], "fees": [{"name": "Technology package and trash pickup", "usd": 154}], "deals": []},
+    {"names": ["Camden Legacy Park"], "name": "Camden Legacy Park", "city": "Plano", "address": "6600 Preston Rd, Plano, TX 75024", "lat": 33.063024, "lon": -96.794973, "zip": "75024", "website": "https://www.camdenliving.com/apartments/plano-tx/camden-legacy-park", "known": false, "mult": 3.0, "nossn": false, "guar": false, "passport": null, "app": null, "admin": null, "deposit": null, "guarantors": [], "docs": [], "notes": "The prices were read on the community's own website on 1 Dec 2026 and can change daily. Deposits, application fee and approval rules are not confirmed: ask the leasing office (469-649-7776).", "plans": [{"name": "B3, 2 Bed, 1,070 sq ft", "bedrooms": 2, "bathrooms": 2, "rent": 1909, "lease": 15, "available": "2026-12-02"}, {"name": "B1, 2 Bed, 985 sq ft", "bedrooms": 2, "bathrooms": 2, "rent": 1919, "lease": 15, "available": "2026-12-08"}], "fees": [{"name": "Technology package and trash pickup", "usd": 155}], "deals": []},
+    {"names": ["Camden Legacy Creek"], "name": "Camden Legacy Creek", "city": "Plano", "address": "6400 Ohio Dr, Plano, TX 75024", "lat": 33.0597617, "lon": -96.7911589, "zip": "75024", "website": "https://www.camdenliving.com/apartments/plano-tx/camden-legacy-creek", "known": false, "mult": 3.0, "nossn": false, "guar": false, "passport": null, "app": null, "admin": null, "deposit": null, "guarantors": [], "docs": [], "notes": "The prices were read on the community's own website on 1 Dec 2026 and can change daily. Deposits, application fee and approval rules are not confirmed: ask the leasing office (469-717-4407).", "plans": [{"name": "A1, 1 Bed, 695 sq ft", "bedrooms": 1, "bathrooms": 1, "rent": 1479, "lease": 15, "available": "2027-02-12"}, {"name": "A2B.2, 1 Bed, 689 sq ft", "bedrooms": 1, "bathrooms": 1, "rent": 1529, "lease": 15, "available": "2027-01-08"}, {"name": "A2CR.2, 1 Bed, 732 sq ft", "bedrooms": 1, "bathrooms": 1, "rent": 1549, "lease": 15, "available": "2027-01-15"}, {"name": "B1.2, 2 Bed, 935 sq ft", "bedrooms": 2, "bathrooms": 2, "rent": 1759, "lease": 15, "available": "2026-12-02"}], "fees": [{"name": "Technology package and trash pickup", "usd": 155}], "deals": []}
+  ]$data$;
+  b jsonb;
+  v_id uuid;
+  v_was_new boolean;
+begin
+  for b in select * from jsonb_array_elements(v_data) loop
+    -- An existing real or map-only row keeps its id, so renter leads and saved lists survive.
+    select id into v_id from public.buildings
+    where name in (select jsonb_array_elements_text(b->'names')) and city = b->>'city' and not sample
+    order by (source = 'manual') desc, created_at limit 1;
+
+    v_was_new := v_id is null;
+    if v_was_new then
+      insert into public.buildings (name, address, city, last_verified)
+      values (b->>'name', b->>'address', b->>'city', '2026-12-01')
+      returning id into v_id;
+    end if;
+
+    select source = 'osm' or v_was_new into v_was_new from public.buildings where id = v_id;
+
+    update public.buildings set
+      name = b->>'name', address = b->>'address', city = b->>'city', zip = b->>'zip',
+      last_verified = greatest(last_verified, '2026-12-01'), latitude = (b->>'lat')::numeric, longitude = (b->>'lon')::numeric,
+      -- Straight line to UT Dallas from the map pin (same point as CAMPUS in lib/map.ts).
+      miles_to_utd = round((2 * 3958.8 * asin(sqrt(
+        sin(radians(32.9886 - (b->>'lat')::float8) / 2) ^ 2 +
+        cos(radians((b->>'lat')::float8)) * cos(radians(32.9886)) *
+        sin(radians(-96.748 - (b->>'lon')::float8) / 2) ^ 2)))::numeric, 1),
+      website = b->>'website', source = 'manual', sample = false, notes = b->>'notes',
+      -- A figure someone confirmed by phone is kept when the website doesn't give one.
+      application_fee_usd = coalesce((b->>'app')::int, application_fee_usd),
+      admin_fee_usd = coalesce((b->>'admin')::int, admin_fee_usd),
+      deposit_usd = coalesce((b->>'deposit')::int, deposit_usd),
+      guarantor_companies = coalesce((select array_agg(x) from jsonb_array_elements_text(b->'guarantors') x), guarantor_companies),
+      documents_required = coalesce((select array_agg(x) from jsonb_array_elements_text(b->'docs') x), documents_required)
+    where id = v_id;
+
+    -- Rules are written only when the community publishes them, so rules someone confirmed by
+    -- phone are never overwritten. A new or map-only row starts as "not confirmed".
+    if (b->>'known')::boolean then
+      update public.buildings set
+        approval_known = true,
+        min_income_multiple = (b->>'mult')::numeric, min_credit_score = null,
+        accepts_no_ssn = (b->>'nossn')::boolean, accepts_guarantor = (b->>'guar')::boolean,
+        accepts_international_credit = null, accepts_itin = null,
+        accepts_passport_only = (b->>'passport')::boolean
+      where id = v_id;
+    elsif v_was_new then
+      update public.buildings set approval_known = false where id = v_id;
+    end if;
+
+    -- Plans keep their id when the name is the same, so a lead still points at its plan.
+    delete from public.floor_plans where building_id = v_id
+      and name not in (select p->>'name' from jsonb_array_elements(b->'plans') p);
+    update public.floor_plans f set
+      bedrooms = (p->>'bedrooms')::int, bathrooms = (p->>'bathrooms')::numeric,
+      rent_usd = (p->>'rent')::int, lease_months = (p->>'lease')::int,
+      available_from = (p->>'available')::date
+    from jsonb_array_elements(b->'plans') p
+    where f.building_id = v_id and f.name = p->>'name';
+    insert into public.floor_plans (building_id, name, bedrooms, bathrooms, rent_usd, lease_months, available_from)
+    select v_id, p->>'name', (p->>'bedrooms')::int, (p->>'bathrooms')::numeric,
+           (p->>'rent')::int, (p->>'lease')::int, (p->>'available')::date
+    from jsonb_array_elements(b->'plans') p
+    where not exists (select 1 from public.floor_plans f where f.building_id = v_id and f.name = p->>'name');
+
+    delete from public.building_fees where building_id = v_id;
+    insert into public.building_fees (building_id, name, monthly_usd)
+    select v_id, f->>'name', (f->>'usd')::int from jsonb_array_elements(b->'fees') f;
+
+    delete from public.building_deals where building_id = v_id;
+    insert into public.building_deals (building_id, description, kind, amount, valid_until)
+    select v_id, d->>'description', d->>'kind', (d->>'amount')::numeric, (d->>'until')::date
+    from jsonb_array_elements(b->'deals') d;
+  end loop;
+end
+$load$;

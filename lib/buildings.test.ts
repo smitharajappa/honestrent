@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalize } from "./buildings";
+import { normalize, withoutSamples } from "./buildings";
 
 const row = {
   id: "b1",
@@ -22,5 +22,13 @@ describe("sample label", () => {
 
   it("treats a database without the update as not sample", () => {
     expect(normalize(row).sample).toBe(false);
+  });
+});
+
+describe("withoutSamples", () => {
+  it("hides made-up buildings and keeps real ones", () => {
+    const real = normalize({ ...row, id: "real", sample: false });
+    const madeUp = normalize({ ...row, id: "madeup", sample: true });
+    expect(withoutSamples([madeUp, real]).map((b) => b.id)).toEqual(["real"]);
   });
 });

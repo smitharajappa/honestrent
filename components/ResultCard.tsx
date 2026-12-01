@@ -63,10 +63,13 @@ export function CostStrip({
   cost,
   utilities,
   moveInTotal,
+  feesKnown = true,
 }: {
   cost: ExploreItem["cost"];
   utilities: UtilityView;
   moveInTotal: number | null;
+  /** False when the building hasn't shared any fees: unknown is not the same as $0. */
+  feesKnown?: boolean;
 }) {
   const NOT_SHARED = "Not disclosed";
   const util: StripCell =
@@ -81,7 +84,9 @@ export function CostStrip({
     { label: "Rent", value: formatUsd(cost.advertisedRent) },
     cost.monthlyFees > 0
       ? { label: "Fees", value: `+${formatUsd(cost.monthlyFees)}`, hidden: true }
-      : { label: "Fees", value: "$0" },
+      : feesKnown
+        ? { label: "Fees", value: "$0" }
+        : { label: "Fees", value: NOT_SHARED, muted: true },
     util,
     moveInTotal != null
       ? { label: "Move-in", value: formatUsd(moveInTotal) }
@@ -228,7 +233,12 @@ export function ResultCard({
           </div>
         </div>
 
-        <CostStrip cost={cost} utilities={utilities} moveInTotal={moveInTotal} />
+        <CostStrip
+          cost={cost}
+          utilities={utilities}
+          moveInTotal={moveInTotal}
+          feesKnown={building.building_fees.length > 0}
+        />
         {cost.monthlyDealSavings > 0 && (
           <p className="mt-2 text-xs text-success-text">
             Includes a deal worth {formatUsd(cost.monthlyDealSavings)}/mo over the lease.
@@ -270,7 +280,7 @@ export function ResultCard({
             {building.miles_to_utd != null && (
               <span className="inline-flex items-center gap-1">
                 <MapPinIcon className="size-3.5" />
-                {building.miles_to_utd} mi to UTD
+                {building.miles_to_utd} mi to UTD (straight line)
               </span>
             )}
             {building.bus_route && (
