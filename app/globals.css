@@ -71,8 +71,7 @@
   --hero-ink: #d3d7ce;
 
   /* Logo and decoration only (never text or buttons): pen blue with a highlighter line. */
-  --logo-from: #2340a8;
-  --logo-to: #1a3188;
+  --logo: #2340a8;
   --logo-accent: #ffe45c;
   --glow: transparent;
   --glow-warm: transparent;
@@ -131,8 +130,7 @@
     --hero-to: #151920;
     --hero-ink: #252b34;
 
-    --logo-from: #8fa6ff;
-    --logo-to: #6f88f0;
+    --logo: #6f88f0;
     --logo-accent: #ffe45c;
 
     --ring: #a3b5ff;

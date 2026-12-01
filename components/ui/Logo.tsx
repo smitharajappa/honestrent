@@ -1,12 +1,10 @@
-import { useId } from "react";
 import { cn } from "./cn";
 
 /**
- * The Honest Rent mark: an "H" under a roof, with an amber bar like a line on a receipt.
+ * The Honest Rent mark: an "H" under a roof, with a highlighter bar like a marked line on a receipt.
  * Colors come from the logo tokens in globals.css, so it follows light and dark mode.
  */
 export function LogoMark({ className }: { className?: string }) {
-  const id = useId();
   return (
     <svg
       viewBox="0 0 64 64"
@@ -14,13 +12,7 @@ export function LogoMark({ className }: { className?: string }) {
       focusable="false"
       className={cn("size-8 shrink-0", className)}
     >
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" style={{ stopColor: "var(--logo-from)" }} />
-          <stop offset="1" style={{ stopColor: "var(--logo-to)" }} />
-        </linearGradient>
-      </defs>
-      <rect width="64" height="64" rx="10" fill={`url(#${id})`} />
+      <rect width="64" height="64" rx="10" style={{ fill: "var(--logo)" }} />
       <path
         className="origin-center transition-transform duration-300 ease-out motion-safe:group-hover/logo:-translate-y-0.5"
         d="M13 29 32 14l19 15"
