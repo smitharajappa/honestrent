@@ -3,6 +3,10 @@ import { CostStrip } from "@/components/ResultCard";
 import { MoreLinks } from "@/components/nav/MoreLinks";
 import { MORE_LINKS } from "@/lib/nav";
 import { BuildingImage } from "@/components/building/BuildingImage";
+import { BillPhotoExample } from "@/components/bill/BillPhotoExample";
+import { PassChipLink } from "@/components/nav/PassChip";
+import { PeopleNow } from "@/components/plus/PeopleNow";
+import { AskEachOther } from "@/components/roommates/AskEachOther";
 import { PassCards } from "@/components/plus/PassCards";
 import { PassCompare } from "@/components/plus/PassCompare";
 import { MapThumb } from "@/components/map/MapThumb";
@@ -240,6 +244,38 @@ export default function StyleguidePage() {
             </div>
           ))}
         </div>
+      </Section>
+
+      <Section title="Bill photo">
+        <p className="mb-4 text-sm text-text-muted">
+          Reads a bill on this device. Nothing is sent from here.
+        </p>
+        <BillPhotoExample />
+      </Section>
+
+      <Section title="People now">
+        <div className="space-y-4">
+          <PeopleNow
+            counts={[
+              { city: "Plano", people: 5 },
+              { city: "Richardson", people: 3 },
+            ]}
+          />
+          <PeopleNow counts={[]} />
+          <PeopleNow counts={null} />
+        </div>
+      </Section>
+
+      <Section title="Pass chip, AI questions and report">
+        <div className="flex flex-wrap items-center gap-6">
+          <PassChipLink name="Month" daysLeft={12} />
+          <AskEachOther token={null} otherId="example" />
+        </div>
+        <p className="mt-3 text-xs text-text-muted">
+          The chip shows only while a pass runs. The questions need a sign-in, so this one
+          finds none. The shortlist report sheet is at <code>/report</code>, and the AI
+          form helper is on the roommate profile when a key is set.
+        </p>
       </Section>
 
       <Section title="Navigation">

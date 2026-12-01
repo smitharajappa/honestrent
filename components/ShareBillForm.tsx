@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { submitBill, type BillState } from "@/app/actions/bill";
 import { readChecks, type BillRead } from "@/lib/billRead";
 import { BILL_ITEMS, parseAmount, type BillItemKey } from "@/lib/billReport";
@@ -120,7 +120,17 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
   const errors = state.status === "invalid" ? state.errors : {};
 
   return (
-    <form action={action} noValidate className="space-y-6">
+    <form
+      // Not `action=`: React would reset the form after it, and dropdowns would stop matching
+      // what was chosen.
+      onSubmit={(e) => {
+        e.preventDefault();
+        const data = new FormData(e.currentTarget);
+        startTransition(() => action(data));
+      }}
+      noValidate
+      className="space-y-6"
+    >
       {/* Spam trap: hidden from people and screen readers, bots fill it in. */}
       <div aria-hidden="true" className="sr-only">
         <label htmlFor="hr_trap">Leave this empty</label>
@@ -138,8 +148,11 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
             value={buildingId}
             onChange={(e) => {
               setBuildingId(e.target.value);
-              // A photo read for one building says nothing about another.
-              if (e.target.value !== buildingId) setRead(null);
+              // A bill read for one building says nothing about another.
+              if (e.target.value !== buildingId && read) {
+                setRead(null);
+                setAmounts({});
+              }
             }}
           />
           {errors.building && <ErrorText>{errors.building}</ErrorText>}
@@ -278,9 +291,9 @@ export function ShareBillForm({ buildings, months, defaultBuildingId }: Props) {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="flex items-start gap-2 text-sm text-text-muted">
           <LockIcon className="mt-0.5 size-4 shrink-0" />
-          We store the building, month, size and amounts. Apart from them, we keep that
-          your account shared this building and month, to stop repeats. Amounts over{" "}
-          {formatUsd(1000)} a line are rejected.
+          We store the building, month, size and amounts. Apart from them, we keep a
+          scrambled code of your email with this building and month, to stop repeats.
+          Amounts over {formatUsd(1000)} a line are rejected.
         </p>
         <Button
           type="submit"

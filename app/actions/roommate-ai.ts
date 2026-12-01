@@ -61,12 +61,24 @@ type HabitRow = Pick<
   "id" | "demo" | "sleep" | "cleanliness" | "guests" | "smoking" | "pets" | "study"
 >;
 
-/** Three things two matches could ask each other. Uses AI only when the other is a sample profile. */
+export type Questions = {
+  questions: string[];
+  ai: boolean;
+  /** Could AI be asked, if the renter agrees? Only for sample profiles in the demo. */
+  canAskAi: boolean;
+};
+
+/**
+ * Three things two matches could ask each other. Our own list, unless the renter has read what
+ * would be sent and agreed. Then both people's six habits go to Gemini, and only when the other
+ * person is a sample profile.
+ */
 export async function suggestQuestions(
   token: string | null,
   otherId: unknown,
-): Promise<{ questions: string[]; ai: boolean }> {
-  const none = { questions: [], ai: false };
+  agreed: unknown = false,
+): Promise<Questions> {
+  const none = { questions: [], ai: false, canAskAi: false };
   const viewer = await viewerFromToken(token);
   const sb = viewer && token ? userClient(token) : null;
   if (!viewer || !sb || typeof otherId !== "string" || !viewer.hasRoommates) return none;
@@ -81,11 +93,12 @@ export async function suggestQuestions(
   if (!mine || !theirs) return none;
   const me = mine as unknown as HabitRow;
   const other = theirs as unknown as HabitRow;
-  if (other.demo && (await ready()) && allow(`ai:${viewer.id}`, 10, 60 * 60_000)) {
+  const canAskAi = other.demo && (await ready());
+  if (canAskAi && agreed === true && allow(`ai:${viewer.id}`, 10, 60 * 60_000)) {
     const questions = cleanQuestions(
       await askJson(QUESTIONS_INSTRUCTION, habitsText(me, other), QUESTIONS_SCHEMA),
     );
-    if (questions.length > 0) return { questions, ai: true };
+    if (questions.length > 0) return { questions, ai: true, canAskAi };
   }
-  return { questions: plainQuestions(me, other), ai: false };
+  return { questions: plainQuestions(me, other), ai: false, canAskAi };
 }

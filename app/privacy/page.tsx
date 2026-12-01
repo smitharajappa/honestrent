@@ -100,10 +100,10 @@ export default function PrivacyPage() {
               building, month, bedrooms and amounts, whether they were typed or read from
               a photo, and the water and sewer figures in your lease if you add them. A
               photo is read in your browser and never sent to us. Apart from the amounts,
-              we keep that your account shared that building and month, to stop repeats.
-              Other renters never see it. Our team could work out which report is yours
-              when few people share. It goes when you delete your account; the amounts
-              stay.
+              we keep a scrambled code made from your email, with the building and month,
+              to stop repeats. Other renters never see it. Our team could work out which
+              report is yours when few people share. If you delete your account, the code
+              and the amounts stay, but not your email.
             </li>
             <li>
               <strong className="text-text">Building reports (leasing offices):</strong>{" "}
@@ -138,9 +138,8 @@ export default function PrivacyPage() {
               <strong className="text-text">Google Gemini,</strong> only if you use the
               roommate helper during the demo. The made-up description you type goes to
               Google, which may use it to improve its products, and its people may read
-              it. For &quot;What should we ask each other?&quot; only living habits go,
-              with no name, and only for sample profiles. Don&apos;t write anything
-              personal.
+              it. If you also agree to AI questions for a sample profile, your six living
+              habits and theirs go too, with no name. Don&apos;t write anything personal.
             </li>
             <li>
               <strong className="text-text">Google,</strong> if you choose &quot;Continue

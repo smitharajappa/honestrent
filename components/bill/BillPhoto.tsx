@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { foundAny, readBill, readChecks, type BillRead } from "@/lib/billRead";
 import { Badge } from "../ui/Badge";
 import { Button } from "../ui/Button";
@@ -66,6 +66,15 @@ export function BillPhoto({
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<State>({ step: "idle" });
+  // Changing the building replaces this box, so a read that is still running must be dropped:
+  // it belongs to the building chosen before.
+  const gone = useRef(false);
+  useEffect(() => {
+    gone.current = false;
+    return () => {
+      gone.current = true;
+    };
+  }, []);
 
   async function choose(file: File | undefined) {
     if (!file) return;
@@ -82,6 +91,7 @@ export function BillPhoto({
       const text = await readWords(await toCanvas(file), (percent) =>
         setState({ step: "reading", percent }),
       );
+      if (gone.current) return;
       const read = readBill(text, buildingName);
       if (!foundAny(read)) {
         setState({
