@@ -3,13 +3,14 @@
 import { isCompleteProfile } from "@/lib/approval";
 import { bedroomLabel, formatDate, formatUsd } from "@/lib/format";
 import { moveInCash } from "@/lib/moveIn";
-import { questionsFor, reportIds } from "@/lib/report";
+import { MAX_REPORT, questionsFor, reportIds } from "@/lib/report";
 import { itemsFor, type ShortlistItem } from "@/lib/shortlist";
 import type { Building } from "@/lib/types";
 import { useApproval } from "../approval/ApprovalContext";
 import { FitDisplay } from "../approval/FitBadge";
 import { usePlusStatus } from "../auth/usePlusStatus";
 import { BillSplit } from "../BillSplit";
+import { Badge } from "../ui/Badge";
 import { Button, ButtonLink } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { VerifiedNote } from "../VerifiedNote";
@@ -36,7 +37,10 @@ export function ShortlistReport({
 
   if (!ready || loading) return <p className="text-text-muted">One moment…</p>;
 
-  const items = itemsFor(reportIds(compare, saved), buildings, today, profile);
+  const moveIn = nextMonthFirst(today);
+  // Plans ready by the move-in date come first; a plan that isn't ready says so.
+  const ids = reportIds(compare, saved);
+  const items = itemsFor(ids, buildings, today, profile, moveIn).slice(0, MAX_REPORT);
   const signedIn = status?.signedIn === true;
   const allowed = signedIn && status.hasPlus;
 
@@ -75,8 +79,10 @@ export function ShortlistReport({
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Shortlist report</h1>
           <p className="mt-1 text-text-muted">
-            {items.length} {items.length === 1 ? "apartment" : "apartments"} · prepared{" "}
-            {formatDate(today)}
+            {ids.length > MAX_REPORT
+              ? `The first ${items.length} of ${ids.length} apartments`
+              : `${items.length} ${items.length === 1 ? "apartment" : "apartments"}`}{" "}
+            · prepared {formatDate(today)}
           </p>
         </div>
         <Button type="button" className="print:hidden" onClick={() => window.print()}>
@@ -84,8 +90,8 @@ export function ShortlistReport({
         </Button>
       </div>
       <p className="mt-3 text-sm text-text-muted">
-        Each shows its cheapest floor plan for one adult, moving in{" "}
-        {formatDate(nextMonthFirst(today))}. Prices can change: confirm before you apply.
+        Each shows its cheapest floor plan for one adult, moving in {formatDate(moveIn)}.
+        Prices can change: confirm before you apply.
       </p>
       <ol className="mt-6 space-y-6">
         {items.map((i) => (
@@ -93,7 +99,7 @@ export function ShortlistReport({
             key={i.building.id}
             item={i}
             today={today}
-            moveIn={nextMonthFirst(today)}
+            moveIn={moveIn}
             profile={profile}
           />
         ))}
@@ -132,7 +138,16 @@ function ReportSheet({
           <p className="text-sm text-text-muted">{b.address}</p>
           <p className="text-sm text-text-muted">
             {plan.name} · {bedroomLabel(plan.bedrooms)} · {plan.lease_months}-month lease
+            ·{" "}
+            {plan.available_from <= today
+              ? "available now"
+              : `available ${formatDate(plan.available_from)}`}
           </p>
+          {!item.readyByMoveIn && (
+            <Badge tone="warning" className="mt-1">
+              Not ready by {formatDate(moveIn)}
+            </Badge>
+          )}
         </div>
         <VerifiedNote lastVerified={b.last_verified} today={today} />
       </div>

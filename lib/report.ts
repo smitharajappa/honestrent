@@ -5,9 +5,9 @@ import type { MoveInCash } from "./moveIn";
 
 export const MAX_REPORT = 6;
 
-/** The buildings to print: the compare picks first, then saved ones, without repeats. */
+/** The shortlist in print order: compare picks first, then saved ones, without repeats. */
 export function reportIds(compare: string[], saved: string[]): string[] {
-  return [...new Set([...compare, ...saved])].slice(0, MAX_REPORT);
+  return [...new Set([...compare, ...saved])];
 }
 
 /** Questions to ask this building, from what it hasn't published. Most useful first. */

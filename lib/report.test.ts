@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MAX_REPORT, questionsFor, reportIds } from "./report";
+import { questionsFor, reportIds } from "./report";
 import type { ShortlistItem } from "./shortlist";
 
 const item = (over: object, known: boolean) =>
@@ -15,9 +15,8 @@ const item = (over: object, known: boolean) =>
 const cash = (missing: string[]) => ({ lines: [], total: 0, missing });
 
 describe("reportIds", () => {
-  it("puts compare picks first, without repeats, up to the limit", () => {
+  it("puts compare picks first, without repeats", () => {
     expect(reportIds(["b", "c"], ["a", "b"])).toEqual(["b", "c", "a"]);
-    expect(reportIds([], "abcdefgh".split(""))).toHaveLength(MAX_REPORT);
   });
 });
 

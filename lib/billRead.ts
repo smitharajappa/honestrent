@@ -33,7 +33,9 @@ const MONEY = /\(?-?\$?\s?(\d{1,3}(?:,\d{3})+|\d+)\.(\d{2})\)?-?(?!\d|%)/g;
 const TOTAL = /\b(total|amount due|balance due|new balance|total due)\b/i;
 // Lines that repeat or carry over money, so they are not part of this month's sum.
 const NOT_A_CHARGE =
-  /\b(previous|prior|past due|last payment|payment received|payments?|credit|balance forward|subtotal|sub-total|average|usage|gallons|per )\b/i;
+  /\b(previous|prior|past due|last payment|payment received|payments?|credit|balance forward|subtotal|sub-total|average)\b/i;
+// A price for one unit ("$4.50 per 1,000 gallons") is not a charge, unless an amount follows it.
+const UNIT_PRICE = /\$?\d+\.\d{2}\s*(?:per\b|\/)\s*(?!.*\d\.\d{2}(?!\d))/i;
 
 /** The last dollar amount on a line, or null. Amounts in brackets or with a minus are credits. */
 export function lastAmount(line: string): number | null {
@@ -53,8 +55,11 @@ function monthsIn(text: string): string[] {
     const key = `${y}-${String(m).padStart(2, "0")}-01`;
     counts.set(key, (counts.get(key) ?? 0) + 1);
   };
-  for (const m of text.matchAll(/\b(\d{1,2})[/-](?:\d{1,2}[/-])?(20\d{2}|\d{2})\b/g))
+  // 08/01/2026, 8-1-26 or 08/2026. A bare 08/25 could be a day, so it doesn't count.
+  for (const m of text.matchAll(/\b(\d{1,2})[/-]\d{1,2}[/-](20\d{2}|\d{2})\b/g))
     add(m[2].length === 2 ? 2000 + Number(m[2]) : Number(m[2]), Number(m[1]));
+  for (const m of text.matchAll(/(?<![\d/-])(\d{1,2})[/-](20\d{2})\b/g))
+    add(Number(m[2]), Number(m[1]));
   for (const m of text.matchAll(/\b(20\d{2})-(\d{2})(?:-\d{2})?\b/g))
     add(Number(m[1]), Number(m[2]));
   for (const m of text.matchAll(
@@ -96,7 +101,7 @@ export function readBill(text: string, buildingName: string): BillRead {
       printedTotal = Math.max(printedTotal ?? 0, value);
       continue;
     }
-    if (NOT_A_CHARGE.test(line)) continue;
+    if (NOT_A_CHARGE.test(line) || UNIT_PRICE.test(line)) continue;
     sum += value;
     lines += 1;
     const kind = KINDS.find(([, re]) => re.test(line))?.[0];

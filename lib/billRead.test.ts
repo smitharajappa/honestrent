@@ -24,6 +24,30 @@ describe("lastAmount", () => {
   });
 });
 
+describe("real-looking lines", () => {
+  it("keeps charges that mention gallons or usage, and skips prices per unit", () => {
+    const read = readBill(
+      [
+        "Water 3,200 gallons 68.43",
+        "Sewer usage 65.45",
+        "Water rate $4.50 per 1,000 gallons",
+        "Trash $12.00 per unit 24.00",
+        "Total due 157.88",
+      ].join("\n"),
+      "Northside",
+    );
+    expect(read.amounts).toEqual({ water: 68.43, sewer: 65.45, trash: 24 });
+    expect(read.linesAddUp).toBe(true);
+  });
+  it("reads dates with a year, and ignores a bare day and month", () => {
+    expect(readBill("Due 11/25", "x").months).toEqual([]);
+    expect(readBill("11/01/26 and 10/2026", "x").months).toEqual([
+      "2026-11-01",
+      "2026-10-01",
+    ]);
+  });
+});
+
 describe("readBill", () => {
   const read = readBill(BILL, "Camden Legacy Park");
   it("finds each charge and adds the two trash lines", () => {

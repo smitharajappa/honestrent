@@ -1,4 +1,4 @@
-// Checks the anonymous "Share your monthly charges" form on the server.
+// Checks the "Real bills" form on the server.
 // Only building, month, bedrooms and amounts are accepted. No names, unit
 // numbers or photos: a bill photo is read on the renter's own device.
 
