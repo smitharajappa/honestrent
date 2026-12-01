@@ -17,6 +17,7 @@ import { Card } from "../ui/Card";
 import { CompareIcon } from "../ui/icons";
 import { InfoNote } from "../ui/InfoNote";
 import { VerifiedNote } from "../VerifiedNote";
+import { ReportLink } from "./ReportLink";
 import { MAX_COMPARE, useShortlist } from "./ShortlistContext";
 
 type Props = { buildings: Building[]; today: string; moveIn: string | null };
@@ -184,6 +185,7 @@ export function CompareView({ buildings, today, moveIn }: Props) {
 
   return (
     <>
+      <ReportLink />
       {profile ? (
         <div className="mt-6 text-sm">
           <AnswersNote editHref="/#search" />

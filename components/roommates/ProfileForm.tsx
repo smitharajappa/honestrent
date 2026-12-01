@@ -24,6 +24,7 @@ import {
 } from "@/lib/roommates";
 import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
+import { DescribeYourself } from "./DescribeYourself";
 
 type Draft = {
   nickname: string;
@@ -262,6 +263,16 @@ export function ProfileForm({
 
   return (
     <form onSubmit={submit} noValidate className="space-y-6">
+      <DescribeYourself
+        token={token}
+        onSuggest={(s) =>
+          setD((x) => ({
+            ...x,
+            ...s,
+            budget_usd: s.budget_usd ? String(s.budget_usd) : x.budget_usd,
+          }))
+        }
+      />
       <Card className="space-y-4 p-5">
         <h2 className="text-lg font-bold">The basics</h2>
         <label className="block text-sm font-medium">
@@ -482,10 +493,11 @@ export function ProfileForm({
       </Card>
 
       <p className="text-sm text-text-muted">
-        We match on room type, habits, budget, move-in date, languages, interests and the
-        communities you pick. The only personal detail we use is the gender preference
-        above, and only to decide who can share with you. We don&apos;t ask about, store
-        or filter by race, ethnicity, religion, nationality, family status or disability.
+        We match on room type, habits, budget, move-in date, interests and the communities
+        you pick. Languages are shown but never scored. The only personal detail we use is
+        the gender preference above, and only to decide who can share with you. We
+        don&apos;t ask about, store or filter by race, ethnicity, religion, nationality,
+        family status or disability.
       </p>
       {errors.form && (
         <p role="alert" className="text-sm text-danger-text">

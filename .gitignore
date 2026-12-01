@@ -46,3 +46,6 @@ next-env.d.ts
 # supabase local files
 supabase/.temp
 
+
+# bill reader files, copied from node_modules on install
+public/tesseract

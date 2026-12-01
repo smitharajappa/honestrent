@@ -55,6 +55,8 @@ export type RenterBillSummary = {
   avg_usd: number;
   low_usd: number;
   high_usd: number;
+  /** How many of them were read from a bill photo. */
+  photo_count?: number;
 };
 
 /** A published charge that isn't a required monthly fee. `amount` is shown as written. */

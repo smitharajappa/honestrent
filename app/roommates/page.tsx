@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 export default function RoommatesPage() {
   return (
     <main>
-      <PageHeader eyebrow="Roommates" title="Find a roommate">
+      <PageHeader title="Find a roommate">
         People in your city whose habits fit yours. You choose who to ask, and chat opens
-        only after you both accept. We match on habits, budget, move-in date, room type,
-        languages and interests.
+        only after you both accept. We match on habits, budget, move-in date, room type
+        and interests.
       </PageHeader>
       <div className="page-container py-8">
         <div className="max-w-4xl">

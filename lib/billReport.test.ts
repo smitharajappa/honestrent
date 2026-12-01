@@ -53,6 +53,18 @@ describe("validateBillReport", () => {
     });
   });
 
+  it("keeps the photo hints only when there are bill amounts", () => {
+    const hints = { source: "photo", buildingSeen: "yes", linesAddUp: "no" };
+    const r = validateBillReport({ ...good, ...hints }, TODAY);
+    expect(r.ok && r.value.photo).toEqual({
+      buildingSeen: true,
+      monthSeen: false,
+      linesAddUp: false,
+    });
+    const typed = validateBillReport(good, TODAY);
+    expect(typed.ok && typed.value.photo).toBeNull();
+  });
+
   it("silently drops spam bots", () => {
     expect(validateBillReport({ ...good, hr_trap: "x" }, TODAY)).toEqual({
       ok: false,

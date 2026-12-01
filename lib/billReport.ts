@@ -1,6 +1,6 @@
 // Checks the anonymous "Share your monthly charges" form on the server.
 // Only building, month, bedrooms and amounts are accepted. No names, unit
-// numbers or screenshots.
+// numbers or photos: a bill photo is read on the renter's own device.
 
 import { isUuid } from "./lead";
 
@@ -24,10 +24,19 @@ export type BillReport = {
   amounts: Record<BillItemKey, number>;
   /** Last year's monthly water and sewer figures stated in the lease (16 TAC 24.279). */
   lease: { avg: number; high: number | null; low: number | null } | null;
+  /** What the renter's own device noticed on the bill photo. Hints for review, not proof. */
+  photo: {
+    buildingSeen: boolean;
+    monthSeen: boolean;
+    linesAddUp: boolean | null;
+  } | null;
 };
 
 export type BillErrors = Partial<
-  Record<"building" | "month" | "bedrooms" | "amounts" | "lease" | "consent", string>
+  Record<
+    "building" | "month" | "bedrooms" | "amounts" | "lease" | "consent" | "form",
+    string
+  >
 >;
 
 export type BillValidation =
@@ -108,5 +117,18 @@ export function validateBillReport(
   }
 
   if (Object.keys(errors).length > 0) return { ok: false, spam: false, errors };
-  return { ok: true, value: { buildingId, billMonth, bedrooms, amounts, lease } };
+  // Only counts as a photo when there are bill amounts to go with it.
+  const photo =
+    raw.source === "photo" && total >= 1
+      ? {
+          buildingSeen: raw.buildingSeen === "yes",
+          monthSeen: raw.monthSeen === "yes",
+          linesAddUp:
+            raw.linesAddUp === "yes" ? true : raw.linesAddUp === "no" ? false : null,
+        }
+      : null;
+  return {
+    ok: true,
+    value: { buildingId, billMonth, bedrooms, amounts, lease, photo },
+  };
 }

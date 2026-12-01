@@ -3,7 +3,11 @@ import { exampleMatches } from "./roommate-examples";
 
 describe("example matches", () => {
   it("show a high, a middle and a no-match score", () => {
-    expect(exampleMatches().map((m) => m.score)).toEqual([90, 50, 0]);
+    const [high, middle, none] = exampleMatches().map((m) => m.score);
+    expect(high).toBeGreaterThanOrEqual(85);
+    expect(middle).toBeGreaterThan(40);
+    expect(middle).toBeLessThan(60);
+    expect(none).toBe(0);
   });
   it("explain the high match with the shared community", () => {
     expect(exampleMatches()[0].reasons.join(" ")).toContain("Camden Legacy Park");

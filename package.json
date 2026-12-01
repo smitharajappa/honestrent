@@ -13,17 +13,19 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "npm run lint && npm run typecheck && npm run format:check && npm test",
-    "postinstall": "mkdir -p public/maplibre && cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/maplibre/",
+    "postinstall": "mkdir -p public/maplibre public/tesseract && cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/maplibre/ && cp node_modules/tesseract.js/dist/worker.min.js node_modules/tesseract.js-core/tesseract-core-lstm.wasm.js node_modules/tesseract.js-core/tesseract-core-simd-lstm.wasm.js node_modules/tesseract.js-core/tesseract-core-relaxedsimd-lstm.wasm.js node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz public/tesseract/",
     "check:env": "node scripts/check-env.mjs",
     "check:auth": "node scripts/check-auth.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.109.0",
+    "@tesseract.js-data/eng": "^1.0.0",
     "maplibre-gl": "^6.16.0",
     "motion": "^14.9.0",
     "next": "^15.5.28",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react-dom": "19.1.0",
+    "tesseract.js": "^7.0.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

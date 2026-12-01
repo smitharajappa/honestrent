@@ -1,5 +1,5 @@
 // Roommate profiles and matching.
-// Lifestyle: habits, budget, move-in date, languages and interests, plus the kind of room people
+// Lifestyle: habits, budget, move-in date and interests, plus the kind of room people
 // want to share, who they would share with (anyone, or their own gender) and which apartment
 // communities they are looking at. The sharing preference only decides who can be matched; a
 // person's own gender is never shown to anyone. There is deliberately no field for race,
@@ -172,7 +172,7 @@ export function checkAbout(text: string): TextCheck {
     return {
       ok: false,
       reason:
-        "Describe your own habits instead of who you do or don't want to live with. Honest Rent matches on lifestyle, languages and interests only.",
+        "Describe your own habits instead of who you do or don't want to live with. Honest Rent matches on lifestyle and interests only.",
     };
   }
   return { ok: true };
@@ -493,9 +493,7 @@ export function scoreMatch(
     smokingClash = true;
   }
 
-  const sharedLang = me.languages.filter((l) => other.languages.includes(l));
-  if (sharedLang.length >= 2) add(10, `Both speak ${joinWords(sharedLang.slice(0, 3))}`);
-  else if (sharedLang.length === 1) add(7, `Both speak ${sharedLang[0]}`);
+  // Languages are shown on a profile but never scored: they could stand in for national origin.
 
   const sharedInt = me.interests.filter((i) => other.interests.includes(i));
   if (sharedInt.length >= 3)
@@ -516,7 +514,7 @@ export function scoreMatch(
     );
   }
 
-  const MAX = 20 + 15 + 10 + 10 + 5 + 5 + 5 + 10 + 10 + 10; // 100
+  const MAX = 20 + 15 + 10 + 10 + 5 + 5 + 5 + 10 + 10; // 90, without the community bonus
   let score = Math.min(100, Math.round((points / MAX) * 100));
   if (smokingClash) score = Math.min(score, 40);
 
