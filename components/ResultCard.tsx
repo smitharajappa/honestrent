@@ -183,7 +183,10 @@ export function ResultCard({
       >
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 id={`b-${building.id}`} className="text-lg leading-snug font-bold">
+            <h3
+              id={`b-${building.id}`}
+              className="flex flex-wrap items-center gap-x-2 gap-y-1 text-lg leading-snug font-bold"
+            >
               {/* The ::after layer makes the whole card tappable. */}
               <Link
                 href={detailHref}
@@ -191,7 +194,7 @@ export function ResultCard({
               >
                 {building.name}
               </Link>
-              {building.sample && <SampleBadge className="ml-2 align-middle" />}
+              {building.sample && <SampleBadge />}
             </h3>
             <p className="mt-0.5 line-clamp-2 text-sm text-text-muted">
               {building.address}
