@@ -17,7 +17,7 @@ import { CostReveal } from "@/components/home/CostReveal";
 import { PassStatus } from "@/components/plus/PassStatus";
 import { Avatar } from "@/components/ui/Avatar";
 import { Logo, LogoMark } from "@/components/ui/Logo";
-import { Badge } from "@/components/ui/Badge";
+import { Badge, SampleBadge } from "@/components/ui/Badge";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Field } from "@/components/ui/Field";
@@ -230,6 +230,7 @@ export default function StyleguidePage() {
           <Badge tone="info" icon={<AlertIcon className="size-3.5" />}>
             Info
           </Badge>
+          <SampleBadge />
         </div>
       </Section>
 

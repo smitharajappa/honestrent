@@ -11,7 +11,7 @@ import { AnswersNote, FitDisplay } from "../approval/FitBadge";
 import { MapThumb } from "../map/MapThumb";
 import { CostReceipt } from "../CostReceipt";
 import { UtilitiesLine } from "../ResultCard";
-import { Badge } from "../ui/Badge";
+import { Badge, SampleBadge } from "../ui/Badge";
 import { ButtonLink } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { CompareIcon } from "../ui/icons";
@@ -205,6 +205,7 @@ export function CompareView({ buildings, today, moveIn }: Props) {
                   >
                     {i.building.name}
                   </Link>
+                  {i.building.sample && <SampleBadge className="mt-1" />}
                   <span className="block text-xs font-normal text-text-muted">
                     {i.building.city}
                   </span>

@@ -18,18 +18,23 @@ const ROUND_2_COLUMNS = `${BASE_COLUMNS},
   building_utility_estimates (bedrooms, avg_usd, low_usd, high_usd, source, as_of),
   building_utility_items (id, name, kind, typical_usd, sort)`;
 
+// Added 28 Nov 2026. Asked for separately so the site keeps working on a database
+// that hasn't had the update yet (for example a preview before it is merged).
+const SAMPLE_COLUMNS = `${ROUND_2_COLUMNS}, sample`;
+
 type Failure = { ok: false; reason: "not_configured" | "query_failed" };
 export type BuildingsResult = { ok: true; buildings: Building[] } | Failure;
 export type BuildingResult = { ok: true; building: Building | null } | Failure;
 
 // Postgres numeric columns can come back as strings; make them numbers.
-function normalize(
+export function normalize(
   row: Record<string, unknown>,
   bills: RenterBillSummary[] = [],
 ): Building {
   const b = row as unknown as Building;
   return {
     ...b,
+    sample: b.sample === true,
     min_income_multiple: Number(b.min_income_multiple),
     latitude: b.latitude === null ? null : Number(b.latitude),
     longitude: b.longitude === null ? null : Number(b.longitude),
@@ -84,6 +89,8 @@ async function selectBuildings(
     const q = supabase.from("buildings").select(columns);
     return id ? q.eq("id", id) : q;
   };
+  const withSample = await run(SAMPLE_COLUMNS);
+  if (!withSample.error) return withSample;
   const full = await run(ROUND_2_COLUMNS);
   if (!full.error) return full;
   console.warn("Round 2 columns unavailable, using Round 1 columns:", full.error.message);
