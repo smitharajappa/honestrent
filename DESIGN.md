@@ -80,6 +80,12 @@ approval says who decides and why.
 
 - **Logo:** `components/ui/Logo.tsx`: an H under a roof, with a highlighter line across it like a
   marked receipt line. Pen blue, flat (no gradient), with less rounded corners.
+- **Icons:** `app/icon.svg` (tab), `app/favicon.ico` (16, 32, 48 and 96px, for older browsers and
+  search engines) and `app/apple-icon.png` (180px, full square: the phone rounds it). Same house
+  as the logo, with lines half a unit thicker so it survives at 16px. Change the logo and all
+  three icons together: the tab icon stayed teal for weeks after the redesign. An icon file can't
+  read our tokens, so its two colors (`--logo`, `--logo-accent`) are copied in by hand. It is not
+  dark-mode aware: the solid blue square is readable on both.
 - **Receipt pieces** (utilities in `globals.css`): `figure` (equal-width digits for every
   price), `leader` (the dotted line between a label and its amount) and `marker` (the
   highlighter, for hidden charges only).
@@ -162,6 +168,32 @@ chips), `explore/InsightBanner`, `shortlist/SaveButton` and `CompareToggle`, `Co
 `TrustNotes`, `location/LocateButton` (device location or a ZIP code to measure from; kept in the tab, never sent or saved), `map/LazyMap` (maps, MapLibre + OpenFreeMap tiles) and `motion/Reveal` (fade-up animation presets; respects "reduce motion").
 
 If a new pattern is needed, add it there and to `/styleguide`.
+
+## What other rental sites do, and our rule (Dec 2026)
+
+Looked at on 1 December 2026 in an 800px-wide window, not on a phone. "Summary" means read in a search summary
+only, not on the page itself. Not studied: Amber (page missing) and ImmoScout24 (first results
+only).
+
+| Where                                        | What we saw                                                             | Our rule                                                                           | Today                                     |
+| -------------------------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------- |
+| Apartment List (Richardson), StreetEasy help | "Total price" or "Fees may apply" under the price                       | Say beside the price what it includes, or that fees or utilities are not known yet | Partly                                    |
+| StreetEasy help                              | The same total in search, listing, saved and emails                     | One total per plan on every screen                                                 | To check                                  |
+| StreetEasy help, Zillow (summary)            | Required, optional and usage-based charges kept apart                   | Never add optional charges to the total; label usage-based ones as estimates       | Partly                                    |
+| StreetEasy help                              | "Total" only after the provider confirms its fees                       | Never call a price complete while a part is "Not disclosed"                        | To do                                     |
+| HousingAnywhere (Amsterdam)                  | "Incl." or "excl. utilities" on every card                              | Put it in words next to the price, not only in the cost strip                      | To do                                     |
+| HousingAnywhere (one listing)                | Required documents, each with an example of what counts                 | Each document says what counts and why it is asked for                             | Partly                                    |
+| Apartment List (one building)                | "Last updated" date and time                                            | Show "last verified" wherever a price appears                                      | Done on cards, building pages and Compare |
+| Rightmove, Apartment List                    | Search and results first; "Featured" listings at the top                | Results first, and never a paid or featured slot                                   | Done                                      |
+| Baymard research (summary)                   | Seeing the applied filters in one place helps people find things faster | Show applied filters as removable chips above the results, with "Clear all"        | Partly                                    |
+
+"Partly" means: the cost strip says "Not disclosed" and the receipt says "Utilities, about", but
+no plain "excludes utilities" line sits by the price; documents are listed without reasons;
+"Clear all" exists but there are no removable chips.
+
+**Seen and not copied:** a gender preference on listings (HousingAnywhere), because it is a fair
+housing risk for us; paid "Featured" results (Rightmove, Apartment List), because we never rank
+by who pays; cookie banners that cover the results.
 
 ## Engagement, honestly
 
