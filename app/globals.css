@@ -342,6 +342,13 @@
   }
 }
 
+/* Keep whatever the keyboard lands on above the phone bar (64px). */
+@media (width < 64rem) {
+  html {
+    scroll-padding-bottom: 5rem;
+  }
+}
+
 /* Page width: uses the screen on laptops, with comfortable side margins. */
 @utility page-container {
   margin-inline: auto;

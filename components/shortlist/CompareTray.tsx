@@ -21,7 +21,7 @@ export function CompareTray({ moveIn }: { moveIn?: string }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.25, ease: [0.2, 0.8, 0.2, 1] }}
-          className="fixed inset-x-0 bottom-4 z-30 flex justify-center px-4"
+          className="fixed inset-x-0 bottom-20 z-20 flex justify-center px-4 lg:bottom-4"
         >
           <div
             role="region"
