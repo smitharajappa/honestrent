@@ -54,11 +54,11 @@ export default async function Home({ searchParams }: { searchParams: SearchParam
     <main className="page-container pt-6 pb-16 sm:pt-8">
       <h1
         id="page-title"
-        className="max-w-4xl text-3xl font-bold text-balance sm:text-4xl"
+        className="max-w-6xl text-3xl font-bold text-balance sm:text-4xl"
       >
         Dallas–Fort Worth apartments, ranked by what you will really pay
       </h1>
-      <p className="mt-2 max-w-3xl text-text-muted sm:text-lg">
+      <p className="mt-2 max-w-6xl text-text-muted sm:text-lg">
         Rent plus required fees and utilities, minus deals, and whether the building is
         likely to approve you without an SSN or US credit.
       </p>
